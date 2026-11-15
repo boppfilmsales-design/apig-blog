@@ -189,29 +189,30 @@ HOME_MANUFACTURING = {
 # ------------------------------------------------------------------ about ---
 ABOUT = {
     "en": {
-        "intro": ("Asia Pacific Industry Group Co., Limited is a film manufacturer based in Hefei, "
-                  "Anhui Province. The company runs BOPP, BOPET and CPP lines together with coating, "
-                  "slitting, rewinding and tape converting, and supplies converters, printers and "
-                  "brand owners in more than 80 countries. The film business works alongside the "
-                  "group company at www.apigcl.com, which serves the wider industrial community."),
+        "intro": ("Asia Pacific Industry Group Co., Limited is a Chinese manufacturer of flexible "
+                  "packaging films, based in Hefei, Anhui Province. The company runs BOPP, BOPET and "
+                  "CPP film lines together with coating, slitting, rewinding and tape converting, and "
+                  "supplies converters, printers and brand owners in more than 80 countries. The film "
+                  "business works alongside the group company at www.apigcl.com, which serves the "
+                  "wider industrial community."),
         "story": ("The company began by supplying packaging materials to converters and progressively "
                   "moved upstream into film production. That history still shapes how it works: much "
                   "of the business is technical problem-solving for a converter who needs a specific "
                   "grade running reliably on their own equipment, rather than a catalogue purchase. "
                   "Production is organised around audited lines with in-line gauge and defect control, "
                   "so a specification agreed once keeps holding over repeat orders."),
-        "capability": ("Biaxially oriented polypropylene, biaxially oriented polyester and cast "
-                       "polypropylene are produced in-house, with coating, metallising, corona "
-                       "treatment, slitting, rewinding and finished-roll conversion on the same site. "
-                       "Typical output serves flexible packaging, labelling and thermal transfer "
-                       "ribbon converters, print-and-lamination houses and the distributors who "
-                       "supply them."),
-        "quality": ("Quality management runs under an ISO-certified system covering incoming resin, "
-                    "in-process gauging, defect inspection, finished-reel testing and traceability. "
-                    "Every reel can be traced back to its line and resin lot. Food-contact "
-                    "declarations, REACH and RoHS statements and certificates of analysis are "
-                    "available per grade, and the documentation is agreed before production rather "
-                    "than assembled afterwards."),
+        "capability": ("We produce biaxially oriented polypropylene, biaxially oriented polyester "
+                       "and cast polypropylene, plus coating, metallising, printing and converting "
+                       "support. In-house capability covers corona treatment selection, coating, "
+                       "slitting, rewinding and finished-roll conversion. Typical output serves "
+                       "flexible packaging, labelling and thermal transfer ribbon converters, "
+                       "print-and-lamination houses and the distributors who supply them."),
+        "quality": ("Quality management runs under an ISO-certified system covering incoming raw "
+                    "material, in-process gauging, defect inspection, finished-reel testing and "
+                    "traceability. Every reel carries a production identity that traces it back to "
+                    "its line and raw-material lot. Food-contact declarations, REACH and RoHS "
+                    "statements and certificates of analysis are available per grade, and the "
+                    "documentation is agreed before production rather than assembled afterwards."),
         "export": ("Orders are shipped by our own export desk from Chinese ports, by sea, rail or "
                    "air, on terms agreed per order. Loading photos, packing lists and shipping "
                    "documents follow the same day the container leaves, and the technical contact who "
@@ -219,7 +220,7 @@ ABOUT = {
         "markets": ("Europe · North America · South America · Middle East · South-East Asia · Africa"),
     },
     "zh": {
-        "intro": ("亚太工业集团有限公司是一家位于安徽合肥的薄膜制造企业。公司拥有 BOPP、BOPET 与 CPP 产线，"
+        "intro": ("亚太工业集团有限公司是位于安徽合肥的柔性包装薄膜制造企业。公司拥有 BOPP、BOPET 与 CPP 产线，"
                   "并具备涂布、分切、复卷与胶带加工能力，产品供应全球 80 多个国家的转换商、印刷企业与品牌商。"
                   "薄膜业务与集团公司 www.apigcl.com 并行，后者服务于更广泛的工业客户群体。"),
         "story": ("公司从为转换商供应包装材料起步，逐步向上游延伸至薄膜生产。这段经历至今仍影响着公司的做事方式："

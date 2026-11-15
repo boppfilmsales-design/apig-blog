@@ -359,7 +359,7 @@ def header(ctx):
 def footer(ctx):
     c = COMPANY[ctx.lang]
     t = ctx.t
-    posts = _articles()[:5]
+    posts = _articles()
     blog_links = "".join(
         f'<li><a href="{ctx.page("blog/" + a["slug"] + ".html")}">{esc(a["title"][ctx.lang])}</a></li>'
         for a in posts
