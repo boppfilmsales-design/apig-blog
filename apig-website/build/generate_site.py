@@ -16,12 +16,21 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from urllib.parse import quote
+
 from articles import ARTICLES
+from site_content import (ABOUT, CATALOGUE_INTRO, FAQ_ITEMS, GRADE_FAMILIES, HERO_H1,
+                          HOME_CAPABILITY, HOME_HERO_NOTE, HOME_LEDE, HOME_MANUFACTURING,
+                          HOME_WHY_TITLE, KEY_FACTS, MANUFACTURING, MANUFACTURING_FACTS,
+                          ORDERING, PROCESS_STEPS, SELECTION)
 from site_data import (CATEGORIES, CATEGORY_CONTENT, COMPANY, NAV, ZH_NAME_OVERRIDE,
                        ZH_PHRASES, ZH_TOKENS)
-from site_render import (Ctx, UI, contact_info_card, cta_band, document, esc,
-                         inquiry_form, page_head, pillar_block, post_card,
-                         product_card, section_head, stat_block)
+import site_render
+import site_seo
+from site_render import (Ctx, UI, compare_table, contact_info_card, cta_band, document, esc,
+                         fact_grid, faq_list, inquiry_form, matrix_table, page_head,
+                         pillar_block, post_card, process_steps, product_card, section_head,
+                         stat_block, table_scroll)
 import translate as tr
 import infer
 from glossary import PHRASE_ZH as GLOSSARY_PHRASES
@@ -93,6 +102,35 @@ DROP_SPEC_KEYS = {"price", "was price", "now price", "clicks", "last update",
 
 
 # --------------------------------------------------------------- helpers ---
+# Grammar-level polish for the legacy catalogue copy. The wording of each
+# product is kept; only obvious typos and broken sentences are repaired, so the
+# published text reads as English rather than as a machine translation.
+POLISH = [
+    (r"\bCiagrette\b", "Cigarette"),
+    (r"\bciagrette\b", "cigarette"),
+    (r"Each product has its own special, natural, outstanding soul!\s*"
+     r"One company \(anhui eastern communication\) offer tear tape products to the world "
+     r"market sufficiently\.",
+     "Every product has its own character, and our export team supplies tear tape to the "
+     "world market in quantity."),
+    (r"Type: It was self adhesive tear tape\.\s*tear tape have ",
+     "Type: self-adhesive tear tape. Tear tape covers "),
+    (r"\bThis goods is used\b", "This film is used"),
+    (r"\bis widenly used\b", "is widely used"),
+    (r"\bwidely used for plain, lamination\b", "widely used as plain, lamination"),
+]
+
+
+def polish_text(text):
+    if not text:
+        return text
+    out = text
+    for pattern, repl in POLISH:
+        out = re.sub(pattern, repl, out)
+    out = re.sub(r"\s{2,}", " ", out)
+    return out.strip()
+
+
 def smart_title(name):
     """Tidy legacy ALL-CAPS names into readable title case."""
     name = re.sub(r"\s+", " ", (name or "").strip())
@@ -427,9 +465,10 @@ def prepare_products(products, images):
             items_zh.append({"heading": "产品特点",
                              "specs": extra_zh, "text": ""})
 
-        p["name_en"] = strip_cjk(p["name"]) or p["name"]
+        p["name_en"] = polish_text(strip_cjk(p["name"]) or p["name"])
+        p["slug"] = product_slug(p["id"])
         p["model_en"], p["model_zh"] = model_display(p["model"])
-        p["intro_en"] = strip_cjk(p["intro"])
+        p["intro_en"] = polish_text(strip_cjk(p["intro"]))
         p["summary_en"] = build_summary_en(p)
         p["summary_zh"] = summary_zh(p)
         p["search_text"] = " ".join([
@@ -438,6 +477,19 @@ def prepare_products(products, images):
             " ".join(k for it in p["items_en"] for k, _ in it["specs"]),
         ]).lower()
     return products
+
+
+def product_slug(pid):
+    """URL segment for a product page.
+
+    Product 404 would otherwise be written as ``products/404.html``, and
+    Cloudflare Pages serves any ``404.html`` as the error page for that
+    folder — which would turn one product into the catalogue's 404 handler.
+    The single affected reference is published as ``404-grade`` and the old
+    URL 301s to it (see ``_redirects``).
+    """
+    pid = str(pid)
+    return "404-grade" if pid == "404" else pid
 
 
 def related_for(product, products, limit=4):
@@ -449,70 +501,182 @@ def related_for(product, products, limit=4):
 
 
 # --------------------------------------------------------------- pages ----
+def page_jsonld(ctx, trail, extra=None):
+    """Breadcrumb + page specific JSON-LD for one page."""
+    blocks = [site_seo.organization(ctx.lang), site_seo.breadcrumbs(ctx.lang, trail)]
+    if extra:
+        blocks.extend([b for b in extra if b])
+    return site_seo.jsonld_script(*blocks)
+
+
+def _title(lang, text, limit=62):
+    """Page title, trimmed on a word boundary and never left dangling."""
+    text = site_render.clamp(site_render.strip_html(text), limit, "…")
+    return text
+
+
 def render_home(ctx, products):
     t = ctx.t
-    c = COMPANY[ctx.lang]
     ctx.current = f"{ctx.lang}/index.html"
+    ctx.nav_key = "home"
     featured = [p for p in products if p["id"] in FEATURED]
     featured.sort(key=lambda p: FEATURED.index(p["id"]))
     cards = "".join(product_card(ctx, p) for p in featured)
     posts = "".join(post_card(ctx, a) for a in ARTICLES[:3])
-    lede = ("Asia Pacific Industry Group manufactures BOPP, BOPET and CPP films — heat-seal, "
-            "lamination, metallised, tear-tape and thermal-transfer grades supplied to packaging "
-            "and printing converters in more than 80 countries."
-            if ctx.lang == "en" else
-            "亚太工业集团生产 BOPP、BOPET 与 CPP 薄膜，涵盖热封、复合、镀铝、易撕胶带与热转印等牌号，"
-            "供应全球 80 多个国家的包装与印刷转换企业。")
+    facts = KEY_FACTS[ctx.lang]
+    families = "".join(
+        f"""<a class="family-card" href="{ctx.page('products.html')}?cat={ctx.esc(f['slug'])}">
+  <div class="family-media"><img src="{ctx.asset('img/' + f['img'])}" alt="{ctx.esc(f[ctx.lang][0])}" width="1200" height="900" loading="lazy" decoding="async"></div>
+  <div class="family-body">
+    <h3>{ctx.esc(f[ctx.lang][0])}</h3>
+    <p>{ctx.esc(f[ctx.lang][1])}</p>
+    <span class="family-link">{ctx.esc(t['browse_family'])} <span aria-hidden="true">&rarr;</span></span>
+  </div>
+</a>""" for f in GRADE_FAMILIES
+    )
+    mfg = HOME_MANUFACTURING[ctx.lang]
+    mfg_points = "".join(f"<li>{ctx.esc(x)}</li>" for x in mfg["points"])
+    mfg_body = "".join(f"<p>{ctx.esc(x)}</p>" for x in mfg["body"])
+    cap = HOME_CAPABILITY[ctx.lang]
+
+    title = ("BOPP, BOPET & CPP film manufacturer | Asia Pacific Industry Group"
+             if ctx.lang == "en" else
+             "BOPP、BOPET、CPP 薄膜生产厂家｜亚太工业集团")
+    description = (
+        "BOPP, BOPET and CPP packaging films made on our own lines in Hefei: heat-seal, "
+        "lamination, metallised, tear-tape and TTR grades for converters in 80+ countries."
+        if ctx.lang == "en" else
+        "亚太工业集团在合肥自有产线生产 BOPP、BOPET 与 CPP 包装薄膜，涵盖热封、复合、镀铝、"
+        "易撕与热转印牌号，服务 80 多个国家的转换商。")
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], ctx.canonical())],
+        [site_seo.website(ctx.lang),
+         {
+             "@context": "https://schema.org",
+             "@type": "CollectionPage",
+             "name": t["featured"],
+             "url": site_seo.public_url(ctx.current),
+             "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"},
+             "about": ["BOPP film", "BOPET film", "CPP film", "adhesive tape",
+                       "thermal transfer ribbon film"],
+         }],
+    )
+
     body = f"""
 <section class="hero">
-  <div class="shell hero-inner">
-    <span class="eyebrow">{esc(c['legal_name'])}</span>
-    <h1>{'Engineered ' if ctx.lang == 'en' else '精密制造的'}<em>{'BOPP, BOPET & CPP ' if ctx.lang == 'en' else 'BOPP、BOPET 与 CPP '}</em>{'films for packaging and labelling' if ctx.lang == 'en' else '薄膜'}</h1>
-    <p class="hero-sub">{lede}</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="{ctx.page('products.html')}">{esc(t['products_cta'])}</a>
-      <a class="btn btn-line" href="{ctx.page('blog.html')}">{esc(t['blog_cta'])}</a>
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">{ctx.esc(COMPANY[ctx.lang]['legal_name'])}</span>
+      <h1>{HERO_H1[ctx.lang]}</h1>
+      <p class="hero-sub">{ctx.esc(HOME_LEDE[ctx.lang])}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="{ctx.page('products.html')}">{ctx.esc(t['products_cta'])}</a>
+        <a class="btn btn-line" href="{ctx.page('manufacturing.html')}">{ctx.esc(t['capabilities'])}</a>
+      </div>
+      <p class="hero-note">{ctx.esc(HOME_HERO_NOTE[ctx.lang])}</p>
     </div>
+    <aside class="hero-facts" aria-label="{ctx.esc(t['facts'])}">
+      <div class="hero-facts-head"><span>API</span><span>{ctx.esc('Hefei · Anhui · China' if ctx.lang == 'en' else '中国 · 安徽 · 合肥')}</span></div>
+      <ul>
+        {''.join(f'<li><span class="k">{ctx.esc(k)}</span><span class="v">{ctx.esc(v)}</span></li>' for k, v in facts)}
+      </ul>
+      <a class="hero-facts-cta" href="{ctx.page('contact.html')}">{ctx.esc(t['quote_cta'])} <span aria-hidden="true">&rarr;</span></a>
+    </aside>
   </div>
 </section>
 
-<section class="section dark">
+<section class="section section-stats dark">
   <div class="shell">{stat_block(ctx)}</div>
 </section>
 
 <section class="section">
   <div class="shell">
-    {section_head(ctx, t['products'] if ctx.lang == 'en' else 'PRODUCTS', t['featured'], t['featured_sub'])}
-    <div class="grid grid-3">{cards}</div>
-    <div style="text-align:center;margin-top:38px">
-      <a class="btn btn-outline" href="{ctx.page('products.html')}">{esc(t['products_cta'])} &rarr;</a>
-    </div>
+    {section_head(ctx, t['families'], t['families'], t['families_sub'])}
+    <div class="family-grid">{families}</div>
   </div>
 </section>
 
 <section class="section tint">
-  <div class="shell split">
-    <div>{pillar_block(ctx)}</div>
-    <div>
-      {section_head(ctx, t['why'], t['why'] if ctx.lang == 'en' else 'Why us', '', center=False)}
-      <p style="color:var(--muted);font-size:15px">{esc(c['tagline'])}</p>
-      <div style="margin-top:26px">{cta_band(ctx)}</div>
+  <div class="shell">
+    {section_head(ctx, t['products'], t['featured'], t['featured_sub'])}
+    <div class="grid grid-3">{cards}</div>
+    <div class="section-foot">
+      <a class="btn btn-outline" href="{ctx.page('products.html')}">{ctx.esc(t['products_cta'])} <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="shell">
-    {section_head(ctx, t['blog'], t['latest_posts'], t['latest_posts_sub'])}
-    <div class="grid grid-3">{posts}</div>
-    <div style="text-align:center;margin-top:38px">
-      <a class="btn btn-outline" href="{ctx.page('blog.html')}">{esc(t['blog_cta'])} &rarr;</a>
+    {section_head(ctx, cap['kicker'], cap['title'], cap['sub'])}
+    {process_steps(ctx, PROCESS_STEPS[ctx.lang])}
+    <div class="section-foot">
+      <a class="text-link" href="{ctx.page('manufacturing.html')}">{ctx.esc(t['process_more'])} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="shell band-grid">
+    <div class="band-copy">
+      <span class="kicker">{ctx.esc(mfg['kicker'])}</span>
+      <h2 class="section-title">{ctx.esc(mfg['title'])}</h2>
+      <p class="band-lede">{ctx.esc(mfg['sub'])}</p>
+      {mfg_body}
+      <ul class="band-points">{mfg_points}</ul>
+      <div class="band-actions">
+        <a class="btn btn-gold" href="{ctx.page('manufacturing.html')}">{ctx.esc(t['capabilities'])}</a>
+        <a class="btn btn-line" href="{ctx.page('contact.html')}">{ctx.esc(t['quote_cta'])}</a>
+      </div>
+    </div>
+    <div class="band-facts">{fact_grid(MANUFACTURING_FACTS[ctx.lang], 'on-dark')}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell split">
+    <div class="split-main">
+      <div class="section-head">
+        <span class="kicker">{ctx.esc(t['why'])}</span>
+        <h2 class="section-title">{ctx.esc(HOME_WHY_TITLE[ctx.lang])}</h2>
+        <p class="section-sub">{ctx.esc(COMPANY[ctx.lang]['tagline'])}</p>
+      </div>
+      {pillar_block(ctx)}
+    </div>
+    <div class="split-aside">
+      {cta_band(ctx)}
+      <div class="aside-links">
+        <a class="aside-link" href="{ctx.page('film-selection.html')}"><strong>{ctx.esc(t['selection'])}</strong><span>{ctx.esc('Compare BOPP, BOPET, CPP, BOPA and BOPS on the properties that decide line performance.' if ctx.lang == 'en' else '按决定产线表现的性能，对比 BOPP、BOPET、CPP、BOPA 与 BOPS。')}</span></a>
+        <a class="aside-link" href="{ctx.page('faq.html')}"><strong>{ctx.esc(t['faq'])}</strong><span>{ctx.esc('Samples, quantities, lead time, documents and terms — answered.' if ctx.lang == 'en' else '样品、数量、交期、单证与条款，集中解答。')}</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section tint">
   <div class="shell">
+    {section_head(ctx, t['blog'], t['latest_posts'], t['latest_posts_sub'])}
+    <div class="grid grid-3">{posts}</div>
+    <div class="section-foot">
+      <a class="btn btn-outline" href="{ctx.page('blog.html')}">{ctx.esc(t['blog_cta'])} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell faq-teaser">
+    <div class="faq-teaser-copy">
+      {section_head(ctx, t['faq'], t['faq_title'], t['faq_sub'], center=False)}
+      <a class="btn btn-outline" href="{ctx.page('faq.html')}">{ctx.esc(t['faq_more'])} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div>{faq_list(FAQ_ITEMS[ctx.lang], limit=4)}</div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="shell">
+    {section_head(ctx, t['contact'], t['contact_title'], t['contact_sub'])}
     <div class="contact-layout">
       {contact_info_card(ctx)}
       {inquiry_form(ctx)}
@@ -520,48 +684,90 @@ def render_home(ctx, products):
   </div>
 </section>
 """
-    return document(ctx, t["home"], lede, body)
+    return document(ctx, title, description, body, og_type="website", jsonld=jsonld)
 
 
 def render_catalogue(ctx, products):
     t = ctx.t
     ctx.current = f"{ctx.lang}/products.html"
+    ctx.nav_key = "products"
+    counts = {}
+    for p in products:
+        counts[p["cat_slug"]] = counts.get(p["cat_slug"], 0) + 1
     cats = []
     used = {}
     for p in products:
         used.setdefault(p["cat_slug"], p["cat_name_zh"] if ctx.lang == "zh" else p["cat_name"])
     for slug, name in used.items():
-        cats.append(f'<button type="button" data-cat="{esc(slug)}">{esc(name)}</button>')
-    buttons = f'<button type="button" class="on" data-cat="all">{esc(t["all"])}</button>' + "".join(cats)
+        cats.append(f'<button type="button" data-cat="{ctx.esc(slug)}">{ctx.esc(name)} <span class="chip-count">{counts[slug]}</span></button>')
+    buttons = f'<button type="button" class="on" data-cat="all">{ctx.esc(t["all"])} <span class="chip-count">{len(products)}</span></button>' + "".join(cats)
     cards = "".join(product_card(ctx, p) for p in products)
+    title = ("Product catalogue — BOPP, BOPET, CPP and adhesive tape films"
+             if ctx.lang == "en" else
+             "产品目录｜BOPP、BOPET、CPP 薄膜与胶粘带")
+    description = (
+        "173 BOPP, BOPET, CPP, adhesive tape, coating and thermal transfer references with "
+        "specifications, applications and ordering details."
+        if ctx.lang == "en" else
+        "173 个 BOPP、BOPET、CPP、胶粘带、涂布膜与热转印型号，含规格参数、应用与订货方式。")
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["products"], ctx.canonical())],
+        [{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": t["catalogue"],
+            "url": site_seo.public_url(ctx.current),
+            "description": site_render.clamp(description, 300),
+            "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(products),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i,
+                     "url": site_seo.public_url(f"{ctx.lang}/products/{p['slug']}.html"),
+                     "name": site_render.strip_html(p["name_en"] if ctx.lang == "en" else p["name_zh"])}
+                    for i, p in enumerate(products, 1)
+                ],
+            },
+        }],
+    )
     body = f"""
 {page_head(ctx, [(t['home'], ctx.home()), (t['products'], '')], t['catalogue'], t['catalogue_sub'])}
 <section class="section">
-  <div class="shell">
+  <div class="shell" data-catalogue>
+    <p class="catalogue-intro">{ctx.esc(description)}</p>
     <div class="filter-bar" data-filter-root>
-      {buttons}
-      <input class="search-box" type="search" data-search placeholder="{esc(t['search_ph'])}">
+      <div class="filter-chips">{buttons}</div>
+      <input class="search-box" type="search" data-search placeholder="{ctx.esc(t['search_ph'])}" aria-label="{ctx.esc(t['search_ph'])}">
     </div>
-    <p style="color:var(--muted);font-size:13.5px"><span data-count>{len(products)}</span> {esc(t['results'])}</p>
-    <div class="grid grid-3" style="margin-top:20px">{cards}</div>
-    <p class="empty" data-empty style="display:none">{esc(t['no_results'])}</p>
+    <p class="result-count"><strong data-count>{len(products)}</strong> {ctx.esc(t['results'])}</p>
+    <div class="grid grid-3">{cards}</div>
+    <p class="empty" data-empty hidden>{ctx.esc(t['no_results'])}</p>
   </div>
 </section>
 <section class="section tint">
-  <div class="shell">{cta_band(ctx)}</div>
+  <div class="shell">
+    {section_head(ctx, t['selection'], t['selection'], 'Compare the five common film families on the properties that decide line performance and pack life.' if ctx.lang == 'en' else '按决定产线表现与货架寿命的性能，对比五种常用薄膜。')}
+    <div class="link-cards">
+      <a class="link-card" href="{ctx.page('film-selection.html')}"><span class="link-card-k">{ctx.esc(t['selection'])}</span><strong>{ctx.esc('BOPP vs BOPET vs CPP vs BOPA vs BOPS' if ctx.lang == 'en' else 'BOPP / BOPET / CPP / BOPA / BOPS 对比')}</strong><span>{ctx.esc('Property table and an application matrix.' if ctx.lang == 'en' else '性能对照表与应用矩阵。')}</span></a>
+      <a class="link-card" href="{ctx.page('faq.html')}"><span class="link-card-k">{ctx.esc(t['faq'])}</span><strong>{ctx.esc('Samples, MOQ, lead time, documents' if ctx.lang == 'en' else '样品、起订量、交期、单证')}</strong><span>{ctx.esc('What buyers ask before a first order.' if ctx.lang == 'en' else '首次下单前的常见疑问。')}</span></a>
+      <a class="link-card" href="{ctx.page('blog.html')}"><span class="link-card-k">{ctx.esc(t['blog'])}</span><strong>{ctx.esc('Film selection and converting notes' if ctx.lang == 'en' else '选型与转换加工笔记')}</strong><span>{ctx.esc('Eight technical articles on film performance.' if ctx.lang == 'en' else '八篇关于薄膜性能的技术文章。')}</span></a>
+    </div>
+    <div class="section-foot">{cta_band(ctx)}</div>
+  </div>
 </section>
 """
-    return document(ctx, t["products"], t["catalogue_sub"], body)
+    return document(ctx, title, description, body, jsonld=jsonld)
 
 
 def render_product(ctx, p, products):
     t = ctx.t
-    ctx.current = f"{ctx.lang}/products/{p['id']}.html"
+    ctx.current = f"{ctx.lang}/products/{p['slug']}.html"
+    ctx.nav_key = "products"
     name = p["name_en"] if ctx.lang == "en" else p["name_zh"]
     summary = p["summary_en"] if ctx.lang == "en" else p["summary_zh"]
-    summary = clean_text(summary)[:240]
-    # Detail pages show the full product description; the short summary is
-    # kept for meta tags and catalogue cards only.
+    summary = clean_text(summary)
     full_desc = clean_text(p["intro_en"]) if ctx.lang == "en" else summary
     if not full_desc:
         full_desc = summary
@@ -571,24 +777,26 @@ def render_product(ctx, p, products):
 
     # --- specification blocks
     blocks = []
-    for idx, item in enumerate(source_items):
+    flat_specs = []
+    for item in source_items:
         specs = item["specs"]
         if not specs:
             if item["text"]:
                 blocks.append(
-                    f'<div class="spec-block"><h3>{esc(item["heading"]) or esc(t["overview"])}</h3>'
-                    f'<p style="font-size:14.5px;color:var(--ink-soft)">{esc(item["text"])}</p></div>')
+                    f'<div class="spec-block"><h3>{ctx.esc(item["heading"]) or ctx.esc(t["overview"])}</h3>'
+                    f'<p class="spec-text">{ctx.esc(item["text"])}</p></div>')
             continue
         heading = item["heading"]
         rows = []
         for k, v in specs:
-            rows.append(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>")
+            rows.append(f"<tr><th scope=\"row\">{ctx.esc(k)}</th><td>{ctx.esc(v)}</td></tr>")
+            flat_specs.append((k, v))
         blocks.append(
-            f'<div class="spec-block"><h3>{esc(heading) or esc(t["overview"])}</h3>'
+            f'<div class="spec-block"><h3>{ctx.esc(heading) or ctx.esc(t["overview"])}</h3>'
             f'<div class="spec-wrap"><table class="spec-table"><tbody>{"".join(rows)}</tbody></table></div></div>')
 
     if not blocks:
-        blocks.append(f'<div class="spec-block"><p style="color:var(--muted)">{esc(t["specs_sub"])}</p></div>')
+        blocks.append(f'<div class="spec-block"><p class="muted">{ctx.esc(t["specs_sub"])}</p></div>')
 
     # --- gallery
     thumbs = ""
@@ -596,41 +804,78 @@ def render_product(ctx, p, products):
     if p["image_stems"]:
         for i, stem in enumerate(p["image_stems"]):
             src = f"img/{stem}.jpg"
-            thumbs += (f'<img src="{ctx.asset(src)}" alt="{esc(name)}" data-gallery-thumb '
-                       f'data-src="{ctx.asset(src)}" data-alt="{esc(name)}" class="{"on" if i == 0 else ""}">')
+            thumbs += (f'<img src="{ctx.asset(src)}" alt="{ctx.esc(name)} — {ctx.esc("view")} {i + 1}" '
+                       f'width="1200" height="900" loading="lazy" decoding="async" '
+                       f'data-gallery-thumb data-src="{ctx.asset(src)}" data-alt="{ctx.esc(name)}" '
+                       f'class="{"on" if i == 0 else ""}">')
     gallery = f"""<div class="gallery" data-gallery>
-  <div class="gallery-main"><img data-gallery-main src="{ctx.asset(main_src)}" alt="{esc(name)}"></div>
+  <div class="gallery-main"><img data-gallery-main src="{ctx.asset(main_src)}" alt="{ctx.esc(name)}" width="1200" height="900" decoding="async"></div>
   <div class="gallery-thumbs">{thumbs}</div>
 </div>""" if main_src else ""
 
     no_label = "Product No." if ctx.lang == "en" else "产品编号"
-    chips = f'<span class="chip">{esc(cat_name)}</span>'
-    chips += f'<span class="chip gold">{esc(no_label)} {esc(p["id"])}</span>'
     model = p["model_en"] if ctx.lang == "en" else p["model_zh"]
+    chips = f'<span class="chip">{ctx.esc(cat_name)}</span>'
+    chips += f'<span class="chip chip-gold">{ctx.esc(no_label)} {ctx.esc(p["id"])}</span>'
     if model:
-        chips += f'<span class="chip">{esc(model)}</span>'
+        chips += f'<span class="chip">{ctx.esc(model)}</span>'
 
-    feat_html = "".join(f"<li>{esc(x)}</li>" for x in highlights)
-    app_html = "".join(f"<li>{esc(x)}</li>" for x in applications)
+    feat_html = "".join(f"<li>{ctx.esc(x)}</li>" for x in highlights)
+    app_html = "".join(f"<li>{ctx.esc(x)}</li>" for x in applications)
 
     related = related_for(p, products)
     rel_html = "".join(product_card(ctx, r) for r in related)
 
+    order = ORDERING[ctx.lang]
+    order_rows = "".join(
+        f'<div class="order-row"><span class="order-k">{ctx.esc(k)}</span><span class="order-v">{ctx.esc(v)}</span></div>'
+        for k, v in order["items"])
+
+    page_title = (p["name_en"] if ctx.lang == "en" else p["name_zh"])
+    page_title = _title(ctx.lang, page_title, 52 if ctx.lang == "en" else 30)
+    suffix = f" | No. {p['id']} | APIG" if ctx.lang == "en" else f"｜编号 {p['id']}｜亚太工业集团"
+    meta_desc = site_render.clamp(
+        (summary + (" " if summary else "") +
+         ("Technical data, applications and ordering route for this grade." if ctx.lang == "en"
+          else "本牌号的技术参数、应用与订货方式。")), 158)
+
+    img_url = site_seo.SITE_ROOT + "/assets/" + p["image_main"] if p.get("image_main") else None
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"),
+         (t["products"], "/" + ctx.lang + "/products"),
+         (name, ctx.canonical())],
+        [site_seo.product(ctx.lang, ctx.current, site_render.strip_html(name),
+                          site_render.clamp(full_desc, 480), cat_name, p["id"], model,
+                          img_url, flat_specs)],
+    )
+
+    # a product whose only "intro" repeats its own name gets no duplicate lede
+    lede = summary.split("（")[0] if ctx.lang == "zh" else summary
+    if site_render.strip_html(lede).lower().strip(" .") == site_render.strip_html(name).lower().strip(" ."):
+        lede = ""
     body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['products'], ctx.page('products.html')), (name, '')], name, full_desc)}
+{page_head(ctx, [(t['home'], ctx.home()), (t['products'], ctx.page('products.html')), (site_render.clamp(name, 58), '')], name, lede, kicker=cat_name)}
 <section class="section">
   <div class="shell">
     <div class="product-layout">
-      {gallery}
-      <div class="product-head">
+      <div class="product-visual">
+        {gallery}
+        <div class="product-order">
+          <h2>{ctx.esc(order['title'])}</h2>
+          <p class="muted">{ctx.esc(order['lede'])}</p>
+          {order_rows}
+          <a class="btn btn-solid btn-block" href="mailto:sales@boppfilmsales.com?subject={quote('Inquiry about ' + strip_cjk(name) + ' (Product No. ' + p['id'] + ')')}">{ctx.esc(order['cta'])}</a>
+        </div>
+      </div>
+      <div class="product-body">
         <div class="product-tags">{chips}</div>
-        <h1>{esc(name)}</h1>
-        <p style="font-size:15.5px;color:var(--ink-soft)">{esc(full_desc)}</p>
-        {f'<h2 style="font-size:16px;margin-top:26px">{esc(t["features"])}</h2><ul class="feature-list">{feat_html}</ul>' if highlights else ''}
-        {f'<h2 style="font-size:16px;margin-top:26px">{esc(t["applications"])}</h2><ul class="app-list">{app_html}</ul>' if applications else ''}
+        {f'<p class="product-lede">{ctx.esc(full_desc)}</p>' if full_desc != summary else ''}
+        {f'<div class="product-feature"><h2>{ctx.esc(t["features"])}</h2><ul class="feature-list">{feat_html}</ul></div>' if highlights else ''}
+        {f'<div class="product-feature"><h2>{ctx.esc(t["applications"])}</h2><ul class="app-list">{app_html}</ul></div>' if applications else ''}
         <div class="product-cta">
-          <a class="btn btn-solid" href="{ctx.page('contact.html')}">{esc(t['quote_cta'])}</a>
-          <a class="btn btn-outline" href="{ctx.page('products.html')}">{esc(t['products_cta'])}</a>
+          <a class="btn btn-solid" href="{ctx.page('contact.html')}">{ctx.esc(t['quote_cta'])}</a>
+          <a class="btn btn-outline" href="{ctx.page('products.html')}?cat={ctx.esc(p['cat_slug'])}">{ctx.esc(t['products_cta'])}</a>
         </div>
       </div>
     </div>
@@ -640,7 +885,7 @@ def render_product(ctx, p, products):
 <section class="section tint">
   <div class="shell">
     {section_head(ctx, t['specs'], t['specs'], t['specs_sub'], center=False)}
-    {''.join(blocks)}
+    <div class="spec-grid">{''.join(blocks)}</div>
   </div>
 </section>
 
@@ -655,57 +900,116 @@ def render_product(ctx, p, products):
   <div class="shell">{cta_band(ctx)}</div>
 </section>
 """
-    return document(ctx, name, summary, body)
+    return document(ctx, page_title + suffix, meta_desc, body, og_type="product",
+                    og_image=img_url, og_w=1200, og_h=900, jsonld=jsonld)
 
 
 def render_blog_index(ctx):
     t = ctx.t
     ctx.current = f"{ctx.lang}/blog.html"
-    cards = "".join(post_card(ctx, a) for a in ARTICLES)
+    ctx.nav_key = "blog"
+    lead = ARTICLES[0]
+    rest = ARTICLES[1:]
+    lead_html = post_card(ctx, lead, featured=True)
+    cards = "".join(post_card(ctx, a) for a in rest)
+    title = ("Technical blog | film selection, converting and packaging"
+             if ctx.lang == "en" else "技术博客｜薄膜选型、转换加工与包装性能")
+    description = (t["blog_sub"] + (" " + str(len(ARTICLES)) + " articles on BOPP, BOPET, CPP film in practice."
+                                    if ctx.lang == "en" else "共 " + str(len(ARTICLES)) + " 篇关于 BOPP、BOPET、CPP 薄膜的实战文章。"))
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["blog"], ctx.canonical())],
+        [{
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "@id": site_seo.public_url(ctx.current) + "#blog",
+            "name": t["blog"],
+            "description": t["blog_sub"],
+            "inLanguage": site_seo.LANG_CODE[ctx.lang],
+            "publisher": {"@id": site_seo.SITE_ROOT + "/#organization"},
+            "blogPost": [site_seo.article(ctx.lang, f"{ctx.lang}/blog/{a['slug']}.html",
+                                          a["title"][ctx.lang], a["excerpt"][ctx.lang], a["date"],
+                                          a["category"][ctx.lang], a["minutes"], a["minutes"] * 210)
+                         for a in ARTICLES],
+        }],
+    )
     body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['blog'], '')], t['blog'], t['blog_sub'])}
+{page_head(ctx, [(t['home'], ctx.home()), (t['blog'], '')], 'Technical blog' if ctx.lang == 'en' else t['blog'], t['blog_sub'])}
 <section class="section">
   <div class="shell">
-    <div class="grid grid-3">{cards}</div>
+    <div class="blog-lead">{lead_html}</div>
+    <div class="grid grid-3 blog-grid">{cards}</div>
   </div>
 </section>
 <section class="section tint">
   <div class="shell">{cta_band(ctx)}</div>
 </section>
 """
-    return document(ctx, t["blog"], t["blog_sub"], body)
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def _article_html(blocks):
+    """Render article blocks: '## ' headings, '- ' bullets (grouped) and paragraphs."""
+    out = []
+    bullets = []
+
+    def flush():
+        if bullets:
+            out.append("<ul>" + "".join(f"<li>{esc(b)}</li>" for b in bullets) + "</ul>")
+            bullets.clear()
+
+    for block in blocks:
+        if block.startswith("## "):
+            flush()
+            out.append(f"<h2>{esc(block[3:])}</h2>")
+        elif block.startswith("- "):
+            bullets.append(block[2:])
+        else:
+            flush()
+            out.append(f"<p>{esc(block)}</p>")
+    flush()
+    return "".join(out)
 
 
 def render_article(ctx, article):
     t = ctx.t
     ctx.current = f"{ctx.lang}/blog/{article['slug']}.html"
+    ctx.nav_key = "blog"
     title = article["title"][ctx.lang]
-    body_parts = []
-    for block in article["body"][ctx.lang]:
-        if block.startswith("## "):
-            body_parts.append(f"<h2>{esc(block[3:])}</h2>")
-        elif block.startswith("- "):
-            items = "".join(f"<li>{esc(line[2:])}</li>" for line in [block])
-            body_parts.append(f"<ul>{items}</ul>")
-        else:
-            body_parts.append(f"<p>{esc(block)}</p>")
+    blocks = article["body"][ctx.lang]
+    body_html = _article_html(blocks)
+    words = sum(len(site_render.strip_html(b).split()) for b in blocks)
     points = "".join(f"<li>{esc(x)}</li>" for x in article["key_points"][ctx.lang])
     others = [a for a in ARTICLES if a["slug"] != article["slug"]][:3]
     rel = "".join(post_card(ctx, a) for a in others)
+    meta_title = _title(ctx.lang, title, 58 if ctx.lang == "en" else 26)
+    suffix = " | APIG blog" if ctx.lang == "en" else "｜亚太工业集团博客"
+    description = site_render.clamp(article["excerpt"][ctx.lang], 158)
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["blog"], "/" + ctx.lang + "/blog"),
+         (title, ctx.canonical())],
+        [site_seo.article(ctx.lang, ctx.current, site_render.strip_html(title), description,
+                          article["date"], article["category"][ctx.lang], article["minutes"], words)],
+    )
     body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['blog'], ctx.page('blog.html')), (title, '')], title, article['excerpt'][ctx.lang])}
+{page_head(ctx, [(t['home'], ctx.home()), (t['blog'], ctx.page('blog.html')), (site_render.clamp(title, 58), '')], title, article['excerpt'][ctx.lang], kicker=article['category'][ctx.lang])}
 <section class="section">
-  <div class="shell">
-    <div class="article-body">
+  <div class="shell article-layout">
+    <article class="article-body">
       <div class="article-meta">
-        <span class="cat" style="color:var(--green-500);font-weight:700">{esc(article['category'][ctx.lang])}</span>
-        <span>{esc(article['date'])}</span>
+        <span class="cat">{esc(article['category'][ctx.lang])}</span>
+        <span>{esc(t['published'])} {esc(article['date'])}</span>
         <span>{article['minutes']} {esc(t['minutes'])}</span>
       </div>
-      <div class="key-points"><h4>{esc(t['key_points'])}</h4><ul>{points}</ul></div>
-      <div class="prose">{''.join(body_parts)}</div>
-      <div style="margin-top:36px">{cta_band(ctx)}</div>
-    </div>
+      <div class="key-points"><h2>{esc(t['key_points'])}</h2><ul>{points}</ul></div>
+      <div class="prose">{body_html}</div>
+      <div class="article-cta">{cta_band(ctx)}</div>
+    </article>
+    <aside class="article-aside">
+      <div class="toc" data-toc aria-label="{esc(t['toc'])}"><h2>{esc(t['toc'])}</h2></div>
+      <a class="aside-link" href="{ctx.page('contact.html')}"><strong>{esc(t['quote_cta'])}</strong><span>{esc(t['article_cta_sub'])}</span></a>
+    </aside>
   </div>
 </section>
 <section class="section tint">
@@ -715,203 +1019,359 @@ def render_article(ctx, article):
   </div>
 </section>
 """
-    return document(ctx, title, article["excerpt"][ctx.lang], body)
+    return document(ctx, meta_title + suffix, description, body, og_type="article",
+                    published=article["date"], jsonld=jsonld)
 
 
 def render_about(ctx, products):
     t = ctx.t
     ctx.current = f"{ctx.lang}/about.html"
+    ctx.nav_key = "about"
     c = COMPANY[ctx.lang]
-    if ctx.lang == "en":
-        intro = ("Asia Pacific Industry Group Co., Limited is a Chinese manufacturer of flexible "
-                 "packaging films, established in Hefei, Anhui Province. The company operates "
-                 "BOPP, BOPET and CPP film lines together with coating, slitting and converting "
-                 "capacity, and supplies converters, printers and brand owners in more than 80 "
-                 "countries. The film business sits alongside the group company "
-                 "www.apigcl.com, which serves the wider industrial and trading community.")
-        story = ("The company grew out of a packaging-materials trading operation and progressively "
-                 "moved upstream into film manufacturing. That history still shapes how it works: "
-                 "a great deal of the business is technical problem-solving for converters who need "
-                 "a specific grade running reliably on their own equipment, rather than a catalogue "
-                 "purchase. Production is organised around audited lines with in-line gauge and "
-                 "defect control, so a specification agreed once keeps holding over repeat orders.")
-        capability = ("We produce biaxially oriented polypropylene, biaxially oriented polyester and "
-                      "cast polypropylene, plus coating, metallising partners, printing and converting "
-                      "support. In-house capability covers corona treatment selection, coating, "
-                      "slitting, rewinding and finished-roll conversion. Typical output serves flexible "
-                      "packaging, labelling and thermal transfer ribbon converters, print-and-lamination "
-                      "houses and trading partners who supply them.")
-        quality = ("Quality management operates under an ISO-certified system covering incoming raw "
-                   "material, in-process gauging, defect inspection, finished-reel testing and "
-                   "traceability. Every reel carries a production identity that can be traced back to "
-                   "the line and the raw material lot. Food-contact declarations, REACH and RoHS "
-                   "statements and certificates of analysis are available per grade, and documentation "
-                   "is agreed before production rather than assembled afterwards.")
-        cap_title = "Manufacturing and supply scope"
-        qual_title = "Quality, compliance and documentation"
-    else:
-        intro = ("亚太工业集团有限公司是中国合肥的柔性包装薄膜制造企业。公司拥有 BOPP、BOPET 与 CPP "
-                 "生产线，并具备涂布、分切与转换加工能力，产品供应全球 80 多个国家的转换商、印刷企业与品牌商。"
-                 "薄膜业务与集团公司 www.apigcl.com 并行，后者服务于更广泛的工业与贸易客户群体。")
-        story = ("公司由包装材料贸易起步，逐步向上游延伸至薄膜制造。这段经历至今仍影响着公司的做事方式："
-                 "大量业务是为转换商解决技术问题——让特定牌号在他们自己的设备上稳定运行——而不是简单的目录采购。"
-                 "生产围绕经过审核的产线组织，配备在线测厚与缺陷检测，因此一次确认的规格可以在重复订单中长期保持。")
-        capability = ("我们生产双向拉伸聚丙烯、双向拉伸聚酯与流延聚丙烯薄膜，并提供涂布、镀铝协作、"
-                      "印刷与转换加工支持。自有能力覆盖电晕处理选择、涂布、分切、复卷与成品卷转换。"
-                      "典型产出服务于软包装、标签与热转印转换企业、印刷复合企业，以及为其供货的贸易伙伴。")
-        quality = ("质量管理体系通过 ISO 认证，覆盖原料进厂、在制测厚、缺陷检验、成品卷测试与可追溯性。"
-                   "每一卷都带有可回溯至产线与原料批次的生产标识。每个牌号均可提供食品接触声明、REACH 与 RoHS "
-                   "声明及检测报告，相关文件在生产前即确认，而非事后补齐。")
-        cap_title = "制造与供应范围"
-        qual_title = "质量、合规与文件"
-
-    pillars = "".join(
-        f'<div class="pillar"><div class="ico">{i:02d}</div><div><h4>{esc(title)}</h4><p>{esc(text)}</p></div></div>'
-        for i, (title, text) in enumerate([
-            (t["our_story"], story),
-            (cap_title, capability),
-            (qual_title, quality),
-        ], 1)
-    )
+    a = ABOUT[ctx.lang]
     cats = {}
     for p in products:
         cats.setdefault(p["cat_slug"], p["cat_name"] if ctx.lang == "en" else p["cat_name_zh"])
-    cat_html = "".join(f'<span class="chip">{esc(v)}</span>' for v in cats.values())
-
+    cat_html = "".join(
+        f'<a class="chip chip-link" href="{ctx.page("products.html")}?cat={ctx.esc(slug)}">{ctx.esc(name)}</a>'
+        for slug, name in cats.items())
+    pillars = "".join(
+        f'<div class="pillar"><div class="ico" aria-hidden="true">{i:02d}</div>'
+        f'<div><h3>{esc(title)}</h3><p>{esc(text)}</p></div></div>'
+        for i, (title, text) in enumerate([
+            (t["our_story"], a["story"]),
+            (t["capability"], a["capability"]),
+            (t["quality"], a["quality"]),
+            (t["contact"], a["export"]),
+        ], 1)
+    )
+    title = ("About Asia Pacific Industry Group | film manufacturing in Hefei"
+             if ctx.lang == "en" else "关于亚太工业集团｜合肥薄膜制造企业")
+    description = site_render.clamp(a["intro"], 158)
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["about"], ctx.canonical())],
+        [{"@context": "https://schema.org", "@type": "AboutPage",
+          "url": site_seo.public_url(ctx.current), "name": t["about"],
+          "description": description,
+          "about": {"@id": site_seo.SITE_ROOT + "/#organization"},
+          "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"}}],
+    )
     body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['about'], '')], t['about'], intro)}
+{page_head(ctx, [(t['home'], ctx.home()), (t['about'], '')], 'About Asia Pacific Industry Group' if ctx.lang == 'en' else '关于亚太工业集团', a['intro'])}
 <section class="section">
-  <div class="shell split">
-    <div>{pillars}</div>
-    <div>
-      <h2 style="font-size:22px">{esc(t['capability'])}</h2>
-      <p style="color:var(--muted);font-size:15px">{esc(intro)}</p>
-      <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:9px">{cat_html}</div>
-      <div style="margin-top:30px">{cta_band(ctx)}</div>
-    </div>
+  <div class="shell about-grid">
+    <div class="about-main">{pillars}</div>
+    <aside class="about-aside">
+      {fact_grid(MANUFACTURING_FACTS[ctx.lang], 'stacked')}
+      <div class="about-markets">
+        <h3>{esc('Where we ship' if ctx.lang == 'en' else '出口市场')}</h3>
+        <p>{esc(a['markets'])}</p>
+      </div>
+      <div class="about-families">
+        <h3>{esc(t['families'])}</h3>
+        <div class="chip-row">{cat_html}</div>
+      </div>
+      <a class="btn btn-solid btn-block" href="{ctx.page('manufacturing.html')}">{esc(t['capabilities'])}</a>
+    </aside>
   </div>
 </section>
 <section class="section tint">
   <div class="shell">
-    <div class="contact-layout">
-      {contact_info_card(ctx)}
-      <div>
-        <h2 style="font-size:20px;margin-bottom:14px">{esc(t['contact'])}</h2>
-        {inquiry_form(ctx)}
-      </div>
-    </div>
+    {section_head(ctx, t['capability'], 'What leaves the plant' if ctx.lang == 'en' else '出厂的产品', 'Families, formats and the converting we do in-house.' if ctx.lang == 'en' else '产品族、形态以及厂内完成的加工环节。')}
+    <div class="family-grid compact">{''.join(f'<a class="family-card" href="{ctx.page("products.html")}?cat={ctx.esc(f["slug"])}"><div class="family-media"><img src="{ctx.asset("img/" + f["img"])}" alt="{ctx.esc(f[ctx.lang][0])}" width="1200" height="900" loading="lazy" decoding="async"></div><div class="family-body"><h3>{ctx.esc(f[ctx.lang][0])}</h3><p>{ctx.esc(f[ctx.lang][1])}</p><span class="family-link">{ctx.esc(t["browse_family"])} <span aria-hidden="true">&rarr;</span></span></div></a>' for f in GRADE_FAMILIES)}</div>
   </div>
 </section>
-"""
-    return document(ctx, t["about"], intro, body)
-
-
-def render_contact(ctx):
-    t = ctx.t
-    ctx.current = f"{ctx.lang}/contact.html"
-    c = COMPANY[ctx.lang]
-    body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['contact'], '')], t['contact'], c['tagline'])}
 <section class="section">
+  <div class="shell">
+    {section_head(ctx, t['blog'], t['latest_posts'], t['latest_posts_sub'])}
+    <div class="grid grid-3">{''.join(post_card(ctx, x) for x in ARTICLES[:3])}</div>
+  </div>
+</section>
+<section class="section tint">
   <div class="shell contact-layout">
     {contact_info_card(ctx)}
     {inquiry_form(ctx)}
   </div>
 </section>
 """
-    return document(ctx, t["contact"], c["tagline"], body)
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def render_contact(ctx):
+    t = ctx.t
+    ctx.current = f"{ctx.lang}/contact.html"
+    ctx.nav_key = "contact"
+    c = COMPANY[ctx.lang]
+    title = ("Contact the export desk | BOPP, BOPET and CPP film enquiries"
+             if ctx.lang == "en" else "联系我们｜BOPP、BOPET、CPP 薄膜询盘与外贸部门")
+    description = ("Contact Asia Pacific Industry Group in Hefei: sales@boppfilmsales.com, "
+                   "+86-551-64687285 and WhatsApp. Samples, specifications and quotations answered "
+                   "within one working day.")
+    if ctx.lang == "zh":
+        description = "联系亚太工业集团合肥总部：sales@boppfilmsales.com、+86-551-64687285、WhatsApp。样品、规格与报价将在一个工作日内回复。"
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["contact"], ctx.canonical())],
+        [{"@context": "https://schema.org", "@type": "ContactPage",
+          "url": site_seo.public_url(ctx.current), "name": t["contact"],
+          "description": description,
+          "about": {"@id": site_seo.SITE_ROOT + "/#organization"}}],
+    )
+    body = f"""
+{page_head(ctx, [(t['home'], ctx.home()), (t['contact'], '')], 'Contact the export desk' if ctx.lang == 'en' else t['contact'], c['tagline'])}
+<section class="section">
+  <div class="shell contact-layout">
+    {contact_info_card(ctx)}
+    {inquiry_form(ctx)}
+  </div>
+</section>
+<section class="section tint">
+  <div class="shell">
+    {section_head(ctx, t['contact'], 'What happens next' if ctx.lang == 'en' else '接下来的流程', 'Three steps from your message to a quotation.' if ctx.lang == 'en' else '从您的信息到报价，只需三步。')}
+    {process_steps(ctx, PROCESS_STEPS[ctx.lang][:3])}
+  </div>
+</section>
+"""
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def render_faq(ctx):
+    t = ctx.t
+    ctx.current = f"{ctx.lang}/faq.html"
+    ctx.nav_key = "faq"
+    items = FAQ_ITEMS[ctx.lang]
+    title = ("FAQ | film grades, samples, lead time and delivery"
+             if ctx.lang == "en" else "常见问题｜牌号、样品、交期与交付")
+    description = ("Answers on manufacturing, minimum order, samples, lead time, documents, "
+                   "custom widths and delivery terms for BOPP, BOPET and CPP film orders.")
+    if ctx.lang == "zh":
+        description = "关于 BOPP、BOPET、CPP 薄膜订单的制造、起订量、样品、交期、单证、定制宽度与交货条款的解答。"
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["faq"], ctx.canonical())],
+        [site_seo.faq(ctx.lang, items),
+         {"@context": "https://schema.org", "@type": "WebPage",
+          "url": site_seo.public_url(ctx.current), "name": t["faq_title"],
+          "description": description,
+          "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"}}],
+    )
+    body = f"""
+{page_head(ctx, [(t['home'], ctx.home()), (t['faq'], '')], t['faq_title'], t['faq_sub'])}
+<section class="section">
+  <div class="shell faq-layout">
+    <div class="faq-main">{faq_list(items, open_first=True)}</div>
+    <aside class="faq-aside">
+      <div class="aside-card">
+        <h3>{esc(t['contact_title'])}</h3>
+        <p>{esc(t['contact_sub'])}</p>
+        <a class="btn btn-solid btn-block" href="{ctx.page('contact.html')}">{esc(t['enquire'])}</a>
+        <a class="text-link" href="mailto:sales@boppfilmsales.com">sales@boppfilmsales.com</a>
+      </div>
+      <a class="aside-link" href="{ctx.page('manufacturing.html')}"><strong>{esc(t['capabilities'])}</strong><span>{esc('Lines, process control and export documents.' if ctx.lang == 'en' else '产线、过程控制与出口单证。')}</span></a>
+      <a class="aside-link" href="{ctx.page('film-selection.html')}"><strong>{esc(t['selection'])}</strong><span>{esc('Which film suits which pack.' if ctx.lang == 'en' else '哪种包装该用哪种薄膜。')}</span></a>
+    </aside>
+  </div>
+</section>
+<section class="section tint">
+  <div class="shell">{cta_band(ctx)}</div>
+</section>
+"""
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def render_manufacturing(ctx):
+    t = ctx.t
+    ctx.current = f"{ctx.lang}/manufacturing.html"
+    ctx.nav_key = "capabilities"
+    m = MANUFACTURING[ctx.lang]
+    title = ("Manufacturing, quality control and export delivery | APIG"
+             if ctx.lang == "en" else "生产、质检与出口交付｜亚太工业集团")
+    description = ("Four plants on roughly 300 acres in Hefei, in-line gauging, reel testing and "
+                   "export documentation for BOPP, BOPET and CPP film.")
+    if ctx.lang == "zh":
+        description = "位于合肥、约 300 英亩厂区的 4 座工厂：在线测厚、成品卷检测与出口单证，覆盖 BOPP、BOPET 与 CPP 薄膜。"
+    sections = []
+    for i, sec in enumerate(m["sections"]):
+        parts = [f'<span class="kicker">{esc(sec["kicker"])}</span>',
+                 f'<h2 class="section-title">{esc(sec["title"])}</h2>']
+        parts += [f'<p>{esc(x)}</p>' for x in sec.get("body", [])]
+        if sec.get("steps"):
+            parts.append(process_steps(ctx, sec["steps"]))
+        if sec.get("bullets"):
+            parts.append('<ul class="check-list">' + "".join(f"<li>{esc(x)}</li>" for x in sec["bullets"]) + "</ul>")
+        if sec.get("table"):
+            parts.append(table_scroll(sec["table"]["head"], sec["table"]["rows"]))
+        cls = "mfg-row" + (" reverse" if i % 2 else "")
+        sections.append(f'<div class="{cls}" id="{esc(sec["id"])}"><div class="mfg-copy">{"".join(parts)}</div></div>')
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["capabilities"], ctx.canonical())],
+        [{"@context": "https://schema.org", "@type": "WebPage",
+          "url": site_seo.public_url(ctx.current), "name": t["capabilities"],
+          "description": description,
+          "about": {"@id": site_seo.SITE_ROOT + "/#organization"},
+          "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"}}],
+    )
+    body = f"""
+{page_head(ctx, [(t['home'], ctx.home()), (t['capabilities'], '')], t['capabilities'], m['lede'])}
+<section class="section section-tight">
+  <div class="shell">
+    {fact_grid(MANUFACTURING_FACTS[ctx.lang], 'wide')}
+  </div>
+</section>
+<section class="section tint">
+  <div class="shell mfg-flow">{''.join(sections)}</div>
+</section>
+<section class="section band band-photo">
+  <div class="shell">
+    <h2 class="section-title">{esc('See the numbers behind the claims' if ctx.lang == 'en' else '用数据支撑每一项承诺')}</h2>
+    <p class="band-lede">{esc('Ask for a data sheet, a certificate of analysis or a sample reel — all three come from the same line the order will run on.' if ctx.lang == 'en' else '可以索取参数表、检测报告或试机卷——三者都来自您订单将要运行的那条产线。')}</p>
+    {cta_band(ctx)}
+  </div>
+</section>
+"""
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def render_selection(ctx):
+    t = ctx.t
+    ctx.current = f"{ctx.lang}/film-selection.html"
+    ctx.nav_key = "products"
+    s = SELECTION[ctx.lang]
+    title = ("Film selection guide | BOPP vs BOPET vs CPP vs BOPA vs BOPS"
+             if ctx.lang == "en" else "薄膜选型指南｜BOPP / BOPET / CPP / BOPA / BOPS 对比")
+    description = site_render.clamp(s["lede"], 158)
+    questions = "".join(
+        f'<div class="q-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in s["questions"])
+    jsonld = page_jsonld(
+        ctx,
+        [(t["home"], "/" + ctx.lang + "/"), (t["selection"], ctx.canonical())],
+        [{"@context": "https://schema.org", "@type": "TechArticle",
+          "headline": title, "url": site_seo.public_url(ctx.current),
+          "description": description,
+          "inLanguage": site_seo.LANG_CODE[ctx.lang],
+          "author": {"@id": site_seo.SITE_ROOT + "/#organization"},
+          "publisher": {"@id": site_seo.SITE_ROOT + "/#organization"},
+          "about": ["BOPP film", "BOPET film", "CPP film", "BOPA film", "BOPS film"],
+          "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"}}],
+    )
+    body = f"""
+{page_head(ctx, [(t['home'], ctx.home()), (t['products'], ctx.page('products.html')), (t['selection'], '')], t['selection'], s['lede'], kicker=t['products'])}
+<section class="section">
+  <div class="shell">
+    {compare_table(s['compare_head'], s['compare_rows'])}
+  </div>
+</section>
+<section class="section tint">
+  <div class="shell">
+    {section_head(ctx, t['selection'], s['matrix_title'], '')}
+    {matrix_table(s['matrix_head'], s['matrix_rows'], s['matrix_legend'])}
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    {section_head(ctx, t['selection'], s['questions_title'])}
+    <div class="q-grid">{questions}</div>
+    <p class="note">{esc(s['note'])}</p>
+    <div class="section-foot">{cta_band(ctx)}</div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="shell">
+    {section_head(ctx, t['blog'], t['latest_posts'], t['latest_posts_sub'])}
+    <div class="grid grid-3">{''.join(post_card(ctx, x) for x in ARTICLES[:3])}</div>
+  </div>
+</section>
+"""
+    return document(ctx, title, description, body, jsonld=jsonld)
+
+
+def render_404(ctx):
+    """Standalone 404 page with root-absolute links (it can be served at any depth)."""
+    t = ctx.t
+    ctx.current = f"{ctx.lang}/404.html"
+    ctx.nav_key = ""
+    body = f"""
+<section class="page-head error-head">
+  <div class="shell">
+    <span class="eyebrow eyebrow-line">404</span>
+    <h1>{esc(t['not_found_title'])}</h1>
+    <p class="lede">{esc(t['not_found_body'])}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    <div class="link-cards">
+      <a class="link-card" href="{ctx.page('products.html')}"><span class="link-card-k">01</span><strong>{esc(t['catalogue'])}</strong><span>{esc('173 references across six families.' if ctx.lang == 'en' else '六个产品族、173 个型号。')}</span></a>
+      <a class="link-card" href="{ctx.page('blog.html')}"><span class="link-card-k">02</span><strong>{esc(t['blog'])}</strong><span>{esc('Technical articles on film performance.' if ctx.lang == 'en' else '关于薄膜性能的技术文章。')}</span></a>
+      <a class="link-card" href="{ctx.page('contact.html')}"><span class="link-card-k">03</span><strong>{esc(t['contact'])}</strong><span>{esc('Ask the export desk directly.' if ctx.lang == 'en' else '直接联系外贸部门。')}</span></a>
+    </div>
+  </div>
+</section>
+"""
+    return document(ctx, "Page not found (404) | Asia Pacific Industry Group" if ctx.lang == "en"
+                    else "页面未找到 (404)｜亚太工业集团",
+                    "The requested page could not be found. Browse the film catalogue or the technical blog."
+                    if ctx.lang == "en" else "请求的页面不存在，可浏览产品目录或技术博客。",
+                    body, robots="noindex, follow", alternates=False)
 
 
 def render_gateway():
-    """Root index: pick a language, then leave.
-    Matches the live gateway page (canonical/OG tags, remembered
-    language choice via localStorage, English default)."""
-    return """<!DOCTYPE html>
+    """Root index: a real page for crawlers, a language choice for visitors."""
+    facts = "".join(
+        f'<li><span>{esc(n)}</span>{esc(l)}</li>' for n, l in KEY_FACTS["en"])
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asia Pacific Industry Group Co., Limited | BOPP, BOPET &amp; CPP Films</title>
-<meta name="description" content="Asia Pacific Industry Group Co., Limited - BOPP, BOPET and CPP packaging films from Hefei, Anhui, China. Technical blog, product catalogue and contact details.">
-<link rel="canonical" href="https://blog.boppfilmsales.com/en/">
-<link rel="alternate" hreflang="en" href="https://blog.boppfilmsales.com/en/">
-<link rel="alternate" hreflang="zh-CN" href="https://blog.boppfilmsales.com/zh/">
-<link rel="alternate" hreflang="x-default" href="https://blog.boppfilmsales.com/en/">
+<title>Asia Pacific Industry Group | BOPP, BOPET &amp; CPP film manufacturer</title>
+<meta name="description" content="Asia Pacific Industry Group makes BOPP, BOPET and CPP packaging and labelling films in Hefei, China. Choose the English or Chinese site: product catalogue, technical blog and export desk.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{site_seo.SITE_ROOT}/en/">
+<link rel="alternate" hreflang="en" href="{site_seo.SITE_ROOT}/en/">
+<link rel="alternate" hreflang="zh-Hans" href="{site_seo.SITE_ROOT}/zh/">
+<link rel="alternate" hreflang="x-default" href="{site_seo.SITE_ROOT}/en/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Asia Pacific Industry Group Co., Limited">
-<meta property="og:title" content="Asia Pacific Industry Group Co., Limited | BOPP, BOPET &amp; CPP Films">
-<meta property="og:description" content="BOPP, BOPET and CPP packaging films from Hefei, Anhui, China. Flexible packaging and labelling films for more than 80 countries.">
-<meta property="og:url" content="https://blog.boppfilmsales.com/">
+<meta property="og:site_name" content="{esc(site_seo.SITE_NAME)}">
+<meta property="og:title" content="Asia Pacific Industry Group | BOPP, BOPET &amp; CPP film manufacturer">
+<meta property="og:description" content="BOPP, BOPET and CPP films from Hefei, China. Product catalogue, technical blog and export desk in English and Chinese.">
+<meta property="og:url" content="{site_seo.SITE_ROOT}/">
+<meta property="og:image" content="{site_seo.OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
-<meta name="theme-color" content="#064e3b">
+<meta name="theme-color" content="#063b2f">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+{site_seo.jsonld_script(site_seo.organization("en"), site_seo.website("en"))}
 <script>
-(function () {
+(function () {{
   // The English site is the default entry point for the bare domain. The
   // Chinese site stays reachable at /zh/ and through the language switcher;
   // a visitor only lands there again after picking it explicitly.
   var stored = null;
-  try { stored = localStorage.getItem('apig_lang'); } catch (e) {}
-  location.replace(stored === 'zh' ? 'zh/' : 'en/');
-})();
+  try {{ stored = localStorage.getItem('apig_lang'); }} catch (e) {{}}
+  location.replace(stored === 'zh' ? '/zh/' : '/en/');
+}})();
 </script>
 </head>
-<body>
-<main id="main">
-  <section class="hero" style="min-height:82vh;display:grid;place-items:center;text-align:center">
-    <div class="shell hero-inner">
-      <span class="eyebrow" style="justify-content:center">Asia Pacific Industry Group Co., Limited</span>
-      <h1>BOPP, BOPET &amp; CPP Films</h1>
-      <p class="hero-sub" style="margin-left:auto;margin-right:auto">Hefei, Anhui, China &middot; Flexible packaging and labelling films for more than 80 countries.</p>
-      <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-gold" href="en/" onclick="try{localStorage.setItem('apig_lang','en')}catch(e){}">English site</a>
-        <a class="btn btn-line" href="zh/" onclick="try{localStorage.setItem('apig_lang','zh')}catch(e){}">中文网站</a>
-      </div>
-      <noscript><p style="margin-top:26px"><a href="en/" style="color:var(--gold)">English</a> &middot; <a href="zh/" style="color:var(--gold)">中文</a></p></noscript>
+<body class="gateway">
+<main id="main" class="gateway-main">
+  <div class="gateway-inner">
+    <span class="brand-mark" aria-hidden="true">API</span>
+    <p class="gateway-name">Asia Pacific Industry Group Co., Limited</p>
+    <h1>BOPP, BOPET &amp; CPP films, made on our own lines in Hefei</h1>
+    <p class="gateway-lede">Packaging and labelling films for converters in more than 80 countries. Choose a language to enter the catalogue, the technical blog and the export desk.</p>
+    <div class="gateway-actions">
+      <a class="btn btn-gold" href="/en/" onclick="try{{localStorage.setItem('apig_lang','en')}}catch(e){{}}">English site</a>
+      <a class="btn btn-line" href="/zh/" onclick="try{{localStorage.setItem('apig_lang','zh')}}catch(e){{}}">中文网站</a>
     </div>
-  </section>
-</main>
-</body>
-</html>
-"""
-    return """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asia Pacific Industry Group Co., Limited | BOPP, BOPET &amp; CPP Films</title>
-<meta name="description" content="Asia Pacific Industry Group Co., Limited - BOPP, BOPET and CPP packaging films from Hefei, Anhui, China. Technical blog, product catalogue and contact details.">
-<link rel="alternate" hreflang="en" href="/en/">
-<link rel="alternate" hreflang="zh-CN" href="/zh/">
-<link rel="alternate" hreflang="x-default" href="/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
-<script>
-(function () {
-  var zh = /^zh/i.test(navigator.language || '') || /^zh/i.test(navigator.userLanguage || '');
-  location.replace(zh ? 'zh/' : 'en/');
-})();
-</script>
-</head>
-<body>
-<main id="main">
-  <section class="hero" style="min-height:82vh;display:grid;place-items:center;text-align:center">
-    <div class="shell hero-inner">
-      <span class="eyebrow" style="justify-content:center">Asia Pacific Industry Group Co., Limited</span>
-      <h1>BOPP, BOPET &amp; CPP Films</h1>
-      <p class="hero-sub" style="margin-left:auto;margin-right:auto">Hefei, Anhui, China &middot; Flexible packaging and labelling films for more than 80 countries.</p>
-      <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-gold" href="en/">English site</a>
-        <a class="btn btn-line" href="zh/">中文网站</a>
-      </div>
-      <noscript><p style="margin-top:26px"><a href="en/" style="color:var(--gold)">English</a> &middot; <a href="zh/" style="color:var(--gold)">中文</a></p></noscript>
-    </div>
-  </section>
+    <ul class="gateway-facts">{facts}</ul>
+    <p class="gateway-contact">sales@boppfilmsales.com &middot; +86-551-64687285 &middot; No.3399 Luzhou Ave., Hefei, Anhui, China</p>
+  </div>
 </main>
 </body>
 </html>
@@ -927,11 +1387,22 @@ def write(path, content):
         fh.write(content)
 
 
+def write_text(path, content):
+    """Plain UTF-8 files (sitemap, robots) keep LF — they are not HTML pages."""
+    full = os.path.join(HERE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+
+
 def main():
     products, images = load_products()
     products = prepare_products(products, images)
     print("products ready:", len(products))
     total = 0
+    # The language gateway at "/" canonicalises to /en/, so it is deliberately
+    # not listed in the sitemap: only canonical URLs belong there.
+    pages = []
     for lang in ("en", "zh"):
         ctx0 = Ctx(lang, 0)
         ctx1 = Ctx(lang, 1)
@@ -940,23 +1411,41 @@ def main():
         write(f"{lang}/blog.html", render_blog_index(ctx0))
         write(f"{lang}/about.html", render_about(ctx0, products))
         write(f"{lang}/contact.html", render_contact(ctx0))
+        write(f"{lang}/faq.html", render_faq(ctx0))
+        write(f"{lang}/manufacturing.html", render_manufacturing(ctx0))
+        write(f"{lang}/film-selection.html", render_selection(ctx0))
         for p in products:
-            write(f"{lang}/products/{p['id']}.html", render_product(ctx1, p, products))
+            write(f"{lang}/products/{p['slug']}.html", render_product(ctx1, p, products))
         for a in ARTICLES:
             write(f"{lang}/blog/{a['slug']}.html", render_article(ctx1, a))
-        total += len(products) + len(ARTICLES) + 5
-        print(f"  {lang}: {len(products)} products, {len(ARTICLES)} articles")
+        # 404 pages use root-absolute paths
+        write(f"{lang}/404.html", render_404(Ctx(lang, 0, absolute=True)))
+        pages += [f"{lang}/index.html", f"{lang}/products.html", f"{lang}/blog.html",
+                  f"{lang}/about.html", f"{lang}/contact.html", f"{lang}/faq.html",
+                  f"{lang}/manufacturing.html", f"{lang}/film-selection.html"]
+        pages += [f"{lang}/products/{p['slug']}.html" for p in products]
+        pages += [f"{lang}/blog/{a['slug']}.html" for a in ARTICLES]
+        total += len(products) + len(ARTICLES) + 8
+        print(f"  {lang}: {len(products)} products, {len(ARTICLES)} articles, 8 section pages")
     write("index.html", render_gateway())
+    write("404.html", render_404(Ctx("en", 0, absolute=True)))
 
     # legacy URLs -> new locations
     lines = []
     for p in products:
-        lines.append(f"/product-{p['id']}.html  /en/products/{p['id']}  301")
+        lines.append(f"/product-{p['id']}.html  /en/products/{p['slug']}  301")
+        if p["slug"] != p["id"]:
+            for lg in ("en", "zh"):
+                lines.append(f"/{lg}/products/{p['id']}  /{lg}/products/{p['slug']}  301")
     for legacy in ("bopet", "bops", "heatseal", "lamination"):
         lines.append(f"/{legacy}.html  /en/products.html  301")
     lines.append("/product-*.html  /en/products.html  301")
     write("_redirects", "\n".join(lines) + "\n")
-    print("pages written:", total + 1)
+
+    write_text("sitemap.xml", site_seo.sitemap_xml(pages))
+    write_text("robots.txt", site_seo.ROBOTS)
+    print("pages written:", total + 2)
+    print("sitemap entries:", len(pages))
 
 
 if __name__ == "__main__":
