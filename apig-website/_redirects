@@ -166,7 +166,9 @@
 /product-459.html  /en/products/459  301
 /product-408.html  /en/products/408  301
 /product-406.html  /en/products/406  301
-/product-404.html  /en/products/404  301
+/product-404.html  /en/products/404-grade  301
+/en/products/404  /en/products/404-grade  301
+/zh/products/404  /zh/products/404-grade  301
 /product-383.html  /en/products/383  301
 /product-381.html  /en/products/381  301
 /product-377.html  /en/products/377  301
