@@ -221,15 +221,36 @@ h4 { font-size: 16px; }
 }
 .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .brand-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--green-900);
   letter-spacing: .005em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
+.brand-name-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Site qualifier: this domain is the blog of the corporate site, not the site
+   itself, so the mark names which one the visitor is on. */
+.brand-tag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(217, 154, 27, .4);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #7d5504;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html[lang^="zh"] .brand-tag { font-size: 10px; letter-spacing: .04em; }
+.brand-tag-sub { display: none; color: #8a5d00; font-weight: 800; }
 .brand-sub {
   font-size: 9.5px;
   font-weight: 600;
@@ -294,6 +315,7 @@ h4 { font-size: 16px; }
   padding: 4px 12px;
   border-radius: 999px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .lang-switch a.on { background: var(--green-900); color: #fff; }
 .lang-switch a:hover:not(.on) { color: var(--green-900); }
@@ -1484,7 +1506,21 @@ h4 { font-size: 16px; }
 .gateway-main { min-height: 100vh; display: grid; place-items: center; padding: 40px 24px; }
 .gateway-inner { max-width: 740px; text-align: center; color: #fff; }
 .gateway-inner .brand-mark { margin: 0 auto 18px; width: 60px; height: 52px; font-size: 17px; }
-.gateway-name { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.gateway-name { margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.gateway-site {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: 4px 14px;
+  border: 1px solid rgba(242, 182, 50, .5);
+  border-radius: 999px;
+  background: rgba(242, 182, 50, .12);
+  color: #f7d488;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
 .gateway h1 { color: #fff; font-size: clamp(28px, 4.6vw, 46px); }
 .gateway-lede { max-width: 58ch; margin: 0 auto 28px; font-size: 16px; color: rgba(255, 255, 255, .78); }
 .gateway-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
@@ -1509,11 +1545,34 @@ h4 { font-size: 16px; }
 .btn-block { display: flex; }
 
 /* --------------------------------------------------------- 10. responsive -- */
+@media (max-width: 1100px) {
+  /* the switch has to stay on one line next to seven nav items */
+  .lang-switch { font-size: 12px; }
+  .lang-switch a { padding: 4px 9px; }
+}
+
 @media (max-width: 1180px) {
   .brand-name { font-size: 13px; }
   .nav { gap: 14px; }
   .nav-list { gap: 0; }
   .nav-list a { padding: 8px 9px; font-size: 13.5px; }
+}
+
+/* Narrow desktops: keep the qualifier beside the name instead of letting the
+   nav squeeze the lockup until the ellipsis eats it. */
+@media (max-width: 1060px) {
+  .brand-name { gap: 6px; }
+  .nav-list a { padding: 8px 7px; font-size: 13px; }
+  /* no room for a pill beside the name: the qualifier leads the strapline and
+     stays visible when the strapline is truncated */
+  .brand-tag { display: none; }
+  .brand-tag-sub { display: inline; }
+}
+
+@media (max-width: 900px) {
+  /* tightest desktop range: pull the nav in so the lockup keeps its name */
+  .nav { gap: 10px; }
+  .nav-list a { padding: 8px 5px; }
 }
 
 @media (max-width: 1020px) {
@@ -1575,6 +1634,12 @@ h4 { font-size: 16px; }
   .pager { gap: 10px 14px; }
   .page-head.has-aside .shell { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .page-head-aside { padding: 16px 18px; }
+}
+
+@media (max-width: 400px) {
+  /* 360px phones: trim the mark instead of truncating the company name */
+  .brand { gap: 10px; }
+  .brand-mark { width: 44px; height: 38px; font-size: 13px; }
 }
 
 @media (max-width: 640px) {

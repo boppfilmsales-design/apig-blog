@@ -351,6 +351,10 @@ def header(ctx):
     other = "zh" if ctx.lang == "en" else "en"
     brand_name = ("ASIA PACIFIC INDUSTRY GROUP" if ctx.lang == "en"
                   else "亚太工业集团有限公司")
+    # The blog site carries the same company mark as the corporate site, so the
+    # lockup names the site itself next to it (on phones the qualifier moves to
+    # the start of the strapline instead of squeezing the company name).
+    brand_tag = "Blog Website" if ctx.lang == "en" else "博客网站"
     brand_sub = ("BOPP · BOPET · BOPS FILMS · THERMAL FILM · ADHESIVE TAPE"
                  if ctx.lang == "en" else "BOPP · BOPET · BOPS 薄膜 · 热封膜 · 胶粘带")
     return f"""<header class="site-header">
@@ -358,8 +362,11 @@ def header(ctx):
     <a class="brand" href="{ctx.home()}" aria-label="{esc(COMPANY[ctx.lang]['legal_name'])}">
       <span class="brand-mark" aria-hidden="true">API</span>
       <span class="brand-text">
-        <span class="brand-name">{esc(brand_name)}</span>
-        <span class="brand-sub">{esc(brand_sub)}</span>
+        <span class="brand-name">
+          <span class="brand-name-main">{esc(brand_name)}</span>
+          <span class="brand-tag">{esc(brand_tag)}</span>
+        </span>
+        <span class="brand-sub"><span class="brand-tag-sub">{esc(brand_tag)} · </span>{esc(brand_sub)}</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="{esc(ctx.t['menu'])}" aria-expanded="false" aria-controls="site-nav">

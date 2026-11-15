@@ -1395,8 +1395,8 @@ def render_gateway():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asia Pacific Industry Group | BOPP, BOPET &amp; CPP film manufacturer</title>
-<meta name="description" content="Asia Pacific Industry Group makes BOPP, BOPET and CPP packaging and labelling films in Hefei, China. Choose the English or Chinese site: product catalogue, technical blog and export desk.">
+<title>Asia Pacific Industry Group — Blog Website | BOPP, BOPET &amp; CPP film manufacturer</title>
+<meta name="description" content="The blog website of Asia Pacific Industry Group: BOPP, BOPET and CPP packaging and labelling films made in Hefei, China. Choose the English or Chinese site for the product catalogue, technical blog and export desk.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{site_seo.SITE_ROOT}/en/">
 <link rel="alternate" hreflang="en" href="{site_seo.SITE_ROOT}/en/">
@@ -1404,7 +1404,7 @@ def render_gateway():
 <link rel="alternate" hreflang="x-default" href="{site_seo.SITE_ROOT}/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(site_seo.SITE_NAME)}">
-<meta property="og:title" content="Asia Pacific Industry Group | BOPP, BOPET &amp; CPP film manufacturer">
+<meta property="og:title" content="Asia Pacific Industry Group — Blog Website | BOPP, BOPET &amp; CPP film manufacturer">
 <meta property="og:description" content="BOPP, BOPET and CPP films from Hefei, China. Product catalogue, technical blog and export desk in English and Chinese.">
 <meta property="og:url" content="{site_seo.SITE_ROOT}/">
 <meta property="og:image" content="{site_seo.OG_IMAGE}">
@@ -1432,6 +1432,7 @@ def render_gateway():
   <div class="gateway-inner">
     <span class="brand-mark" aria-hidden="true">API</span>
     <p class="gateway-name">Asia Pacific Industry Group Co., Limited</p>
+    <p class="gateway-site">Blog Website · 博客网站</p>
     <h1>BOPP, BOPET &amp; CPP films, made on our own lines in Hefei</h1>
     <p class="gateway-lede">Packaging and labelling films for converters in more than 80 countries. Choose a language to enter the catalogue, the technical blog and the export desk.</p>
     <div class="gateway-actions">
