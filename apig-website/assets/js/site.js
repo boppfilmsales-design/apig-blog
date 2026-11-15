@@ -1,6 +1,7 @@
 /* Interactive behaviour for the APIG bilingual site: mobile menu, catalogue
-   filtering / search, product gallery switching, article table of contents.
-   Everything degrades gracefully — the site works with JS switched off. */
+   filtering / search / pagination, product gallery switching, article table of
+   contents.  Everything degrades gracefully — the site works with JS switched
+   off (page 1 of the catalogue is rendered by the generator). */
 (function () {
   "use strict";
 
@@ -31,7 +32,7 @@
     });
   }
 
-  // ------------------------------------------- catalogue filter + search
+  // ------------------------------- catalogue filter + search + pagination
   var filterRoot = document.querySelector("[data-filter-root]");
   if (filterRoot) {
     var scope = filterRoot.closest("[data-catalogue]") || filterRoot.parentNode;
@@ -40,7 +41,18 @@
     var searchInput = filterRoot.querySelector("[data-search]");
     var counter = document.querySelector("[data-count]");
     var empty = document.querySelector("[data-empty]");
+    var pager = document.querySelector("[data-pager]");
+    var pagerRange = pager && pager.querySelector("[data-pager-range]");
+    var pagerNums = pager && pager.querySelector("[data-pager-nums]");
+    var pagerControls = pager && pager.querySelector("[data-pager-controls]");
+    var prevBtn = pager && pager.querySelector("[data-pager-prev]");
+    var nextBtn = pager && pager.querySelector("[data-pager-next]");
+    var perPage = (pager && parseInt(pager.getAttribute("data-per-page"), 10)) || 24;
+    var rangeTpl = (pager && pager.getAttribute("data-tpl-range")) || "{start}–{end} of {total}";
+    var gotoLabel = (pager && pager.getAttribute("data-tpl-goto")) || "page {page}";
     var active = "all";
+    var page = 1;
+    var pages = 1;
 
     function matches(card) {
       var catOk = active === "all" || card.getAttribute("data-cat") === active;
@@ -50,36 +62,150 @@
       return catOk && termOk;
     }
 
-    function syncUrl() {
+    function pageWindow(current, total) {
+      // Same rule as page_window() in build/generate_site.py.
+      if (total <= 9) {
+        var all = [];
+        for (var i = 1; i <= total; i += 1) all.push(i);
+        return all;
+      }
+      var out = [1];
+      var start = Math.max(2, current - 2);
+      var end = Math.min(total - 1, current + 2);
+      if (start > 2) out.push(null);
+      for (var n = start; n <= end; n += 1) out.push(n);
+      if (end < total - 1) out.push(null);
+      out.push(total);
+      return out;
+    }
+
+    function syncUrl(push) {
       if (!window.history || !window.history.replaceState) return;
       var url = new URL(window.location.href);
       if (active !== "all") url.searchParams.set("cat", active);
       else url.searchParams.delete("cat");
-      window.history.replaceState(null, "", url.toString());
+      if (page > 1) url.searchParams.set("page", page);
+      else url.searchParams.delete("page");
+      var next = url.pathname + url.search + url.hash;
+      var now = window.location.pathname + window.location.search + window.location.hash;
+      if (next === now) return;
+      if (push && window.history.pushState) window.history.pushState({ page: page }, "", url.toString());
+      else window.history.replaceState(null, "", url.toString());
     }
 
-    function render(countUpdate) {
-      var total = 0;
-      cards.forEach(function (card) {
-        var ok = matches(card);
-        if (ok) total += 1;
-        card.hidden = !ok;
+    function drawPager(total) {
+      if (!pager) return;
+      var start = total ? (page - 1) * perPage + 1 : 0;
+      var end = Math.min(page * perPage, total);
+      if (pagerRange) {
+        pagerRange.textContent = total
+          ? rangeTpl.replace("{start}", String(start))
+              .replace("{end}", String(end))
+              .replace("{total}", String(total))
+          : "";
+      }
+      if (pagerNums) {
+        while (pagerNums.firstChild) pagerNums.removeChild(pagerNums.firstChild);
+        pageWindow(page, Math.max(pages, 1)).forEach(function (n) {
+          if (n === null) {
+            var gap = document.createElement("span");
+            gap.className = "pager-gap";
+            gap.setAttribute("aria-hidden", "true");
+            gap.textContent = "…";
+            pagerNums.appendChild(gap);
+            return;
+          }
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = n === page ? "pager-num on" : "pager-num";
+          b.setAttribute("data-page", String(n));
+          b.textContent = String(n);
+          if (n === page) b.setAttribute("aria-current", "page");
+          else b.setAttribute("aria-label", gotoLabel.replace("{page}", String(n)));
+          pagerNums.appendChild(b);
+        });
+      }
+      if (prevBtn) prevBtn.disabled = page <= 1;
+      if (nextBtn) nextBtn.disabled = page >= pages;
+      // One page of results: keep the range line, drop the dead controls.
+      if (pagerControls) pagerControls.hidden = pages <= 1;
+      pager.hidden = total === 0;
+    }
+
+    function scrollToGrid() {
+      var grid = scope.querySelector("[data-grid]") || scope;
+      var header = document.querySelector(".site-header");
+      // The filter chips stick to the top on desktop, so land below them.
+      var bar = document.querySelector(".filter-bar");
+      var barH = 0;
+      if (bar && window.getComputedStyle(bar).position === "sticky") barH = bar.offsetHeight;
+      var offset = (header ? header.offsetHeight : 0) + barH + 14;
+      var top = grid.getBoundingClientRect().top + window.pageYOffset - offset;
+      var reduce = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    }
+
+    // Renders the filtered set for the current page. ``push`` records a
+    // history entry, ``scroll`` brings the card grid back into view.
+    function render(push, scroll) {
+      var pool = cards.filter(matches);
+      var total = pool.length;
+      pages = Math.max(1, Math.ceil(total / perPage));
+      if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      var start = (page - 1) * perPage;
+      var end = start + perPage;
+      cards.forEach(function (card) { card.hidden = true; });
+      pool.forEach(function (card, i) {
+        if (i >= start && i < end) card.hidden = false;
       });
       if (counter) counter.textContent = total;
       if (empty) empty.hidden = total > 0;
-      if (countUpdate) syncUrl();
+      drawPager(total);
+      syncUrl(push);
+      if (scroll) scrollToGrid();
+    }
+
+    function goTo(n, push) {
+      var target = Math.min(Math.max(1, n), pages);
+      if (target === page) return;
+      page = target;
+      render(push, true);
+    }
+
+    function readUrl() {
+      var params = new URL(window.location.href).searchParams;
+      var wantedCat = params.get("cat");
+      active = "all";
+      if (wantedCat) {
+        for (var k = 0; k < buttons.length; k += 1) {
+          if (buttons[k].getAttribute("data-cat") === wantedCat) {
+            active = wantedCat;
+            break;
+          }
+        }
+      }
+      buttons.forEach(function (b) {
+        var on = (b.getAttribute("data-cat") || "all") === active;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var wantedPage = parseInt(params.get("page"), 10);
+      page = isNaN(wantedPage) || wantedPage < 1 ? 1 : wantedPage;
     }
 
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        buttons.forEach(function (b) {
-          b.classList.remove("on");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.add("on");
-        btn.setAttribute("aria-pressed", "true");
         active = btn.getAttribute("data-cat") || "all";
-        render(true);
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        // A new filter always starts on page 1 and keeps the visitor in place.
+        page = 1;
+        render(false, false);
       });
     });
 
@@ -87,28 +213,33 @@
       var timer = null;
       searchInput.addEventListener("input", function () {
         if (timer) clearTimeout(timer);
-        timer = setTimeout(function () { render(false); }, 110);
+        timer = setTimeout(function () {
+          page = 1;
+          render(false, false);
+        }, 110);
       });
     }
 
-    // A #cat= link (footer, home page family cards) opens the right filter.
-    var params = new URL(window.location.href).searchParams;
-    var wantedCat = params.get("cat");
-    if (wantedCat) {
-      for (var k = 0; k < buttons.length; k++) {
-        if (buttons[k].getAttribute("data-cat") === wantedCat) {
-          buttons.forEach(function (b) {
-            b.classList.remove("on");
-            b.setAttribute("aria-pressed", "false");
-          });
-          buttons[k].classList.add("on");
-          buttons[k].setAttribute("aria-pressed", "true");
-          active = wantedCat;
-          break;
-        }
-      }
+    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(page - 1, true); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(page + 1, true); });
+    if (pagerNums) {
+      pagerNums.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-page]");
+        if (!btn) return;
+        goTo(parseInt(btn.getAttribute("data-page"), 10), true);
+      });
     }
-    render(false);
+
+    // Back / forward re-applies ?cat= and ?page= from the address bar.
+    window.addEventListener("popstate", function () {
+      readUrl();
+      render(false, false);
+    });
+
+    // A ?cat= link (footer, home page family cards) opens the right filter,
+    // and ?page=N opens that page of the catalogue directly.
+    readUrl();
+    render(false, false);
   }
 
   // -------------------------------------------------- product gallery swap

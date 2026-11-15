@@ -48,6 +48,16 @@ UI = {
         "no_results": "No product matches that filter yet — try another family or clear the search.",
         "search_ph": "Search grade, model or application…",
         "all": "All",
+        "pager_label": "Catalogue pagination",
+        "pager_prev": "Prev",
+        "pager_next": "Next",
+        "pager_range": "Showing {start}–{end} of {total}",
+        "pager_goto": "Go to page {page}",
+        "catalogue_glance": "Catalogue at a glance",
+        "ph_refs": "Product references",
+        "ph_families": "Grade families",
+        "ph_countries": "Export countries",
+        "ph_note": "Samples, specification sheets and export documents handled by one team.",
         "blog": "Blog",
         "blog_sub": "Technical articles on flexible film manufacturing, converting and end-of-line performance.",
         "read": "Read article",
@@ -127,6 +137,16 @@ UI = {
         "no_results": "没有符合条件的产品，请换一个产品族或清空搜索。",
         "search_ph": "搜索牌号、型号或应用……",
         "all": "全部",
+        "pager_label": "产品目录分页",
+        "pager_prev": "上一页",
+        "pager_next": "下一页",
+        "pager_range": "第 {start}–{end} 项，共 {total} 项",
+        "pager_goto": "前往第 {page} 页",
+        "catalogue_glance": "目录概览",
+        "ph_refs": "个产品型号",
+        "ph_families": "个产品族",
+        "ph_countries": "出口国家与地区",
+        "ph_note": "样品、规格书与出口单证由同一个部门跟进。",
         "blog": "技术博客",
         "blog_sub": "关于柔性薄膜制造、转换加工与终端应用性能的技术文章。",
         "read": "阅读文章",
@@ -442,19 +462,22 @@ def _articles():
 
 
 # ------------------------------------------------------------------ components ---
-def page_head(ctx, crumbs, title, lede="", kicker=""):
+def page_head(ctx, crumbs, title, lede="", kicker="", aside=""):
     trail = []
     for i, (label, url) in enumerate(crumbs):
         if url and i < len(crumbs) - 1:
             trail.append(f'<a href="{url}">{esc(label)}</a>')
         else:
             trail.append(f'<span aria-current="page">{esc(label)}</span>')
-    return f"""<section class="page-head">
+    return f"""<section class="page-head{' has-aside' if aside else ''}">
   <div class="shell">
-    <nav class="crumbs" aria-label="Breadcrumb">{'<span class="sep" aria-hidden="true">/</span>'.join(trail)}</nav>
-    {f'<span class="eyebrow eyebrow-line">{esc(kicker)}</span>' if kicker else ''}
-    <h1>{esc(title)}</h1>
-    {f'<p class="lede">{esc(lede)}</p>' if lede else ''}
+    <div class="page-head-main">
+      <nav class="crumbs" aria-label="Breadcrumb">{'<span class="sep" aria-hidden="true">/</span>'.join(trail)}</nav>
+      {f'<span class="eyebrow eyebrow-line">{esc(kicker)}</span>' if kicker else ''}
+      <h1>{esc(title)}</h1>
+      {f'<p class="lede">{esc(lede)}</p>' if lede else ''}
+    </div>
+    {aside}
   </div>
 </section>"""
 
@@ -629,7 +652,7 @@ def cta_band(ctx, title=None, sub=None, label=None):
 </div>"""
 
 
-def product_card(ctx, p, lazy=True):
+def product_card(ctx, p, lazy=True, hidden=False):
     en = ctx.lang == "en"
     name = p["name_en"] if en else p["name_zh"]
     summary = p["summary_en"] if en else p["summary_zh"]
@@ -638,7 +661,8 @@ def product_card(ctx, p, lazy=True):
     img = p["image_main"] or ""
     no_label = "Product No." if en else "产品编号"
     loading = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
-    return f"""<a class="card" href="{ctx.page('products/' + p.get('slug', p['id']) + '.html')}" data-item data-cat="{esc(p['cat_slug'])}" data-search-text="{esc(p['search_text'])}">
+    hidden_attr = " hidden" if hidden else ""
+    return f"""<a class="card" href="{ctx.page('products/' + p.get('slug', p['id']) + '.html')}" data-item data-cat="{esc(p['cat_slug'])}" data-search-text="{esc(p['search_text'])}"{hidden_attr}>
   <div class="card-media">
     {f'<img src="{ctx.asset(img)}" alt="{esc(name)}" width="1200" height="900"{loading}>' if img else ''}
     <span class="card-badge">{esc(cat)}</span>

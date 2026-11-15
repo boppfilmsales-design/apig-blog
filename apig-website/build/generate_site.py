@@ -9,6 +9,7 @@ Layout produced at the project root:
     _redirects            legacy URLs -> new product URLs (301)
 """
 import json
+import math
 import os
 import re
 import shutil
@@ -48,6 +49,10 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # products the site already featured -> used for the homepage line-up
 FEATURED = ["522", "521", "513", "517", "504", "505", "506", "511", "512",
             "515", "519", "516", "507", "508", "509"]
+
+# How many product cards one catalogue page shows. 24 fills a 3- or 4-column
+# grid with whole rows on desktop while staying short on a phone.
+PER_PAGE = 24
 
 KEEP_UPPER = {"BOPP", "BOPET", "CPP", "BOPA", "BOPS", "TTR", "PVC", "PE", "PP",
               "PET", "PVA", "EVOH", "PVDC", "MOPP", "TPU", "PS", "EPS", "ABS",
@@ -687,6 +692,59 @@ def render_home(ctx, products):
     return document(ctx, title, description, body, og_type="website", jsonld=jsonld)
 
 
+def page_window(current, pages, span=2):
+    """Numbers a pager shows, with ``None`` marking an ellipsis gap.
+
+    Mirrored in assets/js/site.js (pageWindow) so the server-rendered first
+    page and every client-side redraw look the same.
+    """
+    if pages <= 9:
+        return list(range(1, pages + 1))
+    out = [1]
+    start = max(2, current - span)
+    end = min(pages - 1, current + span)
+    if start > 2:
+        out.append(None)
+    out.extend(range(start, end + 1))
+    if end < pages - 1:
+        out.append(None)
+    out.append(pages)
+    return out
+
+
+def pager_numbers(ctx, current, pages):
+    t = ctx.t
+    parts = []
+    for n in page_window(current, pages):
+        if n is None:
+            parts.append('<span class="pager-gap" aria-hidden="true">…</span>')
+        elif n == current:
+            parts.append(f'<button class="pager-num on" type="button" data-page="{n}" '
+                         f'aria-current="page">{n}</button>')
+        else:
+            parts.append(f'<button class="pager-num" type="button" data-page="{n}" '
+                         f'aria-label="{ctx.esc(t["pager_goto"].format(page=n))}">{n}</button>')
+    return "".join(parts)
+
+
+def render_pager(ctx, total, per_page=PER_PAGE):
+    """Pagination bar. Rendered for page 1; site.js redraws it on filter/paging."""
+    t = ctx.t
+    pages = max(1, math.ceil(total / per_page))
+    first = min(per_page, total)
+    rng = t["pager_range"].format(start=1, end=first, total=total)
+    off = " disabled" if pages <= 1 else ""
+    return f"""<nav class="pager" data-pager data-per-page="{per_page}" aria-label="{ctx.esc(t['pager_label'])}"
+     data-tpl-range="{ctx.esc(t['pager_range'])}" data-tpl-goto="{ctx.esc(t['pager_goto'])}">
+      <p class="pager-range" data-pager-range aria-live="polite">{ctx.esc(rng)}</p>
+      <div class="pager-controls" data-pager-controls{' hidden' if pages <= 1 else ''}>
+        <button class="pager-btn" type="button" data-pager-prev disabled><span aria-hidden="true">&larr;</span> {ctx.esc(t['pager_prev'])}</button>
+        <div class="pager-nums" data-pager-nums>{pager_numbers(ctx, 1, pages)}</div>
+        <button class="pager-btn" type="button" data-pager-next{off}>{ctx.esc(t['pager_next'])} <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </nav>"""
+
+
 def render_catalogue(ctx, products):
     t = ctx.t
     ctx.current = f"{ctx.lang}/products.html"
@@ -701,7 +759,8 @@ def render_catalogue(ctx, products):
     for slug, name in used.items():
         cats.append(f'<button type="button" data-cat="{ctx.esc(slug)}">{ctx.esc(name)} <span class="chip-count">{counts[slug]}</span></button>')
     buttons = f'<button type="button" class="on" data-cat="all">{ctx.esc(t["all"])} <span class="chip-count">{len(products)}</span></button>' + "".join(cats)
-    cards = "".join(product_card(ctx, p) for p in products)
+    cards = "".join(product_card(ctx, p, hidden=i >= PER_PAGE) for i, p in enumerate(products))
+    pager = render_pager(ctx, len(products))
     title = ("Product catalogue — BOPP, BOPET, CPP and adhesive tape films"
              if ctx.lang == "en" else
              "产品目录｜BOPP、BOPET、CPP 薄膜与胶粘带")
@@ -732,8 +791,17 @@ def render_catalogue(ctx, products):
             },
         }],
     )
+    aside = f"""<aside class="page-head-aside">
+      <p class="ph-aside-k">{ctx.esc(t['catalogue_glance'])}</p>
+      <dl class="ph-facts">
+        <div><dt>{len(products)}</dt><dd>{ctx.esc(t['ph_refs'])}</dd></div>
+        <div><dt>{len(GRADE_FAMILIES)}</dt><dd>{ctx.esc(t['ph_families'])}</dd></div>
+        <div><dt>80+</dt><dd>{ctx.esc(t['ph_countries'])}</dd></div>
+      </dl>
+      <p class="ph-aside-note">{ctx.esc(t['ph_note'])}</p>
+    </aside>"""
     body = f"""
-{page_head(ctx, [(t['home'], ctx.home()), (t['products'], '')], t['catalogue'], t['catalogue_sub'])}
+{page_head(ctx, [(t['home'], ctx.home()), (t['products'], '')], t['catalogue'], t['catalogue_sub'], aside=aside)}
 <section class="section">
   <div class="shell" data-catalogue>
     <p class="catalogue-intro">{ctx.esc(description)}</p>
@@ -742,7 +810,8 @@ def render_catalogue(ctx, products):
       <input class="search-box" type="search" data-search placeholder="{ctx.esc(t['search_ph'])}" aria-label="{ctx.esc(t['search_ph'])}">
     </div>
     <p class="result-count"><strong data-count>{len(products)}</strong> {ctx.esc(t['results'])}</p>
-    <div class="grid grid-3">{cards}</div>
+    <div class="grid grid-3" data-grid>{cards}</div>
+    {pager}
     <p class="empty" data-empty hidden>{ctx.esc(t['no_results'])}</p>
   </div>
 </section>
