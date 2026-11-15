@@ -1,0 +1,27 @@
+# robots.txt for blog.boppfilmsales.com
+# Bilingual BOPP / BOPET / CPP film catalogue and technical blog.
+
+User-agent: *
+Allow: /
+Disallow: /build/
+
+# Google, Bing and the other major engines are welcome to crawl everything.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://blog.boppfilmsales.com/sitemap.xml

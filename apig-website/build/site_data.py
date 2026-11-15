@@ -569,20 +569,22 @@ CATEGORY_CONTENT = {
 # ---------------------------------------------------------- site furniture ---
 NAV = {
     "en": [("home", "Home", "index.html"), ("products", "Products", "products.html"),
+           ("capabilities", "Capabilities", "manufacturing.html"),
            ("blog", "Blog", "blog.html"), ("about", "About", "about.html"),
-           ("contact", "Contact", "contact.html")],
+           ("faq", "FAQ", "faq.html"), ("contact", "Contact", "contact.html")],
     "zh": [("home", "首页", "index.html"), ("products", "产品中心", "products.html"),
+           ("capabilities", "生产实力", "manufacturing.html"),
            ("blog", "技术博客", "blog.html"), ("about", "关于我们", "about.html"),
-           ("contact", "联系我们", "contact.html")],
+           ("faq", "常见问题", "faq.html"), ("contact", "联系我们", "contact.html")],
 }
 
 STATS = {
     "en": [("20+", "Years in flexible-film manufacturing"),
-           ("150+", "Product references in the catalogue"),
+           ("170+", "Product references in the catalogue"),
            ("80+", "Countries served by export sales"),
            ("ISO", "Certified quality management")],
     "zh": [("20+", "深耕柔性薄膜制造二十余年"),
-           ("150+", "产品型号覆盖目录"),
+           ("170+", "产品型号覆盖目录"),
            ("80+", "出口销售覆盖国家和地区"),
            ("ISO", "质量管理体系认证")],
 }
