@@ -280,7 +280,23 @@ def render_hub_product(ctx, h, legacy_products):
 
     description = _sections_html(ctx, h, ["s01"])
     spec_html = _sections_html(ctx, h, ["s03"])
+    # The hub editor builds s03 from the same eight-row table the package
+    # carries in `specs`. When the page already shows that table ("At a
+    # glance"), printing s03 again would repeat every row.
+    rows = (h.get("specs") or {}).get(ctx.lang) or (h.get("specs") or {}).get("en") or []
+    if rows and spec_html:
+        plain = strip_html(spec_html).lower()
+        if all(str(k).lower() in plain and str(v)[:18].lower() in plain for k, v in rows):
+            spec_html = ""
     closing = _sections_html(ctx, h, ["s10"])
+    specs_section = ""
+    if spec_html:
+        specs_section = f"""<section class="section tint">
+  <div class="shell">
+    {section_head(ctx, lab['specs'], lab['specs'], ctx.t['specs_sub'], center=False)}
+    {spec_html}
+  </div>
+</section>"""
     docs = _documents(ctx, h)
     video = _video(ctx, h)
     specs_at_glance = _specs_table(ctx, h)
@@ -325,12 +341,7 @@ def render_hub_product(ctx, h, legacy_products):
   </div>
 </section>
 
-<section class="section tint">
-  <div class="shell">
-    {section_head(ctx, lab['specs'], lab['specs'], ctx.t['specs_sub'], center=False)}
-    {spec_html or specs_at_glance}
-  </div>
-</section>
+{specs_section}
 
 <section class="section">
   <div class="shell">
