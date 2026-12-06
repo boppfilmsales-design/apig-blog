@@ -261,6 +261,31 @@
     });
   }
 
+  // -------------------------------------------------------- video facade
+  // Hub products ship a YouTube link, not an embed: the poster is loaded from
+  // i.ytimg.com and the player (youtube-nocookie) is only added on a click, so
+  // the page keeps its speed and sets no third-party cookie on load.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-yt]"), function (box) {
+    function play() {
+      var id = box.getAttribute("data-yt");
+      if (!id) return;
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      frame.title = box.getAttribute("aria-label") || "YouTube";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.setAttribute("allowfullscreen", "");
+      frame.loading = "lazy";
+      box.innerHTML = "";
+      box.appendChild(frame);
+      box.removeAttribute("role");
+      box.removeAttribute("tabindex");
+    }
+    box.addEventListener("click", play);
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); }
+    });
+  });
+
   // ---------------------------------------------------- table of contents
   var toc = document.querySelector("[data-toc]");
   if (toc) {
