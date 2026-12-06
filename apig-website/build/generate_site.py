@@ -26,6 +26,7 @@ from site_content import (ABOUT, CATALOGUE_INTRO, FAQ_ITEMS, GRADE_FAMILIES, HER
                           ORDERING, PROCESS_STEPS, SELECTION)
 from site_data import (CATEGORIES, CATEGORY_CONTENT, COMPANY, NAV, ZH_NAME_OVERRIDE,
                        ZH_PHRASES, ZH_TOKENS)
+import hub_render
 import site_render
 import site_seo
 from site_render import (Ctx, UI, compare_table, contact_info_card, cta_band, document, esc,
@@ -745,30 +746,32 @@ def render_pager(ctx, total, per_page=PER_PAGE):
     </nav>"""
 
 
-def render_catalogue(ctx, products):
+def render_catalogue(ctx, products, hub=None):
     t = ctx.t
+    hub = hub or []
     ctx.current = f"{ctx.lang}/products.html"
     ctx.nav_key = "products"
+    ordered = hub + products
     counts = {}
-    for p in products:
-        counts[p["cat_slug"]] = counts.get(p["cat_slug"], 0) + 1
-    cats = []
     used = {}
-    for p in products:
+    for p in ordered:
+        counts[p["cat_slug"]] = counts.get(p["cat_slug"], 0) + 1
         used.setdefault(p["cat_slug"], p["cat_name_zh"] if ctx.lang == "zh" else p["cat_name"])
+    cats = []
     for slug, name in used.items():
         cats.append(f'<button type="button" data-cat="{ctx.esc(slug)}">{ctx.esc(name)} <span class="chip-count">{counts[slug]}</span></button>')
-    buttons = f'<button type="button" class="on" data-cat="all">{ctx.esc(t["all"])} <span class="chip-count">{len(products)}</span></button>' + "".join(cats)
-    cards = "".join(product_card(ctx, p, hidden=i >= PER_PAGE) for i, p in enumerate(products))
-    pager = render_pager(ctx, len(products))
+    buttons = f'<button type="button" class="on" data-cat="all">{ctx.esc(t["all"])} <span class="chip-count">{len(ordered)}</span></button>' + "".join(cats)
+    cards = "".join(hub_render.hub_card(ctx, h, hidden=i >= PER_PAGE) for i, h in enumerate(hub))
+    cards += "".join(product_card(ctx, p, hidden=i + len(hub) >= PER_PAGE) for i, p in enumerate(products))
+    pager = render_pager(ctx, len(ordered))
     title = ("Product catalogue — BOPP, BOPET, CPP and adhesive tape films"
              if ctx.lang == "en" else
              "产品目录｜BOPP、BOPET、CPP 薄膜与胶粘带")
     description = (
-        "173 BOPP, BOPET, CPP, adhesive tape, coating and thermal transfer references with "
+        f"{len(ordered)} BOPP, BOPET, CPP, adhesive tape, coating and thermal transfer references with "
         "specifications, applications and ordering details."
         if ctx.lang == "en" else
-        "173 个 BOPP、BOPET、CPP、胶粘带、涂布膜与热转印型号，含规格参数、应用与订货方式。")
+        f"{len(ordered)} 个 BOPP、BOPET、CPP、胶粘带、涂布膜与热转印型号，含规格参数、应用与订货方式。")
     jsonld = page_jsonld(
         ctx,
         [(t["home"], "/" + ctx.lang + "/"), (t["products"], ctx.canonical())],
@@ -781,12 +784,12 @@ def render_catalogue(ctx, products):
             "isPartOf": {"@id": site_seo.SITE_ROOT + "/#website"},
             "mainEntity": {
                 "@type": "ItemList",
-                "numberOfItems": len(products),
+                "numberOfItems": len(ordered),
                 "itemListElement": [
                     {"@type": "ListItem", "position": i,
                      "url": site_seo.public_url(f"{ctx.lang}/products/{p['slug']}.html"),
                      "name": site_render.strip_html(p["name_en"] if ctx.lang == "en" else p["name_zh"])}
-                    for i, p in enumerate(products, 1)
+                    for i, p in enumerate(ordered, 1)
                 ],
             },
         }],
@@ -794,7 +797,7 @@ def render_catalogue(ctx, products):
     aside = f"""<aside class="page-head-aside">
       <p class="ph-aside-k">{ctx.esc(t['catalogue_glance'])}</p>
       <dl class="ph-facts">
-        <div><dt>{len(products)}</dt><dd>{ctx.esc(t['ph_refs'])}</dd></div>
+        <div><dt>{len(ordered)}</dt><dd>{ctx.esc(t['ph_refs'])}</dd></div>
         <div><dt>{len(GRADE_FAMILIES)}</dt><dd>{ctx.esc(t['ph_families'])}</dd></div>
         <div><dt>80+</dt><dd>{ctx.esc(t['ph_countries'])}</dd></div>
       </dl>
@@ -802,6 +805,7 @@ def render_catalogue(ctx, products):
     </aside>"""
     body = f"""
 {page_head(ctx, [(t['home'], ctx.home()), (t['products'], '')], t['catalogue'], t['catalogue_sub'], aside=aside)}
+{hub_render.new_release_band(ctx, hub)}
 <section class="section">
   <div class="shell" data-catalogue>
     <p class="catalogue-intro">{ctx.esc(description)}</p>
@@ -809,7 +813,7 @@ def render_catalogue(ctx, products):
       <div class="filter-chips">{buttons}</div>
       <input class="search-box" type="search" data-search placeholder="{ctx.esc(t['search_ph'])}" aria-label="{ctx.esc(t['search_ph'])}">
     </div>
-    <p class="result-count"><strong data-count>{len(products)}</strong> {ctx.esc(t['results'])}</p>
+    <p class="result-count"><strong data-count>{len(ordered)}</strong> {ctx.esc(t['results'])}</p>
     <div class="grid grid-3" data-grid>{cards}</div>
     {pager}
     <p class="empty" data-empty hidden>{ctx.esc(t['no_results'])}</p>
@@ -1468,7 +1472,8 @@ def write_text(path, content):
 def main():
     products, images = load_products()
     products = prepare_products(products, images)
-    print("products ready:", len(products))
+    hub = hub_render.load()
+    print("products ready:", len(products), "+ hub:", len(hub))
     total = 0
     # The language gateway at "/" canonicalises to /en/, so it is deliberately
     # not listed in the sitemap: only canonical URLs belong there.
@@ -1477,7 +1482,7 @@ def main():
         ctx0 = Ctx(lang, 0)
         ctx1 = Ctx(lang, 1)
         write(f"{lang}/index.html", render_home(ctx0, products))
-        write(f"{lang}/products.html", render_catalogue(ctx0, products))
+        write(f"{lang}/products.html", render_catalogue(ctx0, products, hub))
         write(f"{lang}/blog.html", render_blog_index(ctx0))
         write(f"{lang}/about.html", render_about(ctx0, products))
         write(f"{lang}/contact.html", render_contact(ctx0))
@@ -1486,6 +1491,8 @@ def main():
         write(f"{lang}/film-selection.html", render_selection(ctx0))
         for p in products:
             write(f"{lang}/products/{p['slug']}.html", render_product(ctx1, p, products))
+        for h in hub:
+            write(f"{lang}/products/{h['slug']}.html", hub_render.render_hub_product(ctx1, h, products))
         for a in ARTICLES:
             write(f"{lang}/blog/{a['slug']}.html", render_article(ctx1, a))
         # 404 pages use root-absolute paths
@@ -1493,10 +1500,11 @@ def main():
         pages += [f"{lang}/index.html", f"{lang}/products.html", f"{lang}/blog.html",
                   f"{lang}/about.html", f"{lang}/contact.html", f"{lang}/faq.html",
                   f"{lang}/manufacturing.html", f"{lang}/film-selection.html"]
+        pages += [f"{lang}/products/{p['slug']}.html" for p in hub]
         pages += [f"{lang}/products/{p['slug']}.html" for p in products]
         pages += [f"{lang}/blog/{a['slug']}.html" for a in ARTICLES]
-        total += len(products) + len(ARTICLES) + 8
-        print(f"  {lang}: {len(products)} products, {len(ARTICLES)} articles, 8 section pages")
+        total += len(hub) + len(products) + len(ARTICLES) + 8
+        print(f"  {lang}: {len(products)} products + {len(hub)} hub, {len(ARTICLES)} articles, 8 section pages")
     write("index.html", render_gateway())
     write("404.html", render_404(Ctx("en", 0, absolute=True)))
 

@@ -73,6 +73,15 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://blog.boppfilmsales.com/en/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.boppfilmsales.com/en/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://blog.boppfilmsales.com/zh/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.boppfilmsales.com/en/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://blog.boppfilmsales.com/en/products/521</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.boppfilmsales.com/en/products/521"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://blog.boppfilmsales.com/zh/products/521"/>
@@ -1772,6 +1781,15 @@
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.boppfilmsales.com/zh/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.boppfilmsales.com/en/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://blog.boppfilmsales.com/zh/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.boppfilmsales.com/en/products/hub-bopp-thermal-laminating-film-matt-glossy-20mic"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://blog.boppfilmsales.com/zh/products/521</loc>

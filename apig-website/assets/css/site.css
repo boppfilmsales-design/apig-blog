@@ -1693,3 +1693,120 @@ html[lang^="zh"] .brand-tag { font-size: 10px; letter-spacing: .04em; }
   .page-head h1, .page-head .lede, .crumbs, .crumbs a { color: #000; }
   a { text-decoration: underline; }
 }
+
+/* ==========================================================================
+   Hub products (seven-site sync, Phase 2 — APIG)
+   The 东渐 hub publishes one package; this site renders it with APIG red /
+   gold. Photos and PDFs already carry the APIG watermark and letterhead
+   (build/sync_hub.py), so the frame here is the site's own CSS layer only.
+   ========================================================================== */
+.hub-band, .hub-product { --apig-red: #c8102e; --apig-red-deep: #9e0b23; --apig-gold: #b58e1b; }
+
+/* ---- catalogue lead strip ---- */
+.hub-band .hub-band-in {
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--apig-red);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+.hub-band-media { position: relative; display: block; border-radius: var(--radius); overflow: hidden;
+  border: 2px solid var(--apig-gold); background: #fff; }
+.hub-band-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hub-band-flag, .hub-flag {
+  position: absolute; left: 12px; top: 12px; z-index: 1;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--apig-red); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(200, 16, 46, .28);
+}
+.hub-band-k { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--apig-red); }
+.hub-band-copy h2 { font-size: clamp(22px, 2.5vw, 30px); line-height: 1.22; margin: 10px 0 12px; }
+.hub-band-copy h2 a:hover { color: var(--apig-red); }
+.hub-band-copy > p { font-size: 15px; color: var(--muted); max-width: 58ch; }
+.hub-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 16px 0 20px; }
+.hub-fact { display: flex; flex-direction: column; min-width: 120px; padding-left: 12px;
+  border-left: 2px solid var(--apig-gold); }
+.hub-fact span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hub-fact strong { font-size: 14px; color: var(--ink); }
+.hub-band-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.hub-band-note { font-size: 12px; color: var(--muted); }
+
+/* ---- product page: APIG frame ---- */
+.hub-frame { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-2); overflow: hidden; }
+.hub-frame-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 16px; background: var(--apig-red-deep); color: #fff; }
+.hub-frame-brand { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hub-frame-new { padding: 3px 9px; border-radius: 999px; background: var(--apig-gold);
+  color: #241a06; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hub-frame-photo { padding: 14px; border: 2px solid var(--apig-gold); border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius); }
+.hub-frame-photo img { width: 100%; border-radius: 10px; background: #fff; }
+.hub-frame-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.hub-frame-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.hub-frame-thumbs img.on, .hub-frame-thumbs img:hover { border-color: var(--apig-red);
+  box-shadow: 0 0 0 2px rgba(200, 16, 46, .14); }
+.hub-frame-foot { padding: 10px 16px 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--line-soft); }
+.chip-red { background: #fdecef; border-color: #f6c9d1; color: var(--apig-red); }
+
+/* ---- body copy published from the hub editor ---- */
+.hub-prose { font-size: 15.5px; color: var(--ink-soft); }
+.hub-prose > h3 { font-size: 15px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--apig-red); margin: 22px 0 10px; }
+.hub-prose > h3:first-child { margin-top: 0; }
+.hub-prose p { margin: 0 0 12px; }
+.hub-prose ol, .hub-prose ul { margin: 0 0 14px; padding-left: 1.2em; }
+.hub-prose li { margin-bottom: 6px; }
+.hub-prose a { color: var(--apig-red); text-decoration: underline; text-underline-offset: 2px; }
+.hub-prose table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 14px; background: #fff; }
+.hub-prose th, .hub-prose td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.hub-prose thead th, .hub-prose tr:first-child th { background: #fdf3f4; color: var(--apig-red-deep); }
+.hub-prose .spec-table, .hub-prose table { overflow-wrap: anywhere; }
+.hub-glance { margin: 24px 0 8px; }
+.hub-glance h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--apig-red); margin-bottom: 12px; }
+.hub-spec-table tbody th { width: 42%; background: #fcf7f2; color: var(--ink); }
+
+/* ---- documents ---- */
+.hub-docs { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); }
+.hub-docs-head h2 { font-size: 22px; }
+.hub-docs-head p { font-size: 14px; color: var(--muted); }
+.hub-doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.hub-doc { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--white);
+  border: 1px solid var(--line); border-left: 3px solid var(--apig-red); border-radius: 10px;
+  font-size: 13.5px; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.hub-doc:hover { border-color: var(--apig-gold); box-shadow: var(--shadow-1); transform: translateY(-1px); }
+.hub-doc-ico { flex: 0 0 auto; padding: 4px 6px; border-radius: 5px; background: var(--apig-red);
+  color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; }
+.hub-doc-name { flex: 1; color: var(--ink); line-height: 1.35; }
+.hub-doc-meta { flex: 0 0 auto; font-size: 11.5px; color: var(--muted); }
+
+/* ---- video facade ---- */
+.hub-video { position: relative; margin: 26px 0 6px; border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; background: #111; border: 2px solid var(--apig-gold); aspect-ratio: 16 / 9; }
+.hub-video img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+.hub-video-play { position: absolute; inset: 0; margin: auto; width: 66px; height: 46px;
+  border-radius: 12px; background: var(--apig-red); box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
+.hub-video-play::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0;
+  border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.hub-video-k { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(0, 0, 0, .62); color: #fff; font-size: 11.5px; letter-spacing: .06em; }
+.hub-video iframe { width: 100%; height: 100%; border: 0; }
+.hub-video-note { font-size: 12.5px; color: var(--muted); margin-bottom: 0; }
+
+/* ---- catalogue card accent ---- */
+.hub-card .hub-media { border: 2px solid var(--apig-gold); }
+.hub-card .hub-flag { left: auto; right: 10px; top: 10px; }
+
+@media (max-width: 860px) {
+  .hub-band .hub-band-in, .hub-docs { grid-template-columns: minmax(0, 1fr); }
+  .hub-frame-thumbs { grid-template-columns: repeat(3, 1fr); }
+}
