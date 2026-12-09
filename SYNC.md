@@ -15,7 +15,7 @@
 
 ## 变更日志
 
-### 2026-12-09：多份 PDF（`pdfs.apig` 数组）+ 14% 稀疏水印（`main` `—` / tag `prod-20261209-blog-multipdf`）
+### 2026-12-09：多份 PDF（`pdfs.apig` 数组）+ 14% 稀疏水印（`main` `4279ccd` / tag `prod-20261209-blog-multipdf`）
 
 - **多份 PDF**：接上东渐 12-08 的新包格式 `pkg.pdfs.apig = [{url,fileName,label,sha256,pages,source}, …]`，按她在后台排的顺序展示；标签改用**原文件名**（`03-Matte-BOPP-Thermal-Laminating-Film-TDS`），第 1 份是页面顶部的主按钮，其余在「Technical documents」清单里按序列出（第 1 份标记 Main document）。兼容旧 `pkg.pdf` 单份对象与更旧的「只有 s09 链接」两种包，测试见 `build/` 外的 `test_pdf_items.py`。
 - **水印与亚太主站同一份**：新增 `build/apig-watermark.json`（主站 D1 `site_settings.hub_brand_watermark` 的镜像：图片 14% / 密度 0.5、PDF 6% / 密度 0.5），`hub_sync_lib.load_watermark()` 读取；可用 `--watermark FILE` 或 `--watermark-url https://www.boppfilmsales.com/api/sync/hub-watermark`（配 `HUB_SYNC_SECRET`）覆盖，改参数不用改代码。图片排布基准与主站 `hub-watermark.ts` 同值（字宽 /32、行高 1.6、组距 1.4÷密度、列距 3.5÷密度、30°、`#464646`），PDF 同值（15pt、行距 30pt、组距 340÷密度、列距 560÷密度、−30°）。
