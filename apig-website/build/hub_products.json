@@ -1,7 +1,7 @@
 {
  "schema": "apig.hub.blog/1",
  "source": "https://www.boppfilmsale.com/api/hub/export?brand=apig",
- "generatedAt": "2026-12-06T16:29:24+00:00",
+ "generatedAt": "2026-12-09T00:04:20+00:00",
  "count": 1,
  "products": [
   {
@@ -9,7 +9,7 @@
    "hubId": 1,
    "slug": "hub-bopp-thermal-laminating-film-matt-glossy-20mic",
    "revision": 6,
-   "hash": "38ecb81decef6a8fb3f6062a37209c9b00b5b72217d84d239d11c947eb3fe0a2",
+   "hash": "72529f28d700d67b754ccc04e7b718ba5196b77e34c3119cbf63f7c2f77a262d",
    "familyCode": "BOPP",
    "name_en": "BOPP thermal laminating film Matt & Glossy 20MIC",
    "name_zh": "预涂膜消光",
@@ -35,19 +35,22 @@
      "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/00.jpg",
      "w": 681,
      "h": 533,
-     "role": "main"
+     "role": "main",
+     "watermark_source": "main-site"
     },
     {
      "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01.jpg",
-     "w": 500,
-     "h": 644,
-     "role": "gallery"
+     "w": 456,
+     "h": 587,
+     "role": "gallery",
+     "watermark_source": "main-site"
     },
     {
      "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02.jpg",
-     "w": 500,
-     "h": 552,
-     "role": "gallery"
+     "w": 480,
+     "h": 530,
+     "role": "gallery",
+     "watermark_source": "main-site"
     }
    ],
    "specs": {
@@ -164,76 +167,114 @@
    },
    "docs": [
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01-03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
-     "label": "Matte BOPP Thermal Laminating Film TDS",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "label": "03-Matte-BOPP-Thermal-Laminating-Film-TDS",
+     "fileName": "03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "order": 1,
+     "primary": true,
      "pages": 1,
      "third_party": false,
-     "bytes": 117652
+     "bytes": 91296
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02-01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
-     "label": "BOPP BOPET Thermal Laminating Film Product Catalogue 2026",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+     "label": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026",
+     "fileName": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+     "order": 2,
+     "primary": false,
      "pages": 10,
      "third_party": false,
-     "bytes": 1204693
+     "bytes": 1171468
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
-     "label": "Glossy BOPP Thermal Laminating Film TDS",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "label": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS",
+     "fileName": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "order": 3,
+     "primary": false,
      "pages": 1,
      "third_party": false,
-     "bytes": 118172
+     "bytes": 91814
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04-04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
-     "label": "Matt Anti Scratch BOPP Thermal Laminating Film Test Results",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "label": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results",
+     "fileName": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "order": 4,
+     "primary": false,
      "pages": 1,
      "third_party": false,
-     "bytes": 119104
+     "bytes": 92750
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05-05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
-     "label": "Soft Touch BOPP Thermal Laminating Film Test Results",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "label": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results",
+     "fileName": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "order": 5,
+     "primary": false,
      "pages": 1,
      "third_party": false,
-     "bytes": 117726
+     "bytes": 91371
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/06-06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
-     "label": "BOPP BOPET Thermal Laminating Film EVA Catalogue",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
+     "label": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue",
+     "fileName": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
+     "order": 6,
+     "primary": false,
      "pages": 9,
      "third_party": false,
-     "bytes": 1192351
+     "bytes": 1159879
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/07-07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
-     "label": "BOPP Thermal Laminating Film Technical Data Sheet CN EN",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
+     "label": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN",
+     "fileName": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
+     "order": 7,
+     "primary": false,
      "pages": 9,
      "third_party": false,
-     "bytes": 265232
+     "bytes": 232776
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/08-08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
-     "label": "TUV Certificate BOPP Thermal Lamination Film SABER 2022",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
+     "label": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022",
+     "fileName": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
+     "order": 8,
+     "primary": false,
      "pages": 5,
      "third_party": true,
-     "bytes": 1415120
+     "bytes": 1396352
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/09-09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
-     "label": "Export Shipment Record Album BOPP BOPET Thermal Laminating Film",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
+     "label": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film",
+     "fileName": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
+     "order": 9,
+     "primary": false,
      "pages": 16,
      "third_party": false,
-     "bytes": 2934375
+     "bytes": 2895789
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/10-10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
-     "label": "Container Loading Record CCLU659212 CN EN",
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
+     "label": "10-Container-Loading-Record-CCLU659212-CN-EN",
+     "fileName": "10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
+     "order": 10,
+     "primary": false,
      "pages": 12,
      "third_party": false,
-     "bytes": 3197896
+     "bytes": 3175431
     }
    ],
+   "primary_doc": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+   "primary_doc_name": "03-Matte-BOPP-Thermal-Laminating-Film-TDS",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0.06
+   },
    "video": {
     "provider": "youtube",
     "id": "j6MYlstV1p0",
@@ -247,7 +288,7 @@
     "descZh": "一、产品说明 BOPP 热覆膜由 BOPP 基膜加一层 EVA 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋EVA 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。…",
     "canonical": ""
    },
-   "published": "2026-12-07",
+   "published": "2026-12-09",
    "search_text": "bopp thermal laminating film matt & glossy 20mic 预涂膜消光 thermal lamination 预涂膜 matt glossy 20mic 18-35 micron total thickness (base film + eva adhesive) 18–35 μm (18, 20, 22, 23, 25, 27, 30 and 32 μm) base film thickness 8, 10, 12, 15, 18 and 20 μm width 90–1,360 mm, slit to order within this range roll length 3,000 m standard; 4,000 m available core 76 mm (3\"), 51 mm (1.8\" / 2\") and 25 mm (1\"); custom to your machine shaft maximum service temperature 110 °c finish glossy or matt; velvet and anti-scratch as separate grades surface treatment both sides corona treated, dyne value 38–42"
   }
  ]

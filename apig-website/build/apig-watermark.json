@@ -1,0 +1,8 @@
+{
+  "note": "Mirror of the APIG main site's D1 site_settings.hub_brand_watermark (2026-12-08). Live source: GET https://www.boppfilmsales.com/api/sync/hub-watermark (header x-hub-secret). Override per run with --watermark FILE / --watermark-url URL.",
+  "source": "https://www.boppfilmsales.com/api/sync/hub-watermark",
+  "imageOpacity": 0.14,
+  "imageDensity": 0.5,
+  "pdfDensity": 0.5,
+  "pdfOpacity": 0.06
+}
