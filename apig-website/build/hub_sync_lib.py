@@ -88,7 +88,7 @@ PDF_BASE = {"size": 15, "lineHeight": 30, "groupHeight": 340,
             "columnWidth": 560, "angle": -30, "color": (0.27, 0.27, 0.27)}
 
 _WM_LIMITS = {"imageOpacity": (0.02, 0.6), "imageDensity": (0.1, 1.0),
-              "pdfDensity": (0.1, 1.0), "pdfOpacity": (0.02, 0.4)}
+              "pdfDensity": (0.1, 1.0), "pdfOpacity": (0, 0.4)}
 
 
 def normalize_watermark(raw):
@@ -371,8 +371,12 @@ def stamp_pdf(src_path, dest_path, doc_title, label, wm=None):
                            "Page %d of %d" % (index + 1, src.page_count),
                            fontsize=6.2, fontname="helv", color=APIG["muted"])
 
-        # ---- watermark
-        _draw_watermark(target, params)
+        # ---- watermark (2026-12-10 user decision: hub PDFs already carry their
+        # watermark when they arrive here, so do NOT stamp a second layer.
+        # pdfOpacity 0 in apig-watermark.json means "off"; letterhead above
+        # is unaffected.)
+        if params["opacity"] > 0:
+            _draw_watermark(target, params)
 
     out.set_metadata({
         "title": label,
