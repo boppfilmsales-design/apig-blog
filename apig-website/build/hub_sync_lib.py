@@ -6,13 +6,18 @@ One job: take the APIG package published by the 东渐 hub
 files a static APIG site can serve:
 
   * product photos baked with the APIG diagonal watermark (same three lines,
-    -30 deg, 30 % grey as `admin/js/display-gen.js` on the 东渐 admin, only the
-    company configuration is APIG's: www.boppfilmsales.com / apigcl.com /
-    18919654871 — never an AEC brand word);
-  * the 10 downloaded PDFs re-laid on an APIG letterhead (red `#C8102E` rule,
+    -30 deg as `admin/js/display-gen.js` on the 东渐 admin, only the company
+    configuration is APIG's: www.boppfilmsales.com / apigcl.com / 18919654871 —
+    never an AEC brand word);
+  * each downloaded PDF re-laid on an APIG letterhead (red `#C8102E` rule,
     company name EN + 亚太工业集团, contact line, address + certificate numbers
-    in the footer) with the same APIG diagonal watermark, lighter (10 %) so the
-    body stays readable. All ten, third-party certificate included.
+    in the footer) with the same APIG diagonal watermark, light enough to keep
+    the body readable. Every document, third-party certificate included.
+
+2026-12-09：浓度与密度不再写在这里。两份参数与亚太主站共用同一份配置
+（D1 `site_settings.hub_brand_watermark`，默认 14% / 密度 0.5；PDF 6% / 密度
+0.5，见 `load_watermark()`），图与 PDF 的排布基准也与主站 `hub-watermark.ts`
+逐项同值，所以三个亚太站的水印看上去是同一批，不会一站一个浓度。
 
 Brand facts live in one place (`APIG`, `WM`). Nothing here touches a live site.
 """
@@ -60,6 +65,105 @@ WM = [
 FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 FONT_CJK = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 
+# --------------------------------------------------------- watermark config ---
+# 与亚太主站 `src/lib/hub-watermark.ts` 同一份口径（2026-12-08 用户拍板：
+# 产品图 14% 透明 + 密度减半，PDF 密度减半）。默认值写在这份仓库自带的
+# `apig-watermark.json` 里，脚本只负责读它；线上真值可以随时用
+# `--watermark-url https://www.boppfilmsales.com/api/sync/hub-watermark`
+# （配 `HUB_SYNC_SECRET`）取，改参数不用改代码。
+WATERMARK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "apig-watermark.json")
+
+WATERMARK_DEFAULTS = {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0.06,
+}
+
+# 排布基准（与主站 IMAGE_WATERMARK_BASE / PDF_WATERMARK_BASE 逐项同值）。
+IMAGE_BASE = {"fontDivisor": 32, "lineHeight": 1.6, "groupGap": 1.4,
+              "hGap": 3.5, "angle": 30, "color": (70, 70, 70)}
+PDF_BASE = {"size": 15, "lineHeight": 30, "groupHeight": 340,
+            "columnWidth": 560, "angle": -30, "color": (0.27, 0.27, 0.27)}
+
+_WM_LIMITS = {"imageOpacity": (0.02, 0.6), "imageDensity": (0.1, 1.0),
+              "pdfDensity": (0.1, 1.0), "pdfOpacity": (0.02, 0.4)}
+
+
+def normalize_watermark(raw):
+    """D1 / JSON 的原始值 -> 可用的四元组；缺项、非法、越界一律夹回安全区间。"""
+    src = raw if isinstance(raw, dict) else {}
+    out = {}
+    for key, (low, high) in _WM_LIMITS.items():
+        fallback = WATERMARK_DEFAULTS[key]
+        try:
+            value = float(src.get(key, fallback))
+        except (TypeError, ValueError):
+            value = fallback
+        if value != value:                    # NaN
+            value = fallback
+        out[key] = round(min(high, max(low, value)), 3)
+    return out
+
+
+def load_watermark(path=None, url=None, secret=None):
+    """读水印配置：在线接口 > 指定文件 > 仓库自带文件 > 默认值。
+
+    任何一步失败都只降级（打印一行提示），绝不让构建因为配置读不到而中断。
+    """
+    if url:
+        try:
+            import urllib.request as _url
+            headers = {"User-Agent": UA}
+            if secret:
+                headers["x-hub-secret"] = secret
+            req = _url.Request(url, headers=headers)
+            with _url.urlopen(req, timeout=30) as res:
+                body = json.loads(res.read().decode("utf-8"))
+            cfg = body.get("config") if isinstance(body.get("config"), dict) else body
+            print("  watermark: %s" % url)
+            return normalize_watermark(cfg)
+        except Exception as exc:              # noqa: BLE001 - degrade, never fail
+            print("  watermark: %s unavailable (%s), using local config" % (url, exc))
+    target = path or WATERMARK_FILE
+    if os.path.exists(target):
+        try:
+            with open(target, "r", encoding="utf-8") as fh:
+                print("  watermark: %s" % os.path.basename(target))
+                return normalize_watermark(json.load(fh))
+        except (OSError, ValueError) as exc:
+            print("  watermark: %s unreadable (%s), using defaults" % (target, exc))
+    print("  watermark: built-in defaults")
+    return dict(WATERMARK_DEFAULTS)
+
+
+def image_watermark_params(cfg):
+    """密度只放大间距（组距 / 列距 ÷ 密度），字号、行距、角度、颜色不动。"""
+    density = cfg.get("imageDensity", 0.5)
+    return {
+        "opacity": cfg.get("imageOpacity", 0.14),
+        "fontDivisor": IMAGE_BASE["fontDivisor"],
+        "lineHeight": IMAGE_BASE["lineHeight"],
+        "groupGap": IMAGE_BASE["groupGap"] / density,
+        "hGap": IMAGE_BASE["hGap"] / density,
+        "angle": IMAGE_BASE["angle"],
+        "color": IMAGE_BASE["color"],
+    }
+
+
+def pdf_watermark_params(cfg):
+    density = cfg.get("pdfDensity", 0.5)
+    return {
+        "opacity": cfg.get("pdfOpacity", 0.06),
+        "size": PDF_BASE["size"],
+        "lineHeight": PDF_BASE["lineHeight"],
+        "groupHeight": PDF_BASE["groupHeight"] / density,
+        "columnWidth": PDF_BASE["columnWidth"] / density,
+        "angle": PDF_BASE["angle"],
+        "color": PDF_BASE["color"],
+    }
+
 
 # --------------------------------------------------------------- transport ---
 def http_get(url, timeout=90):
@@ -83,8 +187,18 @@ def media_url(rel):
 
 
 # ------------------------------------------------------------ image mark ---
-def _wm_overlay(width, height, alpha, divisor, line_h, group_gap, h_gap):
-    """RGBA overlay with the tiled three-line watermark, rotated -30 deg."""
+def _wm_overlay(width, height, params):
+    """RGBA overlay with the tiled three-line watermark, rotated +30 deg.
+
+    Geometry comes from `image_watermark_params()`: font = width / 32,
+    line height 1.6, group / horizontal gaps already scaled by the density.
+    """
+    alpha = params["opacity"]
+    divisor = params["fontDivisor"]
+    line_h = params["lineHeight"]
+    group_gap = params["groupGap"]
+    h_gap = params["hGap"]
+    fill = tuple(params["color"]) + (255,)
     layer = Image.new("RGBA", (width * 2, height * 2), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
     font = ImageFont.truetype(FONT_BOLD, max(12, round(width / divisor)))
@@ -97,7 +211,6 @@ def _wm_overlay(width, height, alpha, divisor, line_h, group_gap, h_gap):
     ox, oy = cx - diagonal, cy - diagonal
     cols = int(diagonal * 2 / step_x) + 2
     rows = int(diagonal * 2 / group_height) + 2
-    fill = (70, 70, 70, 255)
     for gy in range(rows):
         for gx in range(cols):
             x = ox + gx * step_x
@@ -107,18 +220,19 @@ def _wm_overlay(width, height, alpha, divisor, line_h, group_gap, h_gap):
     r, g, b, a = layer.split()
     a = a.point(lambda v: int(v * alpha))
     layer = Image.merge("RGBA", (r, g, b, a))
-    layer = layer.rotate(30, resample=Image.BICUBIC, center=(cx, cy))
+    layer = layer.rotate(params["angle"], resample=Image.BICUBIC, center=(cx, cy))
     return layer.crop((cx - width // 2, cy - height // 2,
                        cx - width // 2 + width, cy - height // 2 + height))
 
 
-def bake_image(raw, max_edge=1600, min_width=500, quality=86):
-    """Photo -> APIG-watermarked JPEG (display-gen.apigcl geometry, no frame).
+def bake_image(raw, wm=None, max_edge=1600, min_width=500, quality=86):
+    """Photo -> APIG-watermarked JPEG (main-site watermark geometry, no frame).
 
     The frame is drawn by each site's CSS (red / gold), so only the watermark is
-    baked in: same three lines, opacity and angle the 东渐 admin bakes into its
-    own photos.
+    baked in: same three lines, same angle, and the same opacity / density as
+    the APIG main site (`hub-watermark.ts`).
     """
+    params = wm or image_watermark_params(WATERMARK_DEFAULTS)
     src = Image.open(io.BytesIO(raw))
     if src.mode in ("RGBA", "LA", "P"):
         rgba = src.convert("RGBA")
@@ -133,11 +247,30 @@ def bake_image(raw, max_edge=1600, min_width=500, quality=86):
     if w < min_width:
         w, h = min_width, round(h * (min_width / w))
     img = src.resize((w, h), Image.LANCZOS)
-    overlay = _wm_overlay(w, h, 0.30, 28, 1.4, 0.6, 2)     # display-gen apigcl
+    overlay = _wm_overlay(w, h, params)
     out = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
     buf = io.BytesIO()
     out.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
     return buf.getvalue(), out.size
+
+
+def reencode_jpeg(raw, max_edge=1600, quality=86):
+    """Clean re-encode without adding anything (used for already-branded photos)."""
+    src = Image.open(io.BytesIO(raw))
+    if src.mode in ("RGBA", "LA", "P"):
+        rgba = src.convert("RGBA")
+        flat = Image.new("RGB", rgba.size, (255, 255, 255))
+        flat.paste(rgba, mask=rgba.split()[-1])
+        src = flat
+    else:
+        src = src.convert("RGB")
+    scale = min(1.0, max_edge / max(src.size))
+    if scale < 1.0:
+        src = src.resize((round(src.width * scale), round(src.height * scale)),
+                         Image.LANCZOS)
+    buf = io.BytesIO()
+    src.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+    return buf.getvalue(), src.size
 
 
 def jpeg_to_webp(jpeg, quality=84, max_width=None):
@@ -157,23 +290,29 @@ ANGLE = -30.0          # display-gen: rotate(-30 deg)
 COS, SIN = _math.cos(_math.radians(30)), _math.sin(_math.radians(30))
 
 
-def _draw_watermark(page, fontsize, alpha=0.10, line_h=1.6, group_gap=1.0, h_gap=3.0):
-    """Vector version of the display-gen watermark for PDF pages.
+def _draw_watermark(page, params):
+    """Vector watermark with the APIG main site's PDF geometry (2026-12-09).
 
-    Same three lines, same -30 deg, same tiling; drawn as text (not a picture)
-    so a 65-page package adds kilobytes instead of tens of megabytes. Opacity
-    is 10 % here against 30 % on photos, because a document's body is text.
+    Same three lines, same -30 deg, same light grey; the group and column
+    spacing come from `pdf_watermark_params()` (defaults: font 15 pt, rows 30 pt
+    apart, groups 340 pt / density, columns 560 pt / density, 6 % opacity), so a
+    blog page and the main-site page show the same concentration.
     """
+    fontsize = params["size"]
+    alpha = params["opacity"]
+    line_height = params["lineHeight"]
+    step_y = params["groupHeight"]
+    step_x = params["columnWidth"]
+    color = tuple(params["color"])
+    angle = params["angle"]
     width, height = page.rect.width, page.rect.height
     widest = max(fitz.get_text_length(line, fontname="hebo", fontsize=fontsize)
                  for line in WM)
-    step_x = widest + fontsize * h_gap
-    line_height = fontsize * line_h
-    step_y = 3 * line_height + fontsize * group_gap
     diagonal = _math.hypot(width, height)
+    cos, sin = _math.cos(_math.radians(-angle)), _math.sin(_math.radians(-angle))
 
     def at(u, v):          # rotated frame -> page coordinates
-        return (width / 2 + u * COS - v * SIN, height / 2 + u * SIN + v * COS)
+        return (width / 2 + u * cos - v * sin, height / 2 + u * sin + v * cos)
 
     cols = int(diagonal / step_x) + 2
     rows = int(diagonal / step_y) + 2
@@ -187,16 +326,17 @@ def _draw_watermark(page, fontsize, alpha=0.10, line_h=1.6, group_gap=1.0, h_gap
                 if y < -fontsize * 3 or y > height + fontsize * 3:
                     continue
                 page.insert_text((x, y), line, fontsize=fontsize, fontname="hebo",
-                                 color=(0.27, 0.27, 0.27), fill_opacity=alpha,
-                                 morph=(fitz.Point(x, y), fitz.Matrix(ANGLE)))
+                                 color=color, fill_opacity=alpha,
+                                 morph=(fitz.Point(x, y), fitz.Matrix(angle)))
 
 
-def stamp_pdf(src_path, dest_path, doc_title, label):
+def stamp_pdf(src_path, dest_path, doc_title, label, wm=None):
     """Re-flow one PDF onto the APIG letterhead and watermark every page.
 
     Every document gets the same treatment, third-party certificates included
     (user decision 2026-12-06: an APIG-headed TÜV sheet is acceptable).
     """
+    params = wm or pdf_watermark_params(WATERMARK_DEFAULTS)
     src = fitz.open(src_path)
     out = fitz.open()
     for index, page in enumerate(src):
@@ -232,7 +372,7 @@ def stamp_pdf(src_path, dest_path, doc_title, label):
                            fontsize=6.2, fontname="helv", color=APIG["muted"])
 
         # ---- watermark
-        _draw_watermark(target, fontsize=20 if w > 700 else 17)
+        _draw_watermark(target, params)
 
     out.set_metadata({
         "title": label,
@@ -272,8 +412,9 @@ def sanitise_section(html_text, doc_map):
             query = urllib.parse.parse_qs(parsed.query)
             key = query.get("media", [""])[0]
             name = urllib.parse.unquote(key).split("/")[-1]
-            if name in doc_map:
-                return 'href="%s"' % doc_map[name]
+            target = doc_map.get(doc_key(name)) or doc_map.get(name)
+            if target:
+                return 'href="%s"' % target
         return 'href="%s"' % href
 
     text = re.sub(r'href="([^"]+)"', fix_href, text)
@@ -329,6 +470,117 @@ def doc_slug(name):
     """`1796568377909-03-Matte-...pdf` -> `03-matte-...pdf`"""
     base = re.sub(r"^\d+-", "", os.path.basename(name))
     return base
+
+
+# --------------------------------------------------------------- pdf list ---
+def _basename(value):
+    text = str(value or "").strip().split("?")[0].split("#")[0]
+    return text.rstrip("/").split("/")[-1]
+
+
+def doc_key(name):
+    """Two spellings of the same document collide here.
+
+    The hub's own asset key carries a millisecond prefix
+    (`1796568377909-03-Matte-....pdf`) while her original file name does not
+    (`03-Matte-....pdf`); both must point at the same local copy.
+    """
+    base = re.sub(r"\.pdf$", "", _basename(name), flags=re.I)
+    base = re.sub(r"^\d{6,}-", "", base)
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", base.lower())
+
+
+def _pdf_name(value, fallback="document.pdf"):
+    name = _basename(value)
+    if not name:
+        return fallback
+    return name if re.search(r"\.pdf$", name, re.I) else name + ".pdf"
+
+
+def safe_file_name(value, fallback="document.pdf"):
+    """Her original file name, cleaned only of characters a URL/key cannot hold.
+
+    Spaces, Chinese and the leading number all stay: the name a customer sees
+    when the file lands in their Downloads folder is the name she gave it.
+    """
+    name = _pdf_name(value, fallback)
+    name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "-", name).strip()
+    return name[-120:] or fallback
+
+
+def pdf_items(pkg, brand="apig"):
+    """The package's ordered PDF list, exactly in her order.
+
+    2026-12-08 the 东渐 hub switched each side to an ordered multi-file array:
+
+        pkg.pdfs[brand] = [{url, label, fileName, sha256, pages, source}, …]
+        pkg.pdf         = pdfs[brand][0]          (compatibility field)
+
+    A single object (`pdfs.apig = {…}`) from the transition days and the old
+    `pdf`-only package are accepted too, so an older package never loses its
+    document. `fileName` is the original upload name and becomes the label;
+    the first item is the one the page's main button points at.
+    """
+    container = pkg.get("pdfs") if isinstance(pkg.get("pdfs"), dict) else {}
+    raw = container.get(brand)
+    if isinstance(raw, dict):
+        raw = [raw]
+    if not isinstance(raw, list):
+        raw = []
+    single = pkg.get("pdf")
+    if not raw and isinstance(single, dict) and single.get("url"):
+        raw = [single]
+    items, seen = [], set()
+    for entry in raw:
+        if not isinstance(entry, dict) or not entry.get("url"):
+            continue
+        url = str(entry["url"]).strip()
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        name = _pdf_name(entry.get("fileName") or entry.get("label") or url)
+        items.append({
+            "order": len(items) + 1,
+            "fileName": name,
+            "label": re.sub(r"\.pdf$", "", name, flags=re.I),
+            "url": url,
+            "srcName": _basename(url),
+            "pages": int(entry.get("pages") or 0),
+            "sha256": str(entry.get("sha256") or ""),
+            "source": str(entry.get("source") or ""),
+            "primary": len(items) == 0,
+        })
+    return items
+
+
+def section_pdf_items(pkg):
+    """Fallback for packages published before the array: documents as s09 links."""
+    html = (((pkg.get("sections") or {}).get("s09") or {}).get("en") or {}).get("html", "")
+    items, seen = [], set()
+    for href in re.findall(r'href="([^"]+)"', html):
+        query = re.search(r"media=([^&#]+)", href)
+        src_name = _basename(urllib.parse.unquote(query.group(1))) if query else ""
+        if not src_name or src_name in seen:
+            continue
+        seen.add(src_name)
+        name = re.sub(r"^\d{6,}-", "", src_name)
+        items.append({
+            "order": len(items) + 1,
+            "fileName": name,
+            "label": re.sub(r"\.pdf$", "", name, flags=re.I),
+            "url": href,
+            "srcName": src_name,
+            "pages": 0,
+            "sha256": "",
+            "source": "section-link",
+            "primary": len(items) == 0,
+        })
+    return items
+
+
+def product_pdf_items(pkg, brand="apig"):
+    """`pdfs` array first, then the old `pdf`, then the s09 links."""
+    return pdf_items(pkg, brand) or section_pdf_items(pkg)
 
 
 def sha256_file(path):

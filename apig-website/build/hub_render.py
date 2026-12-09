@@ -50,6 +50,10 @@ LABELS = {
         "pages": "pages",
         "page": "page",
         "download": "Download PDF",
+        "main_doc": "Technical data sheet (PDF)",
+        "main_doc_hint": "First in her list — the document to send with a quotation",
+        "primary_tag": "Main document",
+        "docs_count": "{n} documents, in the order they were published",
         "related": "More thermal laminating grades",
         "enquiry": "Request a sample or quotation",
         "frame_note": "Photo and documents carry the APIG watermark and letterhead.",
@@ -69,6 +73,10 @@ LABELS = {
         "pages": "页",
         "page": "页",
         "download": "下载 PDF",
+        "main_doc": "技术资料（PDF）",
+        "main_doc_hint": "清单第 1 份——随报价发给客户的资料",
+        "primary_tag": "主文件",
+        "docs_count": "共 {n} 份，按发布顺序排列",
         "related": "更多热复合膜型号",
         "enquiry": "索取样品或报价",
         "frame_note": "图片与文件均带亚太水印与亚太抬头。",
@@ -193,17 +201,23 @@ def _documents(ctx, h):
     if not docs:
         return ""
     items = []
-    for doc in docs:
+    for index, doc in enumerate(docs):
         pages = doc.get("pages") or 0
+        primary = index == 0
+        cls = "hub-doc hub-doc-primary" if primary else "hub-doc"
+        tag = ('<span class="hub-doc-tag">%s</span>' % esc(lab["primary_tag"]) if primary else '')
+        unit = lab["page"] if pages == 1 and ctx.lang == "en" else lab["pages"]
         items.append(
-            f'<a class="hub-doc" href="{_asset(ctx, doc["file"])}" download>'
+            '<a class="%s" href="%s" download>'
             '<span class="hub-doc-ico" aria-hidden="true">PDF</span>'
-            f'<span class="hub-doc-name">{esc(doc["label"])}</span>'
-            f'<span class="hub-doc-meta">{pages} {esc(lab["page"] if pages == 1 and ctx.lang == "en" else lab["pages"])}</span></a>')
+            '<span class="hub-doc-name">%s%s</span>'
+            '<span class="hub-doc-meta">%d %s</span></a>'
+            % (cls, _asset(ctx, doc["file"]), esc(doc["label"]), tag, pages, esc(unit)))
     return f"""<div class="hub-docs">
   <div class="hub-docs-head">
     <h2>{esc(lab['docs'])}</h2>
     <p>{esc(lab['docs_sub'])}</p>
+    <p class="hub-docs-count">{esc(lab['docs_count'].format(n=len(docs)))}</p>
   </div>
   <div class="hub-doc-list">{''.join(items)}</div>
 </div>"""
@@ -317,6 +331,15 @@ def render_hub_product(ctx, h, legacy_products):
         model, site_seo.SITE_ROOT + "/assets/" + h["image_main"] if h["image_main"] else None,
         (h.get("specs") or {}).get(ctx.lang, []))
 
+    primary_doc = h.get("primary_doc") or ""
+    primary_btn = ""
+    primary_hint = ""
+    if primary_doc:
+        primary_btn = ('<a class="btn btn-pdf" href="%s" download>%s</a>'
+                       % (_asset(ctx, primary_doc), esc(lab["main_doc"])))
+        primary_hint = ('<p class="hub-pdf-hint">PDF · %s</p>'
+                        % esc(h.get("primary_doc_name") or ""))
+
     body = f"""
 {page_head(ctx, [(ctx.t['home'], ctx.home()), (ctx.t['products'], ctx.page('products.html')), (clamp(name, 58), '')], name, LEDE[ctx.lang], kicker=cat)}
 <section class="section">
@@ -333,9 +356,11 @@ def render_hub_product(ctx, h, legacy_products):
         {video}
         {closing}
         <div class="product-cta">
+          {primary_btn}
           <a class="btn btn-solid" href="{ctx.page('contact.html')}">{esc(ctx.t['quote_cta'])}</a>
           <a class="btn btn-outline" href="{ctx.page('products.html')}">{esc(ctx.t['products_cta'])}</a>
         </div>
+        {primary_hint}
       </div>
     </div>
   </div>
