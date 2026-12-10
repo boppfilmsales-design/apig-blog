@@ -166,14 +166,31 @@ def pdf_watermark_params(cfg):
 
 
 # --------------------------------------------------------------- transport ---
-def http_get(url, timeout=90):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+HUB_EXPORT_KEY_ENV = "HUB_EXPORT_KEY"
+
+
+def export_headers():
+    """Headers for `/api/hub/export` — the optional `X-Hub-Export-Key`.
+
+    东渐 hub 只有在自己的 Worker 上配置了 `HUB_EXPORT_KEY` 才校验密钥；本机
+    配置同名环境变量时自动带上这把钥匙，没配置时请求与原来完全一致（只发
+    User-Agent）。
+    """
+    headers = {"User-Agent": UA}
+    key = (os.environ.get(HUB_EXPORT_KEY_ENV) or "").strip()
+    if key:
+        headers["X-Hub-Export-Key"] = key
+    return headers
+
+
+def http_get(url, timeout=90, headers=None):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return res.read()
 
 
 def fetch_export():
-    raw = http_get(EXPORT_URL, timeout=45)
+    raw = http_get(EXPORT_URL, timeout=45, headers=export_headers())
     data = json.loads(raw.decode("utf-8"))
     if data.get("schema") != "hub.export/1" or data.get("brand") != "apig":
         raise SystemExit("unexpected export envelope: %r" % (data.get("schema"),))
