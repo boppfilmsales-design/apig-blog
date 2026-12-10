@@ -23,11 +23,13 @@ Brand facts live in one place (`APIG`, `WM`). Nothing here touches a live site.
 """
 
 import hashlib
+import html
 import io
 import json
 import math
 import os
 import re
+import sys
 import urllib.parse
 import urllib.request
 
@@ -418,9 +420,151 @@ ALLOWED = {"p", "br", "ol", "ul", "li", "strong", "b", "em", "i", "h3", "h4",
            "table", "thead", "tbody", "tr", "th", "td", "a", "span", "sup", "sub"}
 
 
-def sanitise_section(html_text, doc_map):
+# ------------------------------------------------------------ body images ---
+# 2026-12-10：正文内嵌图（`s01`–`s10` 里的 `<img>`）也随包本地化。东渐媒体地址
+# （`/api/data?media=uploads%2F…` 与 `/api/media/…`，带不带域名都算）按**原字节**
+# 存进本站 hub 图目录，HTML 里换成本站路径（`img/hub/<slug>/body-NN.ext`，渲染时
+# 由 `hub_render._sections_html` 补上 `assets/` 前缀）；不套外框、不加水印。下载
+# 失败（非 200 / 空 / 不是图片）保留原 src，并在 stderr 打印一条明确告警。
+BODY_SECTIONS = tuple("s%02d" % i for i in range(1, 11))
+IMG_TAG_RE = re.compile(r"<img\b[^>]*>", re.I)
+IMG_SRC_RE = re.compile(r"""\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+IMG_ALT_RE = re.compile(r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+IMG_TOKEN_RE = re.compile("\x00body-img-(\\d+)\x00")
+IMG_EXT = {"JPEG": ".jpg", "MPO": ".jpg", "PNG": ".png", "WEBP": ".webp",
+           "GIF": ".gif", "AVIF": ".avif"}
+HUB_MEDIA_HOSTS = {"www.boppfilmsale.com", "boppfilmsale.com"}
+
+
+def hub_media_key(url):
+    """A 东渐 media address -> its storage key (`uploads/2026-12-08/x.jpg`).
+
+    `/api/data?media=…` and `/api/media/…`, with or without the domain; any
+    other host returns "" because it is not ours to copy.
+    """
+    value = html.unescape(str(url or "")).strip()
+    if not value:
+        return ""
+    if value.startswith("//"):
+        value = "https:" + value
+    parsed = urllib.parse.urlparse(value)
+    host = (parsed.netloc or "").split("@")[-1].split(":")[0].lower()
+    if host and host not in HUB_MEDIA_HOSTS:
+        return ""
+    path = parsed.path or ""
+    if path.rstrip("/").endswith("/api/data"):
+        query = urllib.parse.parse_qs(parsed.query)
+        return urllib.parse.unquote((query.get("media") or [""])[0]).lstrip("/")
+    if path.startswith("/api/media/"):
+        return urllib.parse.unquote(path[len("/api/media/"):]).lstrip("/")
+    return ""
+
+
+def _img_src(tag):
+    match = IMG_SRC_RE.search(tag or "")
+    if not match:
+        return ""
+    raw = match.group(1) if match.group(1) is not None else (match.group(2) or "")
+    return html.unescape(raw).strip()
+
+
+def image_format(raw):
+    """`JPEG` / `PNG` / … when the bytes really are an image, else ""."""
+    if not raw:
+        return ""
+    try:
+        with Image.open(io.BytesIO(raw)) as probe:
+            fmt = (probe.format or "").upper()
+            probe.verify()
+        return fmt
+    except Exception:
+        return ""
+
+
+def _media_abs(src):
+    """`/api/data?media=…` -> the absolute 东渐 address to fetch."""
+    if src.startswith("//"):
+        return "https:" + src
+    if src.startswith("http"):
+        return src
+    return SITE + ("/" if not src.startswith("/") else "") + src
+
+
+def body_image_map(pkg, dest_dir, url_prefix):
+    """Download every 正文内嵌图 once -> `{media key: local URL}`.
+
+    Only `s01`–`s10` are read. The same file used in several sections, or in
+    both languages, is fetched once and shares one local copy. A failed
+    download is reported and left out of the map, so `sanitise_section` keeps
+    that `<img>`'s original address instead of writing a dead link.
+    """
+    sections = pkg.get("sections") or {}
+    queue, seen = [], set()
+    for key in BODY_SECTIONS:
+        block = sections.get(key)
+        if not isinstance(block, dict):
+            continue
+        for lang in ("en", "zh"):
+            for tag in IMG_TAG_RE.findall((block.get(lang) or {}).get("html") or ""):
+                src = _img_src(tag)
+                media = hub_media_key(src)
+                if media and media not in seen:
+                    seen.add(media)
+                    queue.append((media, src))
+    mapping = {}
+    if not queue:
+        return mapping
+    os.makedirs(dest_dir, exist_ok=True)
+    for index, (media, src) in enumerate(queue, 1):
+        url = _media_abs(src)
+        try:
+            raw = http_get(url, timeout=60)
+        except Exception as exc:                # noqa: BLE001 — keep the original <img>
+            print("WARNING: body image %s not downloaded (%s) — original src kept"
+                  % (url, exc), file=sys.stderr)
+            continue
+        if not raw:
+            print("WARNING: body image %s is empty — original src kept" % url,
+                  file=sys.stderr)
+            continue
+        fmt = image_format(raw)
+        if not fmt:
+            print("WARNING: body image %s is not image bytes — original src kept" % url,
+                  file=sys.stderr)
+            continue
+        name = "body-%02d%s" % (index, IMG_EXT.get(fmt, ".jpg"))
+        with open(os.path.join(dest_dir, name), "wb") as fh:
+            fh.write(raw)
+        mapping[media] = url_prefix.rstrip("/") + "/" + name
+        print("  body image %s -> %s" % (name, mapping[media]))
+    return mapping
+
+
+def _rewrite_img_tag(tag, img_map):
+    """`<img …>` -> `<img src="…">` on the local copy when we have it.
+
+    The editor's residue (width/height/style) goes, like the rest of the
+    sanitiser; the picture itself is untouched. No local copy -> the original
+    address stays, never an empty `src`.
+    """
+    src = _img_src(tag)
+    if not src:
+        return ""
+    local = (img_map or {}).get(hub_media_key(src)) or ""
+    src_out = local or src
+    alt = IMG_ALT_RE.search(tag or "")
+    alt_text = ""
+    if alt:
+        alt_text = html.unescape(alt.group(1) if alt.group(1) is not None
+                                 else (alt.group(2) or ""))
+    attr = ' alt="%s"' % alt_text.replace('"', "&quot;") if alt_text else ""
+    return '<img src="%s"%s>' % (src_out.replace('"', "&quot;"), attr)
+
+
+def sanitise_section(html_text, doc_map, img_map=None):
     """Keep the publishing editor's markup, drop inline styles and comments,
-    and point every document link at the local, APIG-letterhead copy."""
+    point every document link at the local, APIG-letterhead copy, and every
+    正文内嵌图 at the local picture recorded in `img_map`."""
     text = re.sub(r"<!--.*?-->", "", html_text or "", flags=re.S)
     # drop style attributes (Google-docs letter-spacing residue) and classes
     text = re.sub(r'\sstyle="[^"]*"', "", text)
@@ -439,10 +583,24 @@ def sanitise_section(html_text, doc_map):
         return 'href="%s"' % href
 
     text = re.sub(r'href="([^"]+)"', fix_href, text)
+
+    # <img> first: the tag whitelist below would otherwise reduce a picture to a
+    # bare <img> and lose it. Each tag is rebuilt, held aside and put back.
+    tags = []
+
+    def hold_img(match):
+        tag = _rewrite_img_tag(match.group(0), img_map)
+        if not tag:
+            return ""
+        tags.append(tag)
+        return "\x00body-img-%d\x00" % (len(tags) - 1)
+
+    text = IMG_TAG_RE.sub(hold_img, text)
     text = re.sub(r'<(\w+)[^>]*>', lambda m: "<%s>" % m.group(1).lower()
                   if m.group(1).lower() in ALLOWED else "", text)
     text = re.sub(r"</(\w+)>", lambda m: "</%s>" % m.group(1).lower()
                   if m.group(1).lower() in ALLOWED else "", text)
+    text = IMG_TOKEN_RE.sub(lambda m: tags[int(m.group(1))], text)
     return text.strip()
 
 

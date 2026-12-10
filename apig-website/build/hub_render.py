@@ -162,6 +162,8 @@ def _sections_html(ctx, h, keys):
         if not html:
             continue
         html = html.replace('href="docs/', 'href="' + ctx.asset(""))  # asset-relative
+        # 正文内嵌图 are stored as `img/hub/<slug>/body-NN.ext` inside `assets/`
+        html = html.replace('src="img/', 'src="' + ctx.asset("img/"))
         # s03's title is already the section head above it; printing it again
         # as an <h3> reads as a duplicate.
         title = "" if key == "s03" else (body.get("title") or "")

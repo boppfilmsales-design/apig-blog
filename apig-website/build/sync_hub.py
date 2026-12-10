@@ -172,7 +172,8 @@ def main():
         print("  pdf %s (%d pages, %d KB)" % (out_name, pages,
                                               os.path.getsize(out_path) // 1024))
 
-    # ---- copy: sections with local document links
+    # ---- copy: sections with local document links and local body pictures
+    body_map = hub.body_image_map(pkg, img_dir, "img/hub/%s" % slug)
     sections = {}
     for key, langs in pkg["sections"].items():
         sections[key] = {}
@@ -181,7 +182,7 @@ def main():
             sections[key][lang] = {
                 "title": title,
                 "html": hub.sanitise_section(
-                    hub.trim_section(key, title, body.get("html", "")), doc_map),
+                    hub.trim_section(key, title, body.get("html", "")), doc_map, body_map),
             }
 
     specs = {lang: [[row[0], row[1]] for row in rows]
