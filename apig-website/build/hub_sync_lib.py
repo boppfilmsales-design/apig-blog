@@ -633,7 +633,11 @@ def plain_summary(html_text, limit=200):
     a catalogue card should start with the sentence itself.
     """
     import html as _html
-    text = re.sub(r"<[^>]+>", " ", html_text or "")
+    # Block tags separate words; inline tags (the editor's per-letter
+    # `<span>` runs) do not — otherwise "Pearlescent" arrives as "P earl escent".
+    text = re.sub(r"</?(?:p|div|br|li|ul|ol|h[1-6]|tr|td|th|table|tbody)\b[^>]*>",
+                  " ", html_text or "", flags=re.I)
+    text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\s+", " ", _html.unescape(text)).strip()
     for prefix in ("Product description", "一、产品说明", "产品说明", "Product Description"):
         if text[:len(prefix)].lower() == prefix.lower():

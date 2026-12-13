@@ -11,6 +11,19 @@ Writes:
     assets/img/hub/<slug>/NN.jpg             APIG-watermarked photos
     assets/docs/hub/<slug>/NN-<name>.pdf     APIG letterhead + watermark PDFs
 
+2026-12-13 (all published products, not just the first):
+  * every package in `/api/hub/export?brand=apig` is turned into a page — the
+    export already lists only products published to an APIG site;
+  * the blog category comes from the package itself
+    (`pkg.category["apig-blog"].cat`), mapped onto this site's catalogue
+    categories; an unknown key falls back to the package's `familyCode`, then
+    to `bopp-film`;
+  * model / gauge comes from `pkg.subtitle`, and the search text is assembled
+    from that product's own titles, category, sections, keywords and specs —
+    nothing is written for one particular product any more;
+  * a package that carries no APIG PDF is reported and skipped instead of
+    aborting the whole build.
+
 2026-12-09 (multi-PDF / 14 % sparse watermark):
   * documents come from the package's ordered `pdfs.apig` array — her order,
     her original file names — with `pdf` / s09 links only as a fallback;
@@ -37,6 +50,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import hub_sync_lib as hub  # noqa: E402
+from site_data import CATEGORIES  # noqa: E402
 
 CACHE = os.path.join(HERE, ".hub-cache")
 OUT_JSON = os.path.join(HERE, "hub_products.json")
@@ -48,11 +62,28 @@ OUT_JSON = os.path.join(HERE, "hub_products.json")
 MAIN = "https://www.boppfilmsales.com"
 BRANDED_IMAGE_URL = MAIN + "/api/media/uploads/products/hub-%d/%02d.%s"
 
-CAT = {
-    "slug": "thermal-lamination",
-    "en": "Thermal Laminating Film",
-    "zh": "热复合膜",
+# 站内分类：slug -> (slug, en, zh)，与 products.html 的筛选条同源。
+SITE_CATS = {}
+for _legacy_sort, _entry in CATEGORIES.items():
+    SITE_CATS.setdefault(_entry["slug"], (_entry["slug"], _entry["en"], _entry["zh"]))
+
+# `familyCode` -> 兜底分类（包内 `category["apig-blog"]` 缺失或没见过的键时用）。
+FAMILY_CAT = {
+    "BOPP": "bopp-film",
+    "BOPET": "bopet-film",
+    "CPP": "bopa-bops-cpp",
+    "BOPA": "bopa-bops-cpp",
+    "BOPS": "bopa-bops-cpp",
+    "POF": "pof-pvc-pe",
+    "PE": "pof-pvc-pe",
+    "PVC": "pof-pvc-pe",
+    "TAPE": "tape-jumbo",
+    "PAPER": "paper-inkjet",
+    "LABEL": "ttr-labels",
+    "COATING": "coating-film",
+    "MACHINE": "equipment",
 }
+DEFAULT_CAT = "bopp-film"
 
 
 def arg_value(flag):
@@ -61,6 +92,23 @@ def arg_value(flag):
         if index + 1 < len(sys.argv):
             return sys.argv[index + 1]
     return None
+
+
+def category_for(pkg):
+    """The package's blog category, mapped onto this site's catalogue.
+
+    `pkg.category["apig-blog"]["cat"]` is what she picked in the hub for this
+    blog; an unknown value is not guessed at — it falls back to the product's
+    own family (BOPP / BOPET / …) so the card never lands in a wrong family.
+    """
+    picked = ((pkg.get("category") or {}).get("apig-blog") or {}).get("cat") or ""
+    slug = str(picked).strip()
+    if slug in SITE_CATS:
+        return SITE_CATS[slug]
+    fallback = FAMILY_CAT.get((pkg.get("familyCode") or "").upper(), DEFAULT_CAT)
+    if slug:
+        print("  category %r not on this site — using %s" % (slug, fallback))
+    return SITE_CATS[fallback]
 
 
 def branded_image(hub_id, index):
@@ -84,27 +132,50 @@ def branded_image(hub_id, index):
     return None
 
 
-def main():
-    offline = "--offline" in sys.argv
-    if offline and os.path.exists(os.path.join(CACHE, "export.json")):
-        data = json.load(open(os.path.join(CACHE, "export.json"), encoding="utf-8"))
-    else:
-        data = hub.fetch_export()
-        os.makedirs(CACHE, exist_ok=True)
-        json.dump(data, open(os.path.join(CACHE, "export.json"), "w", encoding="utf-8"),
-                  ensure_ascii=False)
+def model_text(pkg, lang):
+    """The gauge/model line printed under the name: the package's own subtitle.
 
-    wm = hub.load_watermark(path=arg_value("--watermark"),
-                            url=arg_value("--watermark-url"),
-                            secret=os.environ.get("HUB_SYNC_SECRET"))
-    img_params = hub.image_watermark_params(wm)
-    pdf_params = hub.pdf_watermark_params(wm)
-    print("  image watermark %.0f%% density %.2f · pdf density %.2f"
-          % (img_params["opacity"] * 100, wm["imageDensity"], wm["pdfDensity"]))
+    Only the unit is tidied ("18-35microns" -> "18-35 µm"); the number she
+    typed in the hub is never changed.
+    """
+    subtitle = (pkg.get("subtitle") or {}).get(lang) or (pkg.get("subtitle") or {}).get("en") or ""
+    text = str(subtitle).strip()
+    if text:
+        text = re.sub(r"\s*microns?\b", " µm", text, flags=re.I).strip()
+        return text
+    return str(pkg.get("familyCode") or "").strip()
 
-    pkg = data["products"][0]
+
+def search_text(pkg, cat, specs):
+    """Everything a visitor may type to find this product, from its own data."""
+    parts = [
+        (pkg.get("title") or {}).get("en", ""),
+        (pkg.get("title") or {}).get("zh", ""),
+        (pkg.get("subtitle") or {}).get("en", ""),
+        (pkg.get("subtitle") or {}).get("zh", ""),
+        cat[1], cat[2],
+        str(pkg.get("familyCode") or ""),
+        str(pkg.get("hubId") or ""),
+        " ".join(str(k) for k in (pkg.get("keywords") or [])),
+    ]
+    for lang in ("en", "zh"):
+        for key in ("titleEn", "titleZh", "descEn", "descZh"):
+            parts.append(str((pkg.get("seo") or {}).get(key) or ""))
+        for _block in (pkg.get("sections") or {}).values():
+            body = (_block or {}).get(lang) or {}
+            parts.append(hub.plain_summary(body.get("html") or "", 400))
+    for lang_rows in specs.values():
+        for row in lang_rows:
+            parts.extend([str(row[0]), str(row[1])])
+    text = " ".join(part for part in parts if part)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def build_product(pkg, wm, img_params, pdf_params):
+    """One package -> one entry of build/hub_products.json (and its files)."""
     slug = pkg["slug"]
     hub_id = int(pkg.get("hubId") or 0)
+    cat = category_for(pkg)
     img_dir = os.path.join(ROOT, "assets", "img", "hub", slug)
     doc_dir = os.path.join(ROOT, "assets", "docs", "hub", slug)
     os.makedirs(img_dir, exist_ok=True)
@@ -115,14 +186,14 @@ def main():
 
     # ---- photos: the main site's branded file, else bake with the same config
     images = []
-    for index, image in enumerate(pkg["images"]):
+    for index, image in enumerate(pkg.get("images") or []):
         name = "%02d.jpg" % index
         branded = branded_image(hub_id, index)
         if branded:
             jpeg, size = branded
             source = "main-site"
         else:
-            raw_path = os.path.join(CACHE, "img-%02d.src" % index)
+            raw_path = os.path.join(CACHE, "img-%s-%02d.src" % (slug, index))
             if not os.path.exists(raw_path):
                 with open(raw_path, "wb") as fh:
                     fh.write(hub.http_get(hub.media_url(image["url"])))
@@ -137,8 +208,6 @@ def main():
 
     # ---- documents: her ordered list, original file names kept
     items = hub.product_pdf_items(pkg, "apig")
-    if not items:
-        raise SystemExit("package carries no PDF for APIG")
     docs = []
     doc_map = {}
     used_names = set()
@@ -175,7 +244,7 @@ def main():
     # ---- copy: sections with local document links and local body pictures
     body_map = hub.body_image_map(pkg, img_dir, "img/hub/%s" % slug)
     sections = {}
-    for key, langs in pkg["sections"].items():
+    for key, langs in (pkg.get("sections") or {}).items():
         sections[key] = {}
         for lang, body in langs.items():
             title = body.get("title", "")
@@ -186,14 +255,16 @@ def main():
             }
 
     specs = {lang: [[row[0], row[1]] for row in rows]
-             for lang, rows in (pkg.get("specs") or {}).items()}
+             for lang, rows in (pkg.get("specs") or {}).items() if rows}
 
     summary_en = hub.plain_summary(
-        pkg["sections"].get("s01", {}).get("en", {}).get("html") or
-        pkg["seo"].get("descEn"), 200)
+        (pkg["sections"].get("s01", {}).get("en") or {}).get("html") or
+        pkg.get("seo", {}).get("descEn") or "", 200)
     summary_zh = hub.plain_summary(
-        pkg["sections"].get("s01", {}).get("zh", {}).get("html") or
-        pkg["seo"].get("descZh"), 150)
+        (pkg["sections"].get("s01", {}).get("zh") or {}).get("html") or
+        pkg.get("seo", {}).get("descZh") or "", 150)
+    published = str((pkg.get("provenance") or {}).get("publishedAt") or "")[:10] \
+        or datetime.date.today().isoformat()
     product = {
         "id": "HUB-%s" % pkg["hubId"],
         "hubId": pkg["hubId"],
@@ -204,13 +275,13 @@ def main():
         "name_en": pkg["title"]["en"],
         "name_zh": pkg["title"]["zh"],
         "subtitle": pkg.get("subtitle", {}),
-        "cat_slug": CAT["slug"],
-        "cat_name": CAT["en"],
-        "cat_name_zh": CAT["zh"],
+        "cat_slug": cat[0],
+        "cat_name": cat[1],
+        "cat_name_zh": cat[2],
         "summary_en": summary_en,
         "summary_zh": summary_zh,
-        "model_en": "Matt & Glossy · 18–35 µm",
-        "model_zh": "哑光 / 亮光 · 18–35 µm",
+        "model_en": model_text(pkg, "en"),
+        "model_zh": model_text(pkg, "zh"),
         "image_main": images[0]["file"] if images else "",
         "image_stems": [img["file"] for img in images],
         "images": images,
@@ -222,24 +293,62 @@ def main():
         "watermark": wm,
         "video": pkg.get("video") or {},
         "seo": pkg.get("seo", {}),
-        "published": datetime.date.today().isoformat(),
-        "search_text": " ".join([
-            pkg["title"]["en"], pkg["title"]["zh"], "thermal lamination", "预涂膜",
-            "matt", "glossy", "20mic", "18-35 micron",
-            " ".join("%s %s" % (a, b) for a, b in specs.get("en", [])),
-        ]).lower(),
+        "published": published,
+        "search_text": search_text(pkg, cat, specs),
     }
+    print("  -> %s [%s] %s (%d docs, %d images)"
+          % (product["slug"], cat[0], published, len(docs), len(images)))
+    return product
+
+
+def main():
+    offline = "--offline" in sys.argv
+    if offline and os.path.exists(os.path.join(CACHE, "export.json")):
+        data = json.load(open(os.path.join(CACHE, "export.json"), encoding="utf-8"))
+    else:
+        data = hub.fetch_export()
+        os.makedirs(CACHE, exist_ok=True)
+        json.dump(data, open(os.path.join(CACHE, "export.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False)
+
+    wm = hub.load_watermark(path=arg_value("--watermark"),
+                            url=arg_value("--watermark-url"),
+                            secret=os.environ.get("HUB_SYNC_SECRET"))
+    img_params = hub.image_watermark_params(wm)
+    pdf_params = hub.pdf_watermark_params(wm)
+    print("  image watermark %.0f%% density %.2f · pdf density %.2f"
+          % (img_params["opacity"] * 100, wm["imageDensity"], wm["pdfDensity"]))
+
+    os.makedirs(CACHE, exist_ok=True)
+    products, skipped = [], []
+    for pkg in data["products"]:
+        print("product %s (%s)" % (pkg["slug"], pkg.get("hubId")))
+        if not hub.product_pdf_items(pkg, "apig"):
+            print("  WARNING: package carries no PDF for APIG — skipped", file=sys.stderr)
+            skipped.append(pkg["slug"])
+            continue
+        try:
+            products.append(build_product(pkg, wm, img_params, pdf_params))
+        except Exception as exc:                 # noqa: BLE001 - one bad package only
+            print("  WARNING: %s failed (%s) — skipped" % (pkg["slug"], exc),
+                  file=sys.stderr)
+            skipped.append(pkg["slug"])
+
+    if not products:
+        raise SystemExit("no product could be built from the export")
 
     payload = {
         "schema": "apig.hub.blog/1",
         "source": hub.EXPORT_URL,
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "count": 1,
-        "products": [product],
+        "count": len(products),
+        "skipped": skipped,
+        "products": products,
     }
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
-    print("wrote %s (%d docs, %d images)" % (OUT_JSON, len(docs), len(images)))
+    print("wrote %s (%d products, %d skipped)"
+          % (OUT_JSON, len(products), len(skipped)))
 
 
 if __name__ == "__main__":

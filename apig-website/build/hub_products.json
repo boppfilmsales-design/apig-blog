@@ -1,15 +1,16 @@
 {
  "schema": "apig.hub.blog/1",
  "source": "https://www.boppfilmsale.com/api/hub/export?brand=apig",
- "generatedAt": "2026-12-09T00:04:20+00:00",
- "count": 1,
+ "generatedAt": "2026-12-13T17:22:48+00:00",
+ "count": 8,
+ "skipped": [],
  "products": [
   {
    "id": "HUB-1",
    "hubId": 1,
    "slug": "hub-bopp-thermal-laminating-film-matt-glossy-20mic",
-   "revision": 6,
-   "hash": "72529f28d700d67b754ccc04e7b718ba5196b77e34c3119cbf63f7c2f77a262d",
+   "revision": 11,
+   "hash": "aa50be42767ef335781de2da5af422c60100b331656f16884b5d2f4a68c90080",
    "familyCode": "BOPP",
    "name_en": "BOPP thermal laminating film Matt & Glossy 20MIC",
    "name_zh": "预涂膜消光",
@@ -17,18 +18,21 @@
     "en": "18-35microns",
     "zh": "18-35microns"
    },
-   "cat_slug": "thermal-lamination",
-   "cat_name": "Thermal Laminating Film",
-   "cat_name_zh": "热复合膜",
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
    "summary_en": "BOPP thermal lamination film consists of a BOPP base film coated with an EVA hot-melt adhesive. Both surfaces are corona treated, so the film bonds reliably to printed paper and board on standard…",
    "summary_zh": "BOPP 热覆膜由 BOPP 基膜加一层 EVA 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋EVA 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32…",
-   "model_en": "Matt & Glossy · 18–35 µm",
-   "model_zh": "哑光 / 亮光 · 18–35 µm",
+   "model_en": "18-35 µm",
+   "model_zh": "18-35 µm",
    "image_main": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/00.jpg",
    "image_stems": [
     "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/00.jpg",
     "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01.jpg",
-    "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02.jpg"
+    "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02.jpg",
+    "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03.jpg",
+    "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04.jpg",
+    "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05.jpg"
    ],
    "images": [
     {
@@ -49,6 +53,27 @@
      "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02.jpg",
      "w": 480,
      "h": 530,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03.jpg",
+     "w": 1200,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04.jpg",
+     "w": 1200,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05.jpg",
+     "w": 1200,
+     "h": 1200,
      "role": "gallery",
      "watermark_source": "main-site"
     }
@@ -144,14 +169,210 @@
       "html": "<table><thead><tr><th>项目</th><th>规格</th></tr></thead><tbody><tr><td>总厚度（基膜＋EVA 胶层）</td><td>18–35 μm（18、20、22、23、25、27、30、32 μm）</td></tr><tr><td>基膜厚度</td><td>8、10、12、15、18、20 μm</td></tr><tr><td>幅宽</td><td>90–1,360 mm，在此范围内按订单分切</td></tr><tr><td>卷长</td><td>标准 3,000 m，另有 4,000 m 可供</td></tr><tr><td>纸芯</td><td>76 mm（3 英寸）、51 mm（1.8 英寸 / 2 英寸）、25 mm（1 英寸），可按设备轴径定制</td></tr><tr><td>最高使用温度</td><td>110 °C</td></tr><tr><td>表面效果</td><td>光泽或哑光；绒面与抗刮为独立牌号</td></tr><tr><td>表面处理</td><td>双面电晕处理，达因值 38–42</td></tr></tbody></table>"
      }
     },
-    "s09": {
+    "s10": {
      "en": {
-      "title": "Related products & documents",
-      "html": "<ul><li><a>Matte-BOPP-Thermal-Laminating-Film-TDS</a></li><li><a>BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026</a></li><li><a>Glossy-BOPP-Thermal-Laminating-Film-TDS</a></li><li><a>Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results</a></li><li><a>Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results</a></li><li><a>BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue</a></li><li><a>BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN</a></li><li><a>TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022</a></li><li><a>Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film</a></li><li><a>Container-Loading-Record-CCLU659212-CN-EN</a></li></ul>"
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
      },
      "zh": {
-      "title": "相关产品与资料",
-      "html": "<ul><li><a>Matte-BOPP-Thermal-Laminating-Film-TDS</a></li><li><a>BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026</a></li><li><a>Glossy-BOPP-Thermal-Laminating-Film-TDS</a></li><li><a>Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results</a></li><li><a>Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results</a></li><li><a>BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue</a></li><li><a>BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN</a></li><li><a>TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022</a></li><li><a>Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film</a></li><li><a>Container-Loading-Record-CCLU659212-CN-EN</a></li></ul>"
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+     "label": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026",
+     "fileName": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 10,
+     "third_party": false,
+     "bytes": 1243943
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "label": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS",
+     "fileName": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 144141
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "label": "03-Matte-BOPP-Thermal-Laminating-Film-TDS",
+     "fileName": "03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 143623
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "label": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results",
+     "fileName": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 137834
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "label": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results",
+     "fileName": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 136384
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
+     "label": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue",
+     "fileName": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 9,
+     "third_party": false,
+     "bytes": 1230084
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
+     "label": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN",
+     "fileName": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 9,
+     "third_party": false,
+     "bytes": 302840
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
+     "label": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022",
+     "fileName": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
+     "order": 8,
+     "primary": false,
+     "pages": 5,
+     "third_party": true,
+     "bytes": 1453302
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
+     "label": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film",
+     "fileName": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
+     "order": 9,
+     "primary": false,
+     "pages": 16,
+     "third_party": false,
+     "bytes": 2987236
+    },
+    {
+     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
+     "label": "10-Container-Loading-Record-CCLU659212-CN-EN",
+     "fileName": "10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
+     "order": 10,
+     "primary": false,
+     "pages": 12,
+     "third_party": false,
+     "bytes": 3238539
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+   "primary_doc_name": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {
+    "provider": "youtube",
+    "id": "j6MYlstV1p0",
+    "start": 0,
+    "poster": "https://i.ytimg.com/vi/j6MYlstV1p0/hqdefault.jpg"
+   },
+   "seo": {
+    "titleEn": "BOPP thermal laminating film Matt & Glossy 20MIC",
+    "descEn": "Product description BOPP thermal lamination film consists of a BOPP base film coated with an EVA hot-melt adhesive. Both surfaces are corona treated, so the fi…",
+    "titleZh": "预涂膜消光",
+    "descZh": "一、产品说明 BOPP 热覆膜由 BOPP 基膜加一层 EVA 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋EVA 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。…",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "bopp thermal laminating film matt & glossy 20mic 预涂膜消光 18-35microns 18-35microns bopp film bopp 薄膜 bopp 1 bopp thermal laminating film matt & glossy 20mic 预涂膜消光 product description bopp thermal lamination film consists of a bopp base film coated with an eva hot-melt adhesive. both surfaces are corona treated, so the fi… 一、产品说明 bopp 热覆膜由 bopp 基膜加一层 eva 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋eva 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。… bopp thermal lamination film consists of a bopp base film coated with an eva hot-melt adhesive. both surfaces are corona treated, so the film bonds reliably to printed paper and board on standard lamination equipment, and the outer face holds ink and varnish for later printing or spot finishing. 2. specifications total thickness (base film + eva adhesive): 18–35 μm, for example 18, 20, 22, 23,… technical specification property specification total thickness (base film + eva adhesive) 18–35 μm (18, 20, 22, 23, 25, 27, 30 and 32 μm) base film thickness 8, 10, 12, 15, 18 and 20 μm width 90–1,360 mm, slit to order within this range roll length 3,000 m standard; 4,000 m available core 76 mm (3\"), 51 mm (1.8\" / 2\") and 25 mm (1\"); custom to your machine shaft maximum service temperature 110 °c… please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp thermal laminating film matt & glossy 20mic 预涂膜消光 product description bopp thermal lamination film consists of a bopp base film coated with an eva hot-melt adhesive. both surfaces are corona treated, so the fi… 一、产品说明 bopp 热覆膜由 bopp 基膜加一层 eva 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋eva 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。… bopp 热覆膜由 bopp 基膜加一层 eva 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋eva 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。 基膜厚度：8、10、12、15、18、20 μm。您所订的总厚度等于基膜厚度加胶层厚度，确认订单时请把两者的组合写明（例如 15 μm bopp＋10 μm eva＝总厚 25 μm）。 幅宽：90–1,360 mm，在此范围内按您要求的尺寸分切，不另收费。 卷长：标准 3,000 m，另有 4,000 m 可供。 纸芯：76 mm（3 英寸）、51 mm（1.8 英寸或 2 英寸）、25 mm（1 英寸），也可按您设备轴径的要求定制。 最高使用温度：110… 技术参数 项目 规格 总厚度（基膜＋eva 胶层） 18–35 μm（18、20、22、23、25、27、30、32 μm） 基膜厚度 8、10、12、15、18、20 μm 幅宽 90–1,360 mm，在此范围内按订单分切 卷长 标准 3,000 m，另有 4,000 m 可供 纸芯 76 mm（3 英寸）、51 mm（1.8 英寸 / 2 英寸）、25 mm（1 英寸），可按设备轴径定制 最高使用温度 110 °c 表面效果 光泽或哑光；绒面与抗刮为独立牌号 表面处理 双面电晕处理，达因值 38–42 技术资料 📄 download technical data sheet (pdf) – matte-bopp-thermal-laminating-film-tds 📄 download technical data sheet (pdf) –… 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。 total thickness (base film + eva adhesive) 18–35 μm (18, 20, 22, 23, 25, 27, 30 and 32 μm) base film thickness 8, 10, 12, 15, 18 and 20 μm width 90–1,360 mm, slit to order within this range roll length 3,000 m standard; 4,000 m available core 76 mm (3\"), 51 mm (1.8\" / 2\") and 25 mm (1\"); custom to your machine shaft maximum service temperature 110 °c finish glossy or matt; velvet and anti-scratch as separate grades surface treatment both sides corona treated, dyne value 38–42 总厚度（基膜＋eva 胶层） 18–35 μm（18、20、22、23、25、27、30、32 μm） 基膜厚度 8、10、12、15、18、20 μm 幅宽 90–1,360 mm，在此范围内按订单分切 卷长 标准 3,000 m，另有 4,000 m 可供 纸芯 76 mm（3 英寸）、51 mm（1.8 英寸 / 2 英寸）、25 mm（1 英寸），可按设备轴径定制 最高使用温度 110 °c 表面效果 光泽或哑光；绒面与抗刮为独立牌号 表面处理 双面电晕处理，达因值 38–42"
+  },
+  {
+   "id": "HUB-3",
+   "hubId": 3,
+   "slug": "hub-bopp-white-opaque",
+   "revision": 8,
+   "hash": "d5ba1ad57fb1d4baa18607c536b24b429f06923c8b553bbf32c767f3d458bfd1",
+   "familyCode": "BOPP",
+   "name_en": "BOPP Pearlized Opaque Film 22Microns",
+   "name_zh": "BOPP珠光不透明膜",
+   "subtitle": {
+    "en": "25μm",
+    "zh": "25μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP Pearlized Opaque Film & Plain White BOPP Film for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm). We offer two distinct types of white…",
+   "summary_zh": "BOPP白色不透明膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。",
+   "model_en": "25μm",
+   "model_zh": "25μm",
+   "image_main": "img/hub/bopp-white-opaque/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-white-opaque/00.jpg",
+    "img/hub/bopp-white-opaque/01.jpg",
+    "img/hub/bopp-white-opaque/02.jpg",
+    "img/hub/bopp-white-opaque/03.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-white-opaque/00.jpg",
+     "w": 1600,
+     "h": 1550,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-opaque/01.jpg",
+     "w": 1600,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-opaque/02.jpg",
+     "w": 1600,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-opaque/03.jpg",
+     "w": 1200,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p><strong>BOPP Pearlized Opaque Film</strong> &amp; <strong>Plain White BOPP Film</strong> for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm).</p><p>We offer two distinct types of white BOPP film, supplied as separate product grades with individual codes and quotations:</p><h3>A. Pearlized White BOPP Film (Cavitated)</h3><p>Features a distinctive pearl-like sheen visible under light. Standard 22 µm configuration: one side (inner side) corona-treated, the other side (outer side) heat-sealable.</p><ul><li><strong>Material:</strong> White Opaque Pearlized BOPP (two sides glossy)</li><li><strong>Thickness:</strong> 22, 25, 30, 35, 38, 40 µm (commonly supplied in 25, 30, 35 µm)</li><li><strong>Surface Treatment:</strong> One side corona-treated (inner side)</li><li><strong>Heat Sealability:</strong> One side heat-sealable (outer side); both sides heat-sealable available with MOQ 50 tons</li><li><strong>Roll Widths:</strong> Multiple widths available</li></ul><h3>B. Plain White BOPP Film (Non-Cavitated)</h3><p>Features a uniform solid white appearance without a pearlescent sheen, with a standard glossy finish on both sides. Standard 30 µm configuration: double-side corona-treated, non-heat-sealable.</p><ul><li><strong>Material:</strong> Plain White BOPP Film (two sides glossy)</li><li><strong>Thickness:</strong> 30, 40, 50, 75, 80, 100, 125, 150, 175, 188, 250 µm</li><li><strong>Surface Treatment:</strong> Double sides corona-treated</li><li><strong>Heat Sealability:</strong> Non-heat-sealable</li><li><strong>Roll Widths:</strong> Multiple widths available</li></ul><p>Technical Data Sheet (TDS) and Certificate of Analysis (COA) are attached.</p><table><thead><tr><th>Item</th><th>Film type</th><th>Required thickness</th></tr></thead><tbody><tr><td><strong>A</strong> (cavitated)</td><td><strong>Pearlized BOPP film</strong> with a visible pearlescent finish</td><td><strong>22, 25, 30, 35, 38, 40 µm</strong> (commonly 25, 30, 35 µm)</td></tr><tr><td><strong>B</strong> (non-cavitated)</td><td><strong>Plain white BOPP film</strong> without a pearlescent finish</td><td><strong>30, 40, 50, 75, 80, 100, 125, 150, 175, 188, 250 µm</strong></td></tr></tbody></table><h3>General Technical Specifications</h3><ul><li><strong>Roll width:</strong> e.g., 810 mm (customizable)</li><li><strong>Core inner diameter:</strong> 76 mm</li><li><strong>Surface treatment:</strong> One-side or double-side corona-treated</li><li><strong>Heat sealability:</strong> One-side heat-sealable or non-heat-sealable</li><li><strong>Applications:</strong> Printing and lamination</li></ul><h3>Appearance Comparison</h3><ul><li><strong>Type A (Pearlized White BOPP):</strong> Displays a pearl-like sheen under light.</li><li><strong>Type B (Plain White BOPP):</strong> Displays a uniform solid white finish without pearlescent sheen.</li></ul><p>The comparison photos below illustrate the visual difference:</p><p><img src=\"img/hub/bopp-white-opaque/body-01.jpg\"></p><p><br></p><p><img src=\"img/hub/bopp-white-opaque/body-02.jpg\"></p><p><br></p>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "BOPP白色不透明膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。"
      }
     },
     "s10": {
@@ -167,129 +388,1189 @@
    },
    "docs": [
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
-     "label": "03-Matte-BOPP-Thermal-Laminating-Film-TDS",
-     "fileName": "03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "file": "docs/hub/bopp-white-opaque/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
      "order": 1,
      "primary": true,
      "pages": 1,
      "third_party": false,
-     "bytes": 91296
+     "bytes": 880499
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
-     "label": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026",
-     "fileName": "01-BOPP-BOPET-Thermal-Laminating-Film-Product-Catalogue-2026.pdf",
+     "file": "docs/hub/bopp-white-opaque/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
      "order": 2,
      "primary": false,
-     "pages": 10,
+     "pages": 5,
      "third_party": false,
-     "bytes": 1171468
+     "bytes": 687221
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
-     "label": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS",
-     "fileName": "02-Glossy-BOPP-Thermal-Laminating-Film-TDS.pdf",
+     "file": "docs/hub/bopp-white-opaque/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
      "order": 3,
      "primary": false,
-     "pages": 1,
+     "pages": 2,
      "third_party": false,
-     "bytes": 91814
+     "bytes": 378791
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
-     "label": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results",
-     "fileName": "04-Matt-Anti-Scratch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "file": "docs/hub/bopp-white-opaque/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
      "order": 4,
      "primary": false,
-     "pages": 1,
+     "pages": 2,
      "third_party": false,
-     "bytes": 92750
+     "bytes": 164744
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
-     "label": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results",
-     "fileName": "05-Soft-Touch-BOPP-Thermal-Laminating-Film-Test-Results.pdf",
+     "file": "docs/hub/bopp-white-opaque/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
      "order": 5,
      "primary": false,
-     "pages": 1,
+     "pages": 2,
      "third_party": false,
-     "bytes": 91371
+     "bytes": 1014237
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
-     "label": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue",
-     "fileName": "06-BOPP-BOPET-Thermal-Laminating-Film-EVA-Catalogue.pdf",
+     "file": "docs/hub/bopp-white-opaque/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
      "order": 6,
      "primary": false,
-     "pages": 9,
+     "pages": 2,
      "third_party": false,
-     "bytes": 1159879
+     "bytes": 187135
     },
     {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
-     "label": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN",
-     "fileName": "07-BOPP-Thermal-Laminating-Film-Technical-Data-Sheet-CN-EN.pdf",
+     "file": "docs/hub/bopp-white-opaque/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
      "order": 7,
      "primary": false,
-     "pages": 9,
+     "pages": 14,
      "third_party": false,
-     "bytes": 232776
-    },
-    {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
-     "label": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022",
-     "fileName": "08-TUV-Certificate-BOPP-Thermal-Lamination-Film-SABER-2022.pdf",
-     "order": 8,
-     "primary": false,
-     "pages": 5,
-     "third_party": true,
-     "bytes": 1396352
-    },
-    {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
-     "label": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film",
-     "fileName": "09-Export-Shipment-Record-Album-BOPP-BOPET-Thermal-Laminating-Film.pdf",
-     "order": 9,
-     "primary": false,
-     "pages": 16,
-     "third_party": false,
-     "bytes": 2895789
-    },
-    {
-     "file": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
-     "label": "10-Container-Loading-Record-CCLU659212-CN-EN",
-     "fileName": "10-Container-Loading-Record-CCLU659212-CN-EN.pdf",
-     "order": 10,
-     "primary": false,
-     "pages": 12,
-     "third_party": false,
-     "bytes": 3175431
+     "bytes": 3698035
     }
    ],
-   "primary_doc": "docs/hub/bopp-thermal-laminating-film-matt-glossy-20mic/03-Matte-BOPP-Thermal-Laminating-Film-TDS.pdf",
-   "primary_doc_name": "03-Matte-BOPP-Thermal-Laminating-Film-TDS",
+   "primary_doc": "docs/hub/bopp-white-opaque/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
    "watermark": {
     "imageOpacity": 0.14,
     "imageDensity": 0.5,
     "pdfDensity": 0.5,
-    "pdfOpacity": 0.06
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "BOPP Pearlized Opaque Film 22Microns",
+    "descEn": "BOPP Pearlized Opaque Film & Plain White BOPP Film for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm…",
+    "titleZh": "BOPP珠光不透明膜",
+    "descZh": "BOPP白色不透明膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "bopp pearlized opaque film 22microns bopp珠光不透明膜 25μm 25μm bopp film bopp 薄膜 bopp 3 high clarity bopp pearlized opaque film 22microns bopp珠光不透明膜 bopp pearlized opaque film & plain white bopp film for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm… bopp白色不透明膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 bopp pearlized opaque film & plain white bopp film for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm). we offer two distinct types of white bopp film, supplied as separate product grades with individual codes and quotations: a. pearlized white bopp film (cavitated) features a distinctive pearl-like sheen visible under light. standard 22… please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp pearlized opaque film 22microns bopp珠光不透明膜 bopp pearlized opaque film & plain white bopp film for flexible packaging production (available in 22, 25, 30, 35, 38 and 40 µm, plus heavy gauges up to 250 µm… bopp白色不透明膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 bopp白色不透明膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-4",
+   "hubId": 4,
+   "slug": "hub-bopp-pearlized-pp",
+   "revision": 13,
+   "hash": "e97bc8407a85a7ee470c9a793caeb4f09ca6d672c2370e817842a21d14c1815d",
+   "familyCode": "BOPP",
+   "name_en": "Plain White BOPP film 30Mic",
+   "name_zh": "BOPP白色聚丙烯薄膜",
+   "subtitle": {
+    "en": "30-150 μm",
+    "zh": "30-150 μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP Pearlized Opaque Film & Plain White BOPP film for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron 1.) There were two types of the BOPP pearl /white film, they are: A.…",
+   "summary_zh": "BOPP珠光聚丙烯薄膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。",
+   "model_en": "30-150 μm",
+   "model_zh": "30-150 μm",
+   "image_main": "img/hub/bopp-pearlized-pp/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-pearlized-pp/00.jpg",
+    "img/hub/bopp-pearlized-pp/01.jpg",
+    "img/hub/bopp-pearlized-pp/02.jpg",
+    "img/hub/bopp-pearlized-pp/03.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-pearlized-pp/00.jpg",
+     "w": 360,
+     "h": 360,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-pp/01.jpg",
+     "w": 500,
+     "h": 485,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-pp/02.jpg",
+     "w": 1600,
+     "h": 1203,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-pp/03.jpg",
+     "w": 1600,
+     "h": 1280,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p><b>BOPP Pearlized&nbsp;</b><b>Opaque&nbsp;</b><b>Film</b> &amp;&nbsp;<strong>Plain White BOPP film</strong>&nbsp;for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron<br>\n1.) There were two types of the BOPP pearl /white film, they are:<br><strong>A. Pearlized white BOPP</strong> have a pearl-like sheen that is visible when the film catches the light. -------&nbsp;<strong>Pearlized white BOPP</strong>&nbsp;cavitated, 22Mic,&nbsp;one side=inner side=internal corona treatment, the other side =outer side=external side heat sealable,<br>\nThe specifications for A type are as follows:</p><ul><li><strong>Material:</strong>&nbsp;White Opaque Pearlized&nbsp;BOPP</li><li><strong>Thickness:</strong>&nbsp;22,25,30,35,38,40- microns </li><li><strong>Surface treatment:</strong>&nbsp;One side corona treated&nbsp;(inner/internal side corona treatment,)</li><li><strong>Heat sealability:</strong>&nbsp;One&nbsp;side heat sealable. (outer/external SIDE heat sealable)<br>\nor Heat-sealing:**&nbsp;Both sides (required the minimum quantity: 50 tons)</li><li><strong>Roll widths:</strong>&nbsp;Multiple widths offered.&nbsp;</li><li><br></li><li><strong>B. Plain white BOPP film</strong> have a uniform white appearance without the pearl-like sheen. A regular glossy finish is acceptable.&nbsp;-----<strong>Plain white BOPP,</strong>&nbsp;&nbsp;non-cavitated,&nbsp;30Mic,&nbsp;double sides corona treatment, Non-heat sealable,&nbsp;<br>\nThe specifications for B type are as follows:</li><li><strong>Material:</strong>&nbsp;Plain BOPP White Film</li><li><strong>Thickness:</strong>&nbsp;30,40,50,75,80,100,125,150,175,188, 250- microns </li><li><strong>Surface treatment:</strong>&nbsp;Double sides corona treated&nbsp;(both sides corona treatment,)</li><li><strong>Heat sealability:</strong>&nbsp;Non-side heat sealable. (no heat sealable) </li><li><strong>Roll widths:</strong>&nbsp;Multiple widths offered.&nbsp;</li><li><br></li><li>TDS (=Technology data sheet ) &amp; COA (=CERTIFICATE OF TECHNICAL ANALYSIS) were attached.<br>\n(By the way, usually the above two items of BOPP pearl&nbsp;/white films are two sides glossy film)</li><li>2.) as&nbsp;<strong>two separate products</strong>, each with its own product code and quotation line.</li></ul><table><thead><tr><th>Item</th><th>Film type</th><th>Required thickness</th></tr></thead><tbody><tr><td><strong>A</strong> cavitated</td><td><strong>Pearlized BOPP film</strong>&nbsp;<strong>with a visible pearlescent finish</strong></td><td><strong>22/25/30/35/40&nbsp;µm</strong>. currently use 25,30,35 µm.</td></tr><tr><td><strong>B</strong><br>non-cavitated</td><td><strong>Plain white BOPP film</strong>&nbsp;<strong>without a pearlescent finish</strong></td><td>30,40,50,75,80,100,125,150,175,188, 250- microns</td></tr></tbody></table><h3>. Technical specifications for both films</h3><ul><li>Roll width —&nbsp;for example: <strong>810 mm</strong></li><li>Core inner diameter —&nbsp;<strong>76 mm</strong></li><li>Surface treatment —&nbsp;<strong>corona-treated on one side</strong> /or double sides corona treatment</li><li>Heat sealability —&nbsp;<strong>heat-sealable on one side only</strong> or Non-heat sealable</li><li>Application —&nbsp;<strong>printing and lamination</strong></li></ul><strong>3.) photos to show the difference in terms of appearance</strong><ul><li><ul><li><strong>A type. Pearlized white BOPP</strong>&nbsp;should have a pearl-like sheen that is visible when the film catches the light.</li></ul></li><li><strong>B type . Plain white BOPP</strong>&nbsp;should have a uniform white appearance without the pearl-like sheen. A regular glossy finish is acceptable.</li></ul><p>The photos illustrations show the difference of the both types of films appearance as follow:</p><p><img src=\"img/hub/bopp-pearlized-pp/body-01.jpg\"></p><p><img src=\"img/hub/bopp-pearlized-pp/body-02.jpg\"></p><p><br></p><p><b>4.） 70Mic plain white BOPP film&nbsp;</b><br>A. Product Specifications :<br>Packed Product: Butter and cheese<br>Product Description: Plain paperlike film-on-reel, food-grade approved<br>Roll Size: 525 mm (W) × 1,300 metres (L)<br>Thickness: 70 microns<br>Core Diameter: 76 mm<br>Colour: White<br>Printing: Nil (Plain / Unprinted)<br>Net Weight per Roll: 49.80 kg<br>Quantity: Minimum Order Quantity (MOQ) of 10,000 kg<br>Packing: 9 rolls per pallet<br>HS Code: 3923.29.9000<br><br>B. Product Specifications :<br>Packed Product: Butter and cheese<br>Product Description: Plain paperlike film-on-reel, food-grade approved<br>Roll Size: 615mm (W) × 500 metres (L)<br>Thickness: 70 microns<br>Core Diameter: 76 mm<br>Colour: White<br>Printing: Nil (Plain / Unprinted)<br>Net Weight per Roll: 24.6 kg<br>Quantity: Minimum Order Quantity (MOQ) of 10,000 kg<br>Packing:14 rolls per pallet<br>HS Code: 3923.29.9000<br><br></p>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "BOPP珠光聚丙烯薄膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-pearlized-pp/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880463
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687185
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378755
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164708
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014201
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187099
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-pp/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3697999
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-pearlized-pp/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "Plain White BOPP film 30Mic",
+    "descEn": "BOPP Pearlized Opaque Film & Plain White BOPP film for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron 1.) There were two types of…",
+    "titleZh": "BOPP白色聚丙烯薄膜",
+    "descZh": "BOPP珠光聚丙烯薄膜。珠光白色不透明BOPP薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "plain white bopp film 30mic bopp白色聚丙烯薄膜 30-150 μm 30-150 μm bopp film bopp 薄膜 bopp 4 high clarity plain white bopp film 30mic bopp白色聚丙烯薄膜 bopp pearlized opaque film & plain white bopp film for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron 1.) there were two types of… bopp珠光聚丙烯薄膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 bopp pearlized opaque film & plain white bopp film for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron 1.) there were two types of the bopp pearl /white film, they are: a. pearlized white bopp have a pearl-like sheen that is visible when the film catches the light. ------- pearlized white bopp cavitated, 22mic, one side=inner side=internal corona treatment, the other… please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. plain white bopp film 30mic bopp白色聚丙烯薄膜 bopp pearlized opaque film & plain white bopp film for flexible packaging production with the thicknesses 22,25,30,35,38,40-micron 1.) there were two types of… bopp珠光聚丙烯薄膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 bopp珠光聚丙烯薄膜。珠光白色不透明bopp薄膜，双面可热封，单面电晕处理便于印刷附着，呈现珠光白外观，适用于食品、标签及礼品包装。 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-5",
+   "hubId": 5,
+   "slug": "hub-bopp-pearlized-white",
+   "revision": 5,
+   "hash": "871256c132634289d4d9efba9d1e70a42f5bb3d8f5f89fbc30ac4bbba14adb82",
+   "familyCode": "BOPP",
+   "name_en": "BOPP Pearlized White Film for wrap-around labels",
+   "name_zh": "BOPP珠光膜标签膜",
+   "subtitle": {
+    "en": "25μm",
+    "zh": "25μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP Pearlized White Film for wrap-around labels Specification - Grade A PRIME ONLY, no Grade B/Y: Thickness: 30,35,38,40 micron Type: White Pearlized Opaque, cavitated Density: 0.65-0.69g/cm3, Yield…",
+   "summary_zh": "用于环绕式标签的BOPP珠光白薄膜 规格 - 仅限A级优等品，不含B/Y级： 厚度：30、35、38、40微米 类型：白色珠光不透明，有空腔 密度：0.65-0.69 g/cm³，涂布率 41.4–44.0 m²/kg 对于0.65至0.69的其他厚度，请参阅此列表进行比较： 22…",
+   "model_en": "25μm",
+   "model_zh": "25μm",
+   "image_main": "img/hub/bopp-pearlized-white/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-pearlized-white/00.jpg",
+    "img/hub/bopp-pearlized-white/01.jpg",
+    "img/hub/bopp-pearlized-white/02.jpg",
+    "img/hub/bopp-pearlized-white/03.jpg",
+    "img/hub/bopp-pearlized-white/04.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-pearlized-white/00.jpg",
+     "w": 1600,
+     "h": 1600,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white/01.jpg",
+     "w": 1600,
+     "h": 1338,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white/02.jpg",
+     "w": 1600,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white/03.jpg",
+     "w": 1200,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white/04.jpg",
+     "w": 1200,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p>BOPP&nbsp;Pearlized&nbsp;White&nbsp;Film&nbsp;for wrap-around labels<br>\nSpecification - Grade A PRIME ONLY, no Grade B/Y:</p>\n<ul><li>Thickness: 30,35,38,40 micron</li><li>Type: White&nbsp;Pearlized&nbsp;Opaque, cavitated</li><li>Density: 0.65-0.69g/cm3, Yield&nbsp;<strong>41.4–44.0 m²/kg</strong><br>\nFor other thicknesses ranging from 0.65 to 0.69, please refer to this list for comparison:</li><li>22 μm：65.9–69.9</li><li>25 μm：58.0–61.5</li><li>30 μm：48.3–51.3</li><li>35 μm：41.4–44.0</li><li>38 μm：38.1–40.5</li><li>40 μm：36.2–38.5</li><li>Treatment: One side corona 38 dyne min (retention 36 dyne after 90 days)</li><li>Width: 900mm and 1180mm (jumbo rolls)</li><li>Core: 76mm (3 inch), max 1 joint/roll, no edge damage, no yellowish<br>\n- Packing: export wooden pallet with stretch&nbsp;film<br><p>Feature:&nbsp;BOPP&nbsp;Pearlized&nbsp;film&nbsp;with one SIDE CO-EX HEAT SEALABLE (for seal)&nbsp;&amp; the other&nbsp;SIDE CORONA&nbsp;TREATED (for printing) or non heat seal, two side&nbsp;CORONA&nbsp;TREATED&nbsp;,3\"(or 6\")inches inner&nbsp;core.<br>\n1.) if one side treatment, the pealized&nbsp;film&nbsp;is : inner side heat sealable and the outer side corona treatment.&nbsp;the application is usually for&nbsp;Ice-cream wrapping bags, usualy the buyer buy the white pearl&nbsp;BOPP&nbsp;from us, and printed his logos in his machines and make the bags. -----this is the popular and most usage, 70% of our output is for this item pearl&nbsp;BOPP.<br>\n2.)&nbsp;if two sides treatment, the pealized&nbsp;film&nbsp;is : &nbsp;non heat sealable and the double/both sides are corona treatment. the application is usually for the plastic bottle&nbsp; labels&nbsp;<br>\n3.) usually the pearl&nbsp;film&nbsp;is two sides glossy, but we also have one side glossy and the other side matt.<br>\nThickness: 22,25,30,35,38,40 Microns (25, 30,35,40 Mic are the normal thickness)<br>\nWidth of roll: 350-1650 MM<br>\nLength&nbsp;of roll: 2,500-5,000 M<br>\nPackage: Standard exporting package with pallets (upon requirement)<br>\nColor: Milk white (opaque white)<br>\nFeature: two side glossy, non-coating,non-printing<br>\nMin. order quantity: 5 tons for per thickness<br>\n( before you place order or before you ask the samples, please reply us the items of the&nbsp;pearlized&nbsp;film&nbsp;that you required)&nbsp;</p></li></ul><br>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "<p>用于环绕式标签的BOPP珠光白薄膜<br>&nbsp;规格 - 仅限A级优等品，不含B/Y级：</p>\n<ul><li>厚度：30、35、38、40微米</li><li>类型：白色珠光不透明，有空腔</li><li>密度：0.65-0.69 g/cm³，涂布率&nbsp;41.4–44.0 m²/kg\n对于0.65至0.69的其他厚度，请参阅此列表进行比较：</li><li>22 μm：65.9–69.9</li><li>25 μm：58.0–61.5</li><li>30 μm：48.3–51.3</li><li>35 μm：41.4–44.0</li><li>38 μm：38.1–40.5</li><li>40 μm：36.2–38.5</li><li>处理：单面电晕处理38达因以上（90天后保持36达因）</li><li>宽度：900毫米和1180毫米（大卷）</li><li>纸芯：76mm（3英寸），最多1个接头/卷，无边缘损伤，无发黄\n- 包装：出口用木托盘，带拉伸膜\n特点：&nbsp;BOPP&nbsp;珠光膜，一面共挤热封（用于封口），另一面电晕处理（用于印刷）或不热封，两面电晕处理，3英寸（或6英寸）内芯。\n1.) 如果单面处理，则珠光膜为：一面热封，另一面电晕处理。&nbsp;\n2.)&nbsp;如果双面处理，则珠光膜为：不可热封，双面/两面均经过电晕处理。&nbsp;\n（在您下单或索取样品之前，请回复本厂您所需的珠光膜规格）&nbsp;\n3.) 通常，珠光膜的两面都光滑，但本厂也有一面光滑、另一面哑光的膜。\n厚度：22、25、30、35、38、40 微米\n宽度：400-1300毫米\n长度：4000米（6000米）\n包装：带托盘的标准出口包装（根据要求）\n颜色：乳白色（不透明白色）</li></ul><br>"
+     }
+    },
+    "s04": {
+     "en": {
+      "title": "Applications",
+      "html": "BOPP&nbsp;Pearlized&nbsp;White&nbsp;Film&nbsp;for wrap-around labels"
+     },
+     "zh": {
+      "title": "应用场景",
+      "html": "<p>用于环绕式标签的BOPP珠光白薄膜</p>"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-pearlized-white/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880544
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687269
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378839
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164792
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014285
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187183
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3698083
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-pearlized-white/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "BOPP Pearlized White Film for wrap-around labels",
+    "descEn": "BOPP Pearlized White Film for wrap-around labels Specification - Grade A PRIME ONLY, no Grade B/Y: Thickness: 30,35,38,40 micron Type: White Pearlized Opaque,…",
+    "titleZh": "BOPP珠光膜标签膜",
+    "descZh": "用于环绕式标签的BOPP珠光白薄膜 规格 - 仅限A级优等品，不含B/Y级： 厚度：30、35、38、40微米 类型：白色珠光不透明，有空腔 密度：0.65-0.69 g/cm³，涂布率 41.4–44.0 m²/kg 对于0.65至0.69的其他厚度，请参阅此列表进行比较： 22 μm：65.9–69.9 25 μ…",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "bopp pearlized white film for wrap-around labels bopp珠光膜标签膜 25μm 25μm bopp film bopp 薄膜 bopp 5 high clarity bopp pearlized white film for wrap-around labels bopp珠光膜标签膜 bopp pearlized white film for wrap-around labels specification - grade a prime only, no grade b/y: thickness: 30,35,38,40 micron type: white pearlized opaque,… 用于环绕式标签的bopp珠光白薄膜 规格 - 仅限a级优等品，不含b/y级： 厚度：30、35、38、40微米 类型：白色珠光不透明，有空腔 密度：0.65-0.69 g/cm³，涂布率 41.4–44.0 m²/kg 对于0.65至0.69的其他厚度，请参阅此列表进行比较： 22 μm：65.9–69.9 25 μ… bopp pearlized white film for wrap-around labels specification - grade a prime only, no grade b/y: thickness: 30,35,38,40 micron type: white pearlized opaque, cavitated density: 0.65-0.69g/cm3, yield 41.4–44.0 m²/kg for other thicknesses ranging from 0.65 to 0.69, please refer to this list for comparison: 22 μm：65.9–69.9 25 μm：58.0–61.5 30 μm：48.3–51.3 35 μm：41.4–44.0 38 μm：38.1–40.5 40… bopp pearlized white film for wrap-around labels please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp pearlized white film for wrap-around labels bopp珠光膜标签膜 bopp pearlized white film for wrap-around labels specification - grade a prime only, no grade b/y: thickness: 30,35,38,40 micron type: white pearlized opaque,… 用于环绕式标签的bopp珠光白薄膜 规格 - 仅限a级优等品，不含b/y级： 厚度：30、35、38、40微米 类型：白色珠光不透明，有空腔 密度：0.65-0.69 g/cm³，涂布率 41.4–44.0 m²/kg 对于0.65至0.69的其他厚度，请参阅此列表进行比较： 22 μm：65.9–69.9 25 μ… 用于环绕式标签的bopp珠光白薄膜 规格 - 仅限a级优等品，不含b/y级： 厚度：30、35、38、40微米 类型：白色珠光不透明，有空腔 密度：0.65-0.69 g/cm³，涂布率 41.4–44.0 m²/kg 对于0.65至0.69的其他厚度，请参阅此列表进行比较： 22 μm：65.9–69.9 25 μm：58.0–61.5 30 μm：48.3–51.3 35 μm：41.4–44.0 38 μm：38.1–40.5 40 μm：36.2–38.5 处理：单面电晕处理38达因以上（90天后保持36达因） 宽度：900毫米和1180毫米（大卷） 纸芯：76mm（3英寸），最多1个接头/卷，无边缘损伤，无发黄 - 包装：出口用木托盘，带拉伸膜 特点： bopp 珠光膜，一面共挤热封（用于封口），另一面电晕处理（用于印刷）或不热封，两面电晕处理，3英寸（或6英寸）内芯。 1.)… 用于环绕式标签的bopp珠光白薄膜 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-6",
+   "hubId": 6,
+   "slug": "hub-bopp-pearlized-white-film-for-wrap-around-labels-copy",
+   "revision": 3,
+   "hash": "c548a85f560f4354e60d928995d706d4f89618a5459013708a824cb3d9ab1b60",
+   "familyCode": "BOPP",
+   "name_en": "BOPP Color Printed pearl film In Rolls",
+   "name_zh": "BOPP珠光膜彩印膜",
+   "subtitle": {
+    "en": "25μm",
+    "zh": "25μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP Color Printed pearl film In Rolls we can offer the printed pearl film and pearl film bags, this is: 1.) if you have the printing machines, and you book the basic pearl BOPP film white, you print…",
+   "summary_zh": "卷装BOPP彩色印刷珠光膜 本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色BOPP珠光原膜，您可以自行印刷彩色图案。 2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。 3.)…",
+   "model_en": "25μm",
+   "model_zh": "25μm",
+   "image_main": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/00.jpg",
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/01.jpg",
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/02.jpg",
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/03.jpg",
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/04.jpg",
+    "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/05.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/00.jpg",
+     "w": 600,
+     "h": 600,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/01.jpg",
+     "w": 1600,
+     "h": 1095,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/02.jpg",
+     "w": 1600,
+     "h": 1293,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/03.jpg",
+     "w": 1600,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/04.jpg",
+     "w": 1201,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/05.jpg",
+     "w": 600,
+     "h": 600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p><b>BOPP Color Printed pearl film In Rolls&nbsp;</b><br>we can offer the printed pearl&nbsp;film&nbsp;and&nbsp;pearl&nbsp;film&nbsp;bags, this is:<br>1.) if you have the printing machines, and you book the basic pearl&nbsp;BOPP&nbsp;film&nbsp;white, you print color by yourself.&nbsp;<br>2.) if you don't have the printing machines, and only have the bag-making machines, you can book the printed&nbsp;film&nbsp;and you make the bag by yourself&nbsp;<br>3. ) if you only use the Bag to packing your goods, and you don't cooperate printing machines and bag making machines, you can directly buy the Pearl&nbsp;film&nbsp;bag with the logos printed from us, and you directly receive the bag and directly use the bag.</p>\n<p>if you need the bag, please let us know the&nbsp;film's thickness, and the bag's size ( width and length) and the bag's pattern shape)</p><br>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "<p>卷装BOPP彩色印刷珠光膜&nbsp;<br>本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色BOPP珠光原膜，您可以自行印刷彩色图案。&nbsp;2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。&nbsp;3.) 如果您仅使用袋子来包装您的商品，并且没有印刷机和制袋机，您可以直接从本厂这里购买印有徽标的珠光膜袋，直接收到袋子并直接使用。</p>\n<p>如果您需要这款袋子，请告知本厂薄膜的厚度、袋子的尺寸（宽度和长度）以及袋子的图案形状。</p><br>"
+     }
+    },
+    "s04": {
+     "en": {
+      "title": "Applications",
+      "html": "<b>BOPP Color Printed pearl film In Rolls&nbsp;</b>"
+     },
+     "zh": {
+      "title": "应用场景",
+      "html": "<b>卷装BOPP彩色印刷珍珠膜</b>"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880507
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687229
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378799
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164752
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014245
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187143
+    },
+    {
+     "file": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3698043
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-pearlized-white-film-for-wrap-around-labels-copy/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "BOPP Color Printed pearl film In Rolls",
+    "descEn": "BOPP Color Printed pearl film In Rolls we can offer the printed pearl film and pearl film bags, this is: 1.) if you have the printing machines, and you book th…",
+    "titleZh": "BOPP珠光膜彩印膜",
+    "descZh": "卷装BOPP彩色印刷珠光膜 本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色BOPP珠光原膜，您可以自行印刷彩色图案。 2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。 3.) 如果您仅使用袋子来包装您的商品，并且没有印刷机和制袋机，您可以直接从本厂这里购买印有…",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "bopp color printed pearl film in rolls bopp珠光膜彩印膜 25μm 25μm bopp film bopp 薄膜 bopp 6 high clarity bopp color printed pearl film in rolls bopp珠光膜彩印膜 bopp color printed pearl film in rolls we can offer the printed pearl film and pearl film bags, this is: 1.) if you have the printing machines, and you book th… 卷装bopp彩色印刷珠光膜 本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色bopp珠光原膜，您可以自行印刷彩色图案。 2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。 3.) 如果您仅使用袋子来包装您的商品，并且没有印刷机和制袋机，您可以直接从本厂这里购买印有… bopp color printed pearl film in rolls we can offer the printed pearl film and pearl film bags, this is: 1.) if you have the printing machines, and you book the basic pearl bopp film white, you print color by yourself. 2.) if you don't have the printing machines, and only have the bag-making machines, you can book the printed film and you make the bag by yourself 3. ) if you only use the bag to… bopp color printed pearl film in rolls please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp color printed pearl film in rolls bopp珠光膜彩印膜 bopp color printed pearl film in rolls we can offer the printed pearl film and pearl film bags, this is: 1.) if you have the printing machines, and you book th… 卷装bopp彩色印刷珠光膜 本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色bopp珠光原膜，您可以自行印刷彩色图案。 2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。 3.) 如果您仅使用袋子来包装您的商品，并且没有印刷机和制袋机，您可以直接从本厂这里购买印有… 卷装bopp彩色印刷珠光膜 本厂可以提供印刷珠光膜和珠光膜袋，具体如下：1.) 如果您有印刷机，并且订购了白色bopp珠光原膜，您可以自行印刷彩色图案。 2.) 如果您没有印刷机，只有制袋机，您可以订购印刷膜，然后自行制袋。 3.) 如果您仅使用袋子来包装您的商品，并且没有印刷机和制袋机，您可以直接从本厂这里购买印有徽标的珠光膜袋，直接收到袋子并直接使用。 如果您需要这款袋子，请告知本厂薄膜的厚度、袋子的尺寸（宽度和长度）以及袋子的图案形状。 卷装bopp彩色印刷珍珠膜 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-7",
+   "hubId": 7,
+   "slug": "hub-bopp-color-printed-pearl-film-in-rolls-copy",
+   "revision": 5,
+   "hash": "f01c7a80947148bffc12accf351b90275bd93265904379e675fe0cea9ced6bb3",
+   "familyCode": "BOPP",
+   "name_en": "BOPP Pearl film one side matt and the other side glossy",
+   "name_zh": "BOPP珍珠膜一面哑光，另一面光亮",
+   "subtitle": {
+    "en": "75μm",
+    "zh": "75μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP Pearl film one side matt and the other side glossy we manufacture the thicker BOPP pearl film one side glossy and the other side matt with the thickness 75-110Microns, it used for the the large…",
+   "summary_zh": "BOPP珍珠膜一面哑光，另一面光面 本厂生产较厚的BOPP珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！",
+   "model_en": "75μm",
+   "model_zh": "75μm",
+   "image_main": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/00.jpg",
+    "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/01.jpg",
+    "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/02.jpg",
+    "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/03.jpg",
+    "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/04.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/00.jpg",
+     "w": 720,
+     "h": 1600,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/01.jpg",
+     "w": 720,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/02.jpg",
+     "w": 1600,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/03.jpg",
+     "w": 361,
+     "h": 269,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-color-printed-pearl-film-in-rolls-copy/04.jpg",
+     "w": 1600,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p><b>BOPP Pearl film one side matt and the other side glossy</b></p><p>we manufacture the thicker BOPP pearl&nbsp;film&nbsp;one side glossy and the other side matt&nbsp;with the thickness 75-110Microns,&nbsp;&nbsp;<br>it used for the the large plastic barrel's labels,&nbsp;if you need this item pearl&nbsp;film. Please let us know, thanks!</p>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "<p>BOPP珍珠膜一面哑光，另一面光面</p><p>本厂生产较厚的BOPP珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！</p>"
+     }
+    },
+    "s04": {
+     "en": {
+      "title": "Applications",
+      "html": "<b>BOPP Color Printed pearl film In Rolls&nbsp;</b>"
+     },
+     "zh": {
+      "title": "应用场景",
+      "html": "<b>卷装BOPP彩色印刷珍珠膜</b>"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880575
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687297
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378867
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164820
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014313
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187211
+    },
+    {
+     "file": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3698111
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-color-printed-pearl-film-in-rolls-copy/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "BOPP Pearl film one side matt and the other side glossy",
+    "descEn": "BOPP Pearl film one side matt and the other side glossy we manufacture the thicker BOPP pearl film one side glossy and the other side matt with the thickness 7…",
+    "titleZh": "BOPP珍珠膜一面哑光，另一面光亮",
+    "descZh": "BOPP珍珠膜一面哑光，另一面光面 本厂生产较厚的BOPP珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "bopp pearl film one side matt and the other side glossy bopp珍珠膜一面哑光，另一面光亮 75μm 75μm bopp film bopp 薄膜 bopp 7 high clarity bopp pearl film one side matt and the other side glossy bopp珍珠膜一面哑光，另一面光亮 bopp pearl film one side matt and the other side glossy we manufacture the thicker bopp pearl film one side glossy and the other side matt with the thickness 7… bopp珍珠膜一面哑光，另一面光面 本厂生产较厚的bopp珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！ bopp pearl film one side matt and the other side glossy we manufacture the thicker bopp pearl film one side glossy and the other side matt with the thickness 75-110microns, it used for the the large plastic barrel's labels, if you need this item pearl film. please let us know, thanks! bopp color printed pearl film in rolls please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp pearl film one side matt and the other side glossy bopp珍珠膜一面哑光，另一面光亮 bopp pearl film one side matt and the other side glossy we manufacture the thicker bopp pearl film one side glossy and the other side matt with the thickness 7… bopp珍珠膜一面哑光，另一面光面 本厂生产较厚的bopp珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！ bopp珍珠膜一面哑光，另一面光面 本厂生产较厚的bopp珠光膜，一面光面，另一面哑光，厚度为75-110微米，用于大型塑料桶的标签。如果您需要这款珠光膜，请告知本厂，谢谢！ 卷装bopp彩色印刷珍珠膜 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-8",
+   "hubId": 8,
+   "slug": "hub-bopp-white-25mic",
+   "revision": 4,
+   "hash": "f4d0bfffd1418960a7844050a4ab054fbf7306a8d23bb9b45fb580aa0a50422d",
+   "familyCode": "BOPP",
+   "name_en": "Pearlescent white BOPP film, not transparent.",
+   "name_zh": "珠光白BOPP薄膜，不透明。",
+   "subtitle": {
+    "en": "3-75μm",
+    "zh": "3-75μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "Pearlescent white BOPP film, not transparent. Thickness 35 microns. Bobbin diameter up to 600mm. Width up to 1100mm. pearlescent white BOPP film according to the following characteristics width 12mm,…",
+   "summary_zh": "25微米规格的白色不透明BOPP膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。",
+   "model_en": "3-75μm",
+   "model_zh": "3-75μm",
+   "image_main": "img/hub/bopp-white-25mic/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-white-25mic/00.jpg",
+    "img/hub/bopp-white-25mic/01.jpg",
+    "img/hub/bopp-white-25mic/02.jpg",
+    "img/hub/bopp-white-25mic/03.jpg",
+    "img/hub/bopp-white-25mic/04.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-white-25mic/00.jpg",
+     "w": 960,
+     "h": 1280,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-25mic/01.jpg",
+     "w": 960,
+     "h": 1280,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-25mic/02.jpg",
+     "w": 960,
+     "h": 1280,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-25mic/03.jpg",
+     "w": 1600,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-25mic/04.jpg",
+     "w": 1600,
+     "h": 1200,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<span>P</span><span>earl</span>escent white<span>&nbsp;</span><span>BOPP</span><span>&nbsp;</span><span>film</span>, not transparent.Thickness 35 microns. Bobbin diameter up to 600mm. Width up to 1100mm.<span>pearl</span>escent white<span>&nbsp;</span><span>BOPP</span><span>&nbsp;</span><span>film</span><span>&nbsp;</span>according to the following characteristicswidth 12mm, diameter up to 600mm, sleeve 76mm. There will also be a photo of what this tape is needed for<h3>Key Features</h3><ul><li>Thickness 25 μm</li><li>White opaque pearlized</li><li>Cost-efficient gauge</li><li>Good ink adhesion</li><li>Soft pearlescent white appearance</li><li>Good opacity and light barrier</li></ul><h3>Applications</h3><ul><li>Labels</li><li>Ice cream and frozen food packaging</li><li>Gift packaging</li><li>Printing and lamination</li></ul><h3>Product Details</h3>A lighter 25-micron gauge of white opaque BOPP film, offering the same pearlized opacity and ink adhesion as the heavier grades but at a lower material cost per square metre for high-volume, budget-sensitive wrapping runs.<p>As a professional packaging film manufacturer in China, We supply BOPP White Film 25 Micron for labels. Custom sizes and specifications are available on request. Contact our team for pricing, samples and technical support.</p>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "25微米规格的白色不透明BOPP膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-white-25mic/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880535
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687257
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378827
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164780
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014273
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187171
+    },
+    {
+     "file": "docs/hub/bopp-white-25mic/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3698070
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-white-25mic/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
+   },
+   "video": {},
+   "seo": {
+    "titleEn": "Pearlescent white BOPP film, not transparent.",
+    "descEn": "Pearlescent white BOPP film, not transparent. Thickness 35 microns. Bobbin diameter up to 600mm. Width up to 1100mm. pearlescent white BOPP film according to t…",
+    "titleZh": "珠光白BOPP薄膜，不透明。",
+    "descZh": "25微米规格的白色不透明BOPP膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。",
+    "canonical": ""
+   },
+   "published": "2026-12-14",
+   "search_text": "pearlescent white bopp film, not transparent. 珠光白bopp薄膜，不透明。 3-75μm 3-75μm bopp film bopp 薄膜 bopp 8 thickness 25 μm white opaque pearlized cost-efficient gauge good ink adhesion pearlescent white bopp film, not transparent. 珠光白bopp薄膜，不透明。 pearlescent white bopp film, not transparent. thickness 35 microns. bobbin diameter up to 600mm. width up to 1100mm. pearlescent white bopp film according to t… 25微米规格的白色不透明bopp膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。 pearlescent white bopp film, not transparent. thickness 35 microns. bobbin diameter up to 600mm. width up to 1100mm. pearlescent white bopp film according to the following characteristics width 12mm, diameter up to 600mm, sleeve 76mm. there will also be a photo of what this tape is needed for key features thickness 25 μm white opaque pearlized cost-efficient gauge good ink adhesion soft… please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. pearlescent white bopp film, not transparent. 珠光白bopp薄膜，不透明。 pearlescent white bopp film, not transparent. thickness 35 microns. bobbin diameter up to 600mm. width up to 1100mm. pearlescent white bopp film according to t… 25微米规格的白色不透明bopp膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。 25微米规格的白色不透明bopp膜，具备与较厚规格相同的珠光遮盖力和油墨附着力，但每平方米材料成本更低，适合对成本敏感的大批量包装。 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
+  },
+  {
+   "id": "HUB-15",
+   "hubId": 15,
+   "slug": "hub-bopp-white-film-synthetic-paper-pg-108",
+   "revision": 13,
+   "hash": "2c7277ae9b42fe31a3bd994432a939510547bf080974780b746e7820501f6707",
+   "familyCode": "BOPP",
+   "name_en": "BOPP white film synthetic paper PG-108",
+   "name_zh": "BOPP白色薄膜合成纸PG-108",
+   "subtitle": {
+    "en": "108 μm",
+    "zh": "108 μm"
+   },
+   "cat_slug": "bopp-film",
+   "cat_name": "BOPP Film",
+   "cat_name_zh": "BOPP 薄膜",
+   "summary_en": "BOPP white film synthetic paper PG-108 Thickness: 75,100,108,150,175,250... micron Type: BOPP white film synthetic paper Width of roll: 350-1650 MM Length of roll: 500-1,500 M Package: Standard…",
+   "summary_zh": "BOPP白色薄膜合成纸PG-108 厚度：75、100、108、150、175、250……微米 类型：BOPP白色薄膜合成纸 卷材宽度：350-1650毫米 卷长：500-1,500米 包装：带托盘的标准出口包装 颜色：白色 特点：双面光泽，双面电晕处理 最低订购量：每种厚度5吨",
+   "model_en": "108 μm",
+   "model_zh": "108 μm",
+   "image_main": "img/hub/bopp-white-film-synthetic-paper-pg-108/00.jpg",
+   "image_stems": [
+    "img/hub/bopp-white-film-synthetic-paper-pg-108/00.jpg",
+    "img/hub/bopp-white-film-synthetic-paper-pg-108/01.jpg"
+   ],
+   "images": [
+    {
+     "file": "img/hub/bopp-white-film-synthetic-paper-pg-108/00.jpg",
+     "w": 900,
+     "h": 1600,
+     "role": "main",
+     "watermark_source": "main-site"
+    },
+    {
+     "file": "img/hub/bopp-white-film-synthetic-paper-pg-108/01.jpg",
+     "w": 1200,
+     "h": 1600,
+     "role": "gallery",
+     "watermark_source": "main-site"
+    }
+   ],
+   "specs": {},
+   "sections": {
+    "s01": {
+     "en": {
+      "title": "Product overview",
+      "html": "<p>BOPP white film synthetic paper PG-108</p>\n<ul><li>Thickness: 75,100,108,150,175,250... micron</li><li>Type:&nbsp;BOPP white film synthetic paper</li><li><p>\nWidth of roll: 350-1650 MM<br>\nLength&nbsp;of roll: 500-1,500 M<br>\nPackage: Standard exporting package with pallets<br>\nColor: white<br>\nFeature: two side glossy, double sides corona treatment<br>\nMin. order quantity: 5 tons for per thickness<br><br></p></li></ul><br>"
+     },
+     "zh": {
+      "title": "产品概述",
+      "html": "<p>BOPP白色薄膜合成纸PG-108</p>\n<ul><li>厚度：75、100、108、150、175、250……微米</li><li>类型：BOPP白色薄膜合成纸</li><li><p>卷材宽度：350-1650毫米\n卷长：500-1,500米\n包装：带托盘的标准出口包装\n颜色：白色\n特点：双面光泽，双面电晕处理\n最低订购量：每种厚度5吨</p></li></ul><br>"
+     }
+    },
+    "s04": {
+     "en": {
+      "title": "Applications",
+      "html": "BOPP&nbsp;Pearlized&nbsp;White&nbsp;Film&nbsp;for wrap-around labels"
+     },
+     "zh": {
+      "title": "应用场景",
+      "html": "<p>用于环绕式标签的BOPP珠光白薄膜</p>"
+     }
+    },
+    "s10": {
+     "en": {
+      "title": "What to send with your enquiry",
+      "html": "<p>Please send the film type, thickness, roll width, core size, quantity and your destination port. A sample and a written quotation will follow within one working day.</p>"
+     },
+     "zh": {
+      "title": "询价需提供的资料",
+      "html": "<p>请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。</p>"
+     }
+    }
+   },
+   "docs": [
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "label": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+     "fileName": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+     "order": 1,
+     "primary": true,
+     "pages": 1,
+     "third_party": false,
+     "bytes": 880507
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "label": "BOPP Pearlized Film TDS (APIG, EN-CN)",
+     "fileName": "BOPP Pearlized Film TDS (APIG, EN-CN).pdf",
+     "order": 2,
+     "primary": false,
+     "pages": 5,
+     "third_party": false,
+     "bytes": 687229
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/bopp-pearlized-film-22micron-tds.pdf",
+     "label": "bopp-pearlized-film-22micron-tds",
+     "fileName": "bopp-pearlized-film-22micron-tds.pdf",
+     "order": 3,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 378799
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/bopp-pearlized-film-35micron-tds.pdf",
+     "label": "bopp-pearlized-film-35micron-tds",
+     "fileName": "bopp-pearlized-film-35micron-tds.pdf",
+     "order": 4,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 164752
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "label": "APIG_TDS_BOPP_PlainWhite_30um",
+     "fileName": "APIG_TDS_BOPP_PlainWhite_30um.pdf",
+     "order": 5,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 1014245
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "label": "APIG-TDS-BOPP-PlainWhite-70um",
+     "fileName": "APIG-TDS-BOPP-PlainWhite-70um.pdf",
+     "order": 6,
+     "primary": false,
+     "pages": 2,
+     "third_party": false,
+     "bytes": 187143
+    },
+    {
+     "file": "docs/hub/bopp-white-film-synthetic-paper-pg-108/BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "label": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2",
+     "fileName": "BOPP_White_Pearlized_Film_Product_Brochure_APIG_EN-CN_v2.pdf",
+     "order": 7,
+     "primary": false,
+     "pages": 14,
+     "third_party": false,
+     "bytes": 3698043
+    }
+   ],
+   "primary_doc": "docs/hub/bopp-white-film-synthetic-paper-pg-108/APIG_BOPP_Pearlized_Film_Technical_Data_Sheet.pdf",
+   "primary_doc_name": "APIG_BOPP_Pearlized_Film_Technical_Data_Sheet",
+   "watermark": {
+    "imageOpacity": 0.14,
+    "imageDensity": 0.5,
+    "pdfDensity": 0.5,
+    "pdfOpacity": 0
    },
    "video": {
     "provider": "youtube",
-    "id": "j6MYlstV1p0",
+    "id": "Yshk2VX2mOg",
     "start": 0,
-    "poster": "https://i.ytimg.com/vi/j6MYlstV1p0/hqdefault.jpg"
+    "poster": "https://i.ytimg.com/vi/Yshk2VX2mOg/hqdefault.jpg"
    },
    "seo": {
-    "titleEn": "BOPP thermal laminating film Matt & Glossy 20MIC",
-    "descEn": "Product description BOPP thermal lamination film consists of a BOPP base film coated with an EVA hot-melt adhesive. Both surfaces are corona treated, so the fi…",
-    "titleZh": "预涂膜消光",
-    "descZh": "一、产品说明 BOPP 热覆膜由 BOPP 基膜加一层 EVA 热熔胶构成，两面均经电晕处理，因此在常规覆膜设备上能够稳定贴合印刷纸与纸板，膜面也能良好承载油墨与光油，便于后续印刷或局部表面处理。 二、规格 总厚度（基膜＋EVA 胶层）：18–35 μm，例如 18、20、22、23、25、27、30、32 μm。…",
+    "titleEn": "BOPP white film synthetic paper PG-108",
+    "descEn": "BOPP white film synthetic paper PG-108 Thickness: 75,100,108,150,175,250... micron Type: BOPP white film synthetic paper Width of roll: 350-1650 MM Length of r…",
+    "titleZh": "BOPP白色薄膜合成纸PG-108",
+    "descZh": "BOPP白色薄膜合成纸PG-108 厚度：75、100、108、150、175、250……微米 类型：BOPP白色薄膜合成纸 卷材宽度：350-1650毫米 卷长：500-1,500米 包装：带托盘的标准出口包装 颜色：白色 特点：双面光泽，双面电晕处理 最低订购量：每种厚度5吨",
     "canonical": ""
    },
-   "published": "2026-12-09",
-   "search_text": "bopp thermal laminating film matt & glossy 20mic 预涂膜消光 thermal lamination 预涂膜 matt glossy 20mic 18-35 micron total thickness (base film + eva adhesive) 18–35 μm (18, 20, 22, 23, 25, 27, 30 and 32 μm) base film thickness 8, 10, 12, 15, 18 and 20 μm width 90–1,360 mm, slit to order within this range roll length 3,000 m standard; 4,000 m available core 76 mm (3\"), 51 mm (1.8\" / 2\") and 25 mm (1\"); custom to your machine shaft maximum service temperature 110 °c finish glossy or matt; velvet and anti-scratch as separate grades surface treatment both sides corona treated, dyne value 38–42"
+   "published": "2026-12-14",
+   "search_text": "bopp white film synthetic paper pg-108 bopp白色薄膜合成纸pg-108 108 μm 108 μm bopp film bopp 薄膜 bopp 15 high clarity bopp white film synthetic paper pg-108 bopp白色薄膜合成纸pg-108 bopp white film synthetic paper pg-108 thickness: 75,100,108,150,175,250... micron type: bopp white film synthetic paper width of roll: 350-1650 mm length of r… bopp白色薄膜合成纸pg-108 厚度：75、100、108、150、175、250……微米 类型：bopp白色薄膜合成纸 卷材宽度：350-1650毫米 卷长：500-1,500米 包装：带托盘的标准出口包装 颜色：白色 特点：双面光泽，双面电晕处理 最低订购量：每种厚度5吨 bopp white film synthetic paper pg-108 thickness: 75,100,108,150,175,250... micron type: bopp white film synthetic paper width of roll: 350-1650 mm length of roll: 500-1,500 m package: standard exporting package with pallets color: white feature: two side glossy, double sides corona treatment min. order quantity: 5 tons for per thickness bopp pearlized white film for wrap-around labels please send the film type, thickness, roll width, core size, quantity and your destination port. a sample and a written quotation will follow within one working day. bopp white film synthetic paper pg-108 bopp白色薄膜合成纸pg-108 bopp white film synthetic paper pg-108 thickness: 75,100,108,150,175,250... micron type: bopp white film synthetic paper width of roll: 350-1650 mm length of r… bopp白色薄膜合成纸pg-108 厚度：75、100、108、150、175、250……微米 类型：bopp白色薄膜合成纸 卷材宽度：350-1650毫米 卷长：500-1,500米 包装：带托盘的标准出口包装 颜色：白色 特点：双面光泽，双面电晕处理 最低订购量：每种厚度5吨 bopp白色薄膜合成纸pg-108 厚度：75、100、108、150、175、250……微米 类型：bopp白色薄膜合成纸 卷材宽度：350-1650毫米 卷长：500-1,500米 包装：带托盘的标准出口包装 颜色：白色 特点：双面光泽，双面电晕处理 最低订购量：每种厚度5吨 用于环绕式标签的bopp珠光白薄膜 请提供膜种、厚度、卷宽、纸芯规格、数量与目的港；样品与书面报价将在一个工作日内回复。"
   }
  ]
 }

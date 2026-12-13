@@ -225,8 +225,22 @@ def _documents(ctx, h):
 </div>"""
 
 
+def is_thermal_laminating(h):
+    """True for the thermal-laminating grades this page template was drawn for.
+
+    Only those carry the EVA coating and the matt/glossy finish the order box
+    and the page lede below describe; every other hub product (pearlized white,
+    synthetic paper …) must not inherit those lines, so it gets its own copy.
+    """
+    name_en = (h.get("name_en") or "").lower()
+    name_zh = h.get("name_zh") or ""
+    return "laminat" in name_en or "复合" in name_zh
+
+
 def _order_box(ctx, h):
     t = ctx.t
+    if not is_thermal_laminating(h):
+        return ""
     order = {
         "en": [("Material", "BOPP base film + EVA hot-melt coating"),
                ("Thickness", "18–35 µm (18 / 20 / 22 / 23 / 25 / 27 / 30 / 32)"),
@@ -255,6 +269,10 @@ LEDE = {
           "for printed paper and board.",
     "zh": "哑光／亮光 BOPP 预涂膜，EVA 涂层，18–35 µm，适用于印刷纸与纸板覆膜。",
 }
+
+# 正文里按顺序展示的段落：产品说明在前，其余她写过的栏目依次跟上；s03 走
+# 「技术参数」专区、s09 由页底文档清单承担，避免重复。
+BODY_SECTIONS = ["s01", "s02", "s04", "s05", "s06", "s07", "s08"]
 
 
 def render_hub_product(ctx, h, legacy_products):
@@ -294,7 +312,7 @@ def render_hub_product(ctx, h, legacy_products):
     if model:
         chips += f'<span class="chip">{esc(model)}</span>'
 
-    description = _sections_html(ctx, h, ["s01"])
+    description = _sections_html(ctx, h, BODY_SECTIONS)
     spec_html = _sections_html(ctx, h, ["s03"])
     # The hub editor builds s03 from the same eight-row table the package
     # carries in `specs`. When the page already shows that table ("At a
@@ -317,10 +335,24 @@ def render_hub_product(ctx, h, legacy_products):
     video = _video(ctx, h)
     specs_at_glance = _specs_table(ctx, h)
 
-    related = [p for p in legacy_products if p.get("cat_slug") == h["cat_slug"]][:3]
-    if not related:
+    if is_thermal_laminating(h):
+        # 热复合膜页仍指向其它热复合膜型号（她已看过的版式）
         related = [p for p in legacy_products
                    if "laminat" in (p.get("name_en") or "").lower()][:3]
+        if not related:
+            related = [p for p in legacy_products if p.get("cat_slug") == h["cat_slug"]][:3]
+    else:
+        related = [p for p in legacy_products if p.get("cat_slug") == h["cat_slug"]][:3]
+        if not related:
+            related = [p for p in legacy_products
+                       if "laminat" in (p.get("name_en") or "").lower()][:3]
+    # 「更多…型号」按本品类写，不能把珠光膜页也叫成热复合膜
+    if is_thermal_laminating(h):
+        related_title = lab["related"]
+    elif ctx.lang == "zh":
+        related_title = "更多%s型号" % cat
+    else:
+        related_title = "More %s grades" % cat
     from site_render import product_card
     related_html = "".join(product_card(ctx, p) for p in related)
 
@@ -343,7 +375,7 @@ def render_hub_product(ctx, h, legacy_products):
                         % esc(h.get("primary_doc_name") or ""))
 
     body = f"""
-{page_head(ctx, [(ctx.t['home'], ctx.home()), (ctx.t['products'], ctx.page('products.html')), (clamp(name, 58), '')], name, LEDE[ctx.lang], kicker=cat)}
+{page_head(ctx, [(ctx.t['home'], ctx.home()), (ctx.t['products'], ctx.page('products.html')), (clamp(name, 58), '')], name, summary if not is_thermal_laminating(h) else LEDE[ctx.lang], kicker=cat)}
 <section class="section">
   <div class="shell">
     <div class="product-layout">
@@ -378,7 +410,7 @@ def render_hub_product(ctx, h, legacy_products):
 
 <section class="section tint">
   <div class="shell">
-    {section_head(ctx, ctx.t['products'], lab['related'], ctx.t['related_sub'])}
+    {section_head(ctx, ctx.t['products'], related_title, ctx.t['related_sub'])}
     <div class="related">{related_html}</div>
   </div>
 </section>
