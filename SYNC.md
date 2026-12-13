@@ -39,3 +39,22 @@
   `build/check_site.py`：**broken_images=0**，173 个老产品页与 hub 1 页逐字节未变（只有新的 hub 3 页是新增）。
   用线上 hub 1 包复跑与改前代码输出对比：`products` 完全一致（本仓默认只收 `products[0]`，hub 3 不在此列）。
 - 未部署：等下次攒批一起构建上线；构建器是 Cloudflare Pages 的 `build_pages.sh`。
+
+### 2026-12-13：同步全部已发布新品（8 款）— `main` `d5466b2`，Pages `3a02e2eb`
+
+- `build/sync_hub.py` 不再只取 `products[0]`：循环 `/api/hub/export?brand=apig` 里的每个包，
+  逐款出 `assets/img|docs/hub/<slug>/` 与 `hub_products.json` 条目。
+- 分类取 `pkg.category["apig-blog"].cat` → `site_data.CATEGORIES` 的 slug（8 款均为 `bopp-film`；
+  没见过的键回落 `familyCode` 映射，再回落 `bopp-film`）。型号取 `pkg.subtitle`（只把
+  `microns` 规范成 `µm`），搜索词由本品标题/副标题/分类/段落/关键词/参数拼成。
+- 模板去「串味」：热复合膜专属的订货框（EVA 涂层 / Matt or glossy）、页头 LEDE、
+  「更多热复合膜型号」只给热复合膜用；其余产品用各自 summary 与「更多 <品类> 型号」。
+  正文按 s01、s02、s04–s08 顺序展示她写过的栏目（s03 走技术参数区、s09 由文档清单承担）。
+- `hub_sync_lib.plain_summary()`：块级标签保留分词、行内 `<span>` 直接去掉，修掉
+  「P earl escent」这类逐字分段。
+- 构建：`sync_hub.py` → `generate_site.py` → `build_pages.sh dist`（885 文件）→
+  `check_site.py dist` 全绿（broken_links/broken_images/lang_leak/bad_h1 = 0），394 条 sitemap。
+- 部署：Git 自动构建（root `apig-website`、`bash build/build_pages.sh dist`、输出 `dist`）跑通
+  `3eceaaf0`，再用 `wrangler pages deploy dist --project-name apig-blog` 推 `3a02e2eb`（884 文件全部已存在）。
+- **导出接口已锁**：东渐生产 Worker 已配置 `HUB_EXPORT_KEY`，此后本机构建必须先有该环境变量
+  （保险箱 `HUB_EXPORT_KEY`），否则 `/api/hub/export` 返回 401。`build_pages.sh` 不拉导出，Git 自动构建不受影响。
