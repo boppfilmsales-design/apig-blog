@@ -37,7 +37,7 @@ from PIL import Image, ImageDraw, ImageFont
 import pymupdf as fitz
 
 SITE = "https://www.boppfilmsale.com"
-EXPORT_URL = SITE + "/api/hub/export?brand=apig"
+EXPORT_URL = SITE + "/api/hub/export?brand=apig&images=bare"
 UA = "APIG-hub-sync/1.0 (+https://www.boppfilmsales.com)"
 
 # APIG letterhead — lib/hub-pdf.js `apig-2026` (2026-11-20 定稿抬头纸)
