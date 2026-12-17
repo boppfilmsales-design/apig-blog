@@ -58,3 +58,10 @@
   `3eceaaf0`，再用 `wrangler pages deploy dist --project-name apig-blog` 推 `3a02e2eb`（884 文件全部已存在）。
 - **导出接口已锁**：东渐生产 Worker 已配置 `HUB_EXPORT_KEY`，此后本机构建必须先有该环境变量
   （保险箱 `HUB_EXPORT_KEY`），否则 `/api/hub/export` 返回 401。`build_pages.sh` 不拉导出，Git 自动构建不受影响。
+
+## 2026-12-17：#76 发布拦截清理后上线（hub 31，23 款 hub 新品）
+
+- 起因：东渐后台 `#76 BOPP shrinkage film inserts the tear tape` 发布报「发布前校验未通过，已整单停止」，拦的是亚太侧 `rawLint`（`descEn` 里 `AEC GROUP` / `Anhui Eastern Communication Imp. & Exp. Co., Ltd.`）。东渐 D1 按 #312/#22/#24 口径洗净，S1–S5 尺寸、包装、纸箱、净毛重与 20′/40′ 装载量全部保留，七站发布 revision 5、hash `eb6b8ea0`。
+- `python3 build/sync_hub.py`（23 款，0 skipped，5 docs / 6 images）→ `python3 build/generate_site.py`（426 页、424 条 sitemap）→ `bash build/build_pages.sh dist`（1091 文件）→ `wrangler pages deploy dist --project-name apig-blog --branch main`，部署 `b9825036`。
+- `check_site.py dist` 报 11 条 lang_leak：全部是 hub 页里她自己的中文 PDF 原名（`BOPP片膜带拉线.pdf`）与 `hub-bopp-heatseal` 的参数行，与 12-16 已上线的那 22 款同型，非本轮新增；broken_links / broken_images / bad_h1 均为 0。
+- 验证：`/en|zh/products/hub-bopp-tobacco-matte` 200，5 份 ④B PDF 全部 200 且保留原名，`/assets/img/hub/bopp-tobacco-matte/00.jpg` 与亚太主站同源。
