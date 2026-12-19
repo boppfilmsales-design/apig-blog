@@ -71,3 +71,10 @@
 - 本仓：`sync_hub.py` 后用 #76 新条目替换旧条目（另 1 款 #313 hub 32 刚发布未纳入本轮重建），删除旧 `assets/{img,docs}/hub/bopp-tobacco-matte` 与旧页，`generate_site.py` 生成新页并在 `_redirects` 加 4 条 301（en/zh 无 `.html` 与 `.html`），`build_pages.sh dist`（1091 文件）→ `wrangler pages deploy dist --project-name apig-blog --branch main`，部署 `541f8ee0`。
 - `check_site.py dist`：broken_links=0 / broken_images=0 / bad_h1=0，11 条 lang_leak 与 12-17 同型（中文 PDF 原名与旧参数行，含本轮 #76 的 `BOPP片膜带拉线.pdf` 原名）。
 - 验证：`/en|zh/products/hub-bopp-shrinkage-film-inserts-the-tear-tape` 200，旧 `hub-bopp-tobacco-matte` 301 → 新地址；5 份 ④B PDF 全 200 保留原名。
+
+## 2026-12-19：#313 #314 #315 整理差异化并上线七站（hub 32/33/36，26 款 hub 新品）
+- 东渐 D1 整理三款：`#313`（hub 32，双面丙烯酸BOPP涂布膜）改名 `Both Side Acrylic Coated BOPP Film 30microns`、路径 `both-side-acrlyic-coated-film-30microns` → `both-side-acrylic-coated-bopp-film-30microns`、family_code OTHER→BOPP，清理 #156 残留 174KB 旧参数表并重建中英参数表与要点；`#314`（hub 33，丙烯酸单面涂布BOPP膜）清理 Gemini DOM 并重建参数表，PDF 沿用 #313 的 5+5 份；`#315`（hub 36，PE 泡棉胶带母卷和小卷）接入自有 6 图、技术表合并「标准系列范围 + 1.00 mm 代表规格」、thickness 100 Mic→0.5–5.0 mm。东渐后台七站发布：hub 32 rev 11、hub 33 rev 4、hub 36 rev 4。
+- 本仓：`python3 build/sync_hub.py`（26 款，0 skipped）→ `python3 build/generate_site.py`（432 页，430 sitemap）→ `bash build/build_pages.sh dist`（1125 文件）→ `wrangler pages deploy dist --project-name apig-blog --branch main`，部署 `ee5d0437`（commit `3f282eb`）。
+- `sync_hub.py`：无 APIG PDF 的产品（#315）不再跳过，页面照常生成（`hub_render._documents` 对 0 文档有兜底）；`generate_site.py`：旧拼写 `hub-both-side-acrlyic-coated-film-30microns` → 新路径 301（en/zh，含 `.html` 共 4 条）。
+- `check_site.py dist`：broken_links=0 / broken_images=0 / bad_h1=0；13 条 lang_leak（原 11 条 + 2 条新增 PDF 英文原名 `APIG Two sides acrylic coated sealable BOPP film COA(CN-EN).pdf`，均为她自己的 PDF 原名，同型）。
+- 验证：`/en|zh/products/hub-both-side-acrylic-coated-bopp-film-30microns`、`hub-one-side-acrylic-coated-heatseal-bopp-film`、`hub-pe-foam-tape-jumbo-rolls-and-finished-smaller-rolls` 全 200；#313/#314 各 5 份 ④B PDF（200）、6 图；#315 0 PDF、6 图；旧拼写 301 → 新地址。
