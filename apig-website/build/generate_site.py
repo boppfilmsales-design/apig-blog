@@ -1518,6 +1518,11 @@ def main():
     for legacy in ("bopet", "bops", "heatseal", "lamination"):
         lines.append(f"/{legacy}.html  /en/products.html  301")
     lines.append("/product-*.html  /en/products.html  301")
+    # 2026-12-19：#76 路径由 bopp-tobacco-matte 改为实际产品名，旧 hub 页 301 到新页
+    for old_slug, new_slug in (("bopp-tobacco-matte", "bopp-shrinkage-film-inserts-the-tear-tape"),):
+        for lg in ("en", "zh"):
+            lines.append(f"/{lg}/products/hub-{old_slug}  /{lg}/products/hub-{new_slug}  301")
+            lines.append(f"/{lg}/products/hub-{old_slug}.html  /{lg}/products/hub-{new_slug}  301")
     write("_redirects", "\n".join(lines) + "\n")
 
     write_text("sitemap.xml", site_seo.sitemap_xml(pages))

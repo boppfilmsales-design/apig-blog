@@ -65,3 +65,9 @@
 - `python3 build/sync_hub.py`（23 款，0 skipped，5 docs / 6 images）→ `python3 build/generate_site.py`（426 页、424 条 sitemap）→ `bash build/build_pages.sh dist`（1091 文件）→ `wrangler pages deploy dist --project-name apig-blog --branch main`，部署 `b9825036`。
 - `check_site.py dist` 报 11 条 lang_leak：全部是 hub 页里她自己的中文 PDF 原名（`BOPP片膜带拉线.pdf`）与 `hub-bopp-heatseal` 的参数行，与 12-16 已上线的那 22 款同型，非本轮新增；broken_links / broken_images / bad_h1 均为 0。
 - 验证：`/en|zh/products/hub-bopp-tobacco-matte` 200，5 份 ④B PDF 全部 200 且保留原名，`/assets/img/hub/bopp-tobacco-matte/00.jpg` 与亚太主站同源。
+
+## 2026-12-19：#76 差异化改版 + 产品名路径上线（hub 31，23 款 hub 新品）
+- 东渐 D1 将 `#76` 路径由 `bopp-tobacco-matte` 改为 `bopp-shrinkage-film-inserts-the-tear-tape`，正文按香烟小盒/条盒预裁平张收缩膜重写 Key Features/Applications，补全 techSpecs（S1–S5、170×120、289×345、纸箱与 20′/40′ 装柜）、applications、packaging，七站发布 revision 7、hash `0083a02a5617`（原 rev 5 `eb6b8ea0`）。
+- 本仓：`sync_hub.py` 后用 #76 新条目替换旧条目（另 1 款 #313 hub 32 刚发布未纳入本轮重建），删除旧 `assets/{img,docs}/hub/bopp-tobacco-matte` 与旧页，`generate_site.py` 生成新页并在 `_redirects` 加 4 条 301（en/zh 无 `.html` 与 `.html`），`build_pages.sh dist`（1091 文件）→ `wrangler pages deploy dist --project-name apig-blog --branch main`，部署 `541f8ee0`。
+- `check_site.py dist`：broken_links=0 / broken_images=0 / bad_h1=0，11 条 lang_leak 与 12-17 同型（中文 PDF 原名与旧参数行，含本轮 #76 的 `BOPP片膜带拉线.pdf` 原名）。
+- 验证：`/en|zh/products/hub-bopp-shrinkage-film-inserts-the-tear-tape` 200，旧 `hub-bopp-tobacco-matte` 301 → 新地址；5 份 ④B PDF 全 200 保留原名。
