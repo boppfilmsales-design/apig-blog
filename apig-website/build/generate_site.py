@@ -1519,7 +1519,11 @@ def main():
         lines.append(f"/{legacy}.html  /en/products.html  301")
     lines.append("/product-*.html  /en/products.html  301")
     # 2026-12-19：#76 路径由 bopp-tobacco-matte 改为实际产品名，旧 hub 页 301 到新页
-    for old_slug, new_slug in (("bopp-tobacco-matte", "bopp-shrinkage-film-inserts-the-tear-tape"),):
+    for old_slug, new_slug in (
+        ("bopp-tobacco-matte", "bopp-shrinkage-film-inserts-the-tear-tape"),
+        # 2026-12-19：#313 旧拼写路径 -> 实际产品名路径
+        ("both-side-acrlyic-coated-film-30microns", "both-side-acrylic-coated-bopp-film-30microns"),
+    ):
         for lg in ("en", "zh"):
             lines.append(f"/{lg}/products/hub-{old_slug}  /{lg}/products/hub-{new_slug}  301")
             lines.append(f"/{lg}/products/hub-{old_slug}.html  /{lg}/products/hub-{new_slug}  301")

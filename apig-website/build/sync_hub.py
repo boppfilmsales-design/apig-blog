@@ -323,10 +323,10 @@ def main():
     products, skipped = [], []
     for pkg in data["products"]:
         print("product %s (%s)" % (pkg["slug"], pkg.get("hubId")))
+        # 2026-12-19：没有 APIG PDF 的包（如 #315 PE 泡棉胶带）不再跳过——页面
+        # 模板对 0 份文档有兜底（hub_render._documents 返回空串），产品照常上架。
         if not hub.product_pdf_items(pkg, "apig"):
-            print("  WARNING: package carries no PDF for APIG — skipped", file=sys.stderr)
-            skipped.append(pkg["slug"])
-            continue
+            print("  note: package carries no PDF for APIG — building the page without the documents section")
         try:
             products.append(build_product(pkg, wm, img_params, pdf_params))
         except Exception as exc:                 # noqa: BLE001 - one bad package only
